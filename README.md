@@ -1,4 +1,8 @@
-# AI REVOLUTION X — unified v0.1
+# AI REVOLUTION X — local research v0.5
+
+See the [v0.5 protocol](docs/v05_protocol.md) before training: the new audited path
+corrects chat supervision and excludes padding targets. The base remains active;
+all adapters are experimental until independent tests justify a change.
 
 A real, local-first language-model engineering repository for **Apple Silicon**, with three distinct tracks:
 

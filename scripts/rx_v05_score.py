@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+from revolution_x.eval import parse_integer_answer
 
 
 GATE = {'dev_min_net_gain':3, 'legacy_python_min_net_gain':0,
@@ -29,12 +30,20 @@ def paired(base, candidate):
     losses = [x['id'] for x,y in zip(a,b) if x['correct'] and not y['correct']]
     n = len(wins)+len(losses)
     p = sum(math.comb(n,k) for k in range(len(wins),n+1))/2**n if n else 1.0
+    numeric = [(x,y) for x,y in zip(a,b) if parse_integer_answer(x['expected']) is not None]
+    shared = [(x,y) for x,y in numeric if parse_integer_answer(x['predicted']) is not None
+              and parse_integer_answer(y['predicted']) is not None]
     return {'n':len(a), 'baseline_correct':sum(x['correct'] for x in a),
         'candidate_correct':sum(x['correct'] for x in b),
         'net_gain':len(wins)-len(losses),'improvements':wins,'regressions':losses,
         'invalid_ids':[x['id'] for x in b if x['invalid']],
         'unchanged_outputs':sum(x['predicted']==y['predicted'] for x,y in zip(a,b)),
         'one_sided_exact_p_unadjusted':p,
+        'numeric_format':{'n':len(numeric),
+            'baseline_valid_integer_outputs':sum(parse_integer_answer(x['predicted']) is not None for x,y in numeric),
+            'candidate_valid_integer_outputs':sum(parse_integer_answer(y['predicted']) is not None for x,y in numeric),
+            'both_valid_n':len(shared), 'both_valid_baseline_correct':sum(x['correct'] for x,y in shared),
+            'both_valid_candidate_correct':sum(y['correct'] for x,y in shared)},
         'paired_accuracy_delta':(len(wins)-len(losses))/len(a)}
 
 
