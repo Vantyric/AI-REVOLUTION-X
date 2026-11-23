@@ -1,0 +1,95 @@
+{
+  "version": "v0.5-executed-grouped-1",
+  "seed": 25071123,
+  "source": "Locally authored fixed Python templates, verified by isolated CPython execution",
+  "rights": "Synthetic local code; project MIT license; no external data or model-generated references",
+  "splitting": "Disjoint semantic instances AND disjoint normalized AST structures; all paraphrases stay together",
+  "family_counts": {
+    "train/sum": 48,
+    "train/signed": 48,
+    "train/double_loop": 48,
+    "train/range": 48,
+    "train/even": 48,
+    "train/slice": 48,
+    "train/mapping": 48,
+    "train/weighted": 48,
+    "valid/sum": 6,
+    "valid/signed": 6,
+    "valid/double_loop": 6,
+    "valid/range": 6,
+    "valid/even": 6,
+    "valid/slice": 6,
+    "valid/mapping": 6,
+    "valid/weighted": 6,
+    "test/sum": 8,
+    "test/signed": 8,
+    "test/double_loop": 8,
+    "test/range": 8,
+    "test/even": 8,
+    "test/slice": 8,
+    "test/mapping": 8,
+    "test/weighted": 8,
+    "test/squares": 8,
+    "test/product": 8
+  },
+  "counts": {
+    "train": 480,
+    "valid": 48,
+    "test": 80
+  },
+  "retention_train_replay": 96,
+  "replay_source_sha256": "ab74a70f0f263364c33d0186117828cf10db825a1380c313e269860a0daedd6d",
+  "excluded_heldout_files": {
+    "eval_smoke.json": "6390df02f37946216dca8272755b9b94050050fa58c2cf43beb8bb378ff9ce48",
+    "lora_arithmetic_ar/test.jsonl": "f58fac5706281a66d7bfdfb44caecb4bb5bd3eb24adbfad6161c8a4eaf464636",
+    "lora_arithmetic_ar/valid.jsonl": "ce42d48247ea9ccff325bf87843f7fa1be00d1512ba9510796d8a2fe4ee370d2",
+    "lora_demo/test.jsonl": "1195a23585a7b8cd3f41f6e448afba5ae304fd42f40869cb6d4c9ea56f28d4c8",
+    "lora_demo/valid.jsonl": "274b11e785427b4207967758ed682e1155c29220b9619c34f7c567c5acc82166",
+    "lora_v02/heldout_qa.json": "64568c91458855dfdab967dc0faeac6e0e6aa476a73e3b3198317c0380d08783",
+    "lora_v02/test.jsonl": "8b4a75ada5fae57bda4d0a85420d10e11447eb6725197a363767b4da5c92c450",
+    "lora_v02/valid.jsonl": "aa6da25581d3a38653c97814652688f514bc343fb93f0f1e9b3a48f2150162ee",
+    "lora_v03_pilot/test.jsonl": "8b4a75ada5fae57bda4d0a85420d10e11447eb6725197a363767b4da5c92c450",
+    "lora_v03_pilot/valid.jsonl": "aa6da25581d3a38653c97814652688f514bc343fb93f0f1e9b3a48f2150162ee",
+    "lora_v03_pilot/valid_qa.json": "771563eb00cbaa7c3557dd4579a503cc67915968c9e90ed06f5da5caa36b0654",
+    "lora_v04_pilot/test.jsonl": "0fd59c2faa67948386be91c44c6c0d1e3c7304d140ed5bfdb65b93bbfcccb926",
+    "lora_v04_pilot/test_qa.json": "b3a4694eda06b14099733f64e86fe85edeeccbe41c456375a97cd2ee082fc401",
+    "lora_v04_pilot/valid.jsonl": "be23b18d2de56e1289e5dadc306d13ba33d6695718da611a3598480943dca0ed",
+    "lora_v04_pilot/valid_qa.json": "ba1cbeee3233fd880e8e6472296f86aee06c75934b40302a69e1452da7339116"
+  },
+  "structure_counts": {
+    "train": 8,
+    "valid": 8,
+    "test": 10
+  },
+  "files": {
+    "train.jsonl": {
+      "sha256": "c99d0bf425f6f9addd6e0c2ee906ed7af6df0eb26c1de8d088fcd4b00aaab89a",
+      "bytes": 191446
+    },
+    "valid.jsonl": {
+      "sha256": "2a6c73061ecb1229fadccae93bc546e324fed0fe4721351ce24011be907d9c67",
+      "bytes": 21841
+    },
+    "test.jsonl": {
+      "sha256": "c6d31614696d3f194c976dd82a80dccd5dab009e4982f9cb5c6e671356020046",
+      "bytes": 36293
+    },
+    "valid_qa.json": {
+      "sha256": "08f3eadcf9791e7c591e948a239f930d7b504eec4d367965af4c42bedfcc4651",
+      "bytes": 36521
+    },
+    "test_qa.json": {
+      "sha256": "eb75b04412f55db4098f56e1d414485476a840cd3c58987d6116c8bcd801e675",
+      "bytes": 60561
+    },
+    "provenance.jsonl": {
+      "sha256": "07894b3c49d46e0e1f2d19de0da53cf4eb85f03e1ac82552abda5929c0fc5d8f",
+      "bytes": 175779
+    }
+  },
+  "limitations": [
+    "Related synthetic arithmetic concepts across splits; no claim of broad coding skill",
+    "Test-only squares/product families are a narrow transfer probe",
+    "Legacy validation sets used only for screening, never for training"
+  ]
+}
