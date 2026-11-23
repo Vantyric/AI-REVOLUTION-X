@@ -1,0 +1,20 @@
+{
+  "source": "Merged from ai-revolution-x-v0.1 ZIP Arabic demo generator",
+  "seed": 20261123,
+  "license": "locally generated synthetic data",
+  "purpose": "pipeline smoke test only",
+  "files": {
+    "train": {
+      "count": 80,
+      "sha256": "47e902677e257a61fb37bca6ada23fe2fa39d039f2d415b6aa835455ac7f8f57"
+    },
+    "valid": {
+      "count": 20,
+      "sha256": "ce42d48247ea9ccff325bf87843f7fa1be00d1512ba9510796d8a2fe4ee370d2"
+    },
+    "test": {
+      "count": 20,
+      "sha256": "f58fac5706281a66d7bfdfb44caecb4bb5bd3eb24adbfad6161c8a4eaf464636"
+    }
+  }
+}

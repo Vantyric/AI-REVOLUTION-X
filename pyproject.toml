@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-revolution-x"
+version = "0.1.0"
+description = "AI REVOLUTION X: a local MLX model, reproducible adaptation, and scratch training lab"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "AI REVOLUTION X Contributors"}]
+dependencies = []
+
+[project.optional-dependencies]
+mac = ["mlx-lm[train]==0.32.2"]
+scratch = ["torch>=2.5,<3"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+revolution-x = "revolution_x.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

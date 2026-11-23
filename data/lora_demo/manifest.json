@@ -1,0 +1,18 @@
+{
+  "seed": 2026,
+  "data_origin": "Locally generated additions with non-overlapping operand pairs",
+  "files": {
+    "train": {
+      "count": 160,
+      "sha256": "5208e9c528d4a9273a71faeaa77b2c18a90ebf14335f1b1e9a23f7a17bf230df"
+    },
+    "valid": {
+      "count": 20,
+      "sha256": "274b11e785427b4207967758ed682e1155c29220b9619c34f7c567c5acc82166"
+    },
+    "test": {
+      "count": 20,
+      "sha256": "1195a23585a7b8cd3f41f6e448afba5ae304fd42f40869cb6d4c9ea56f28d4c8"
+    }
+  }
+}

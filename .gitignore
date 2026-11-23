@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+.DS_Store
+runtime/*
+!runtime/.gitkeep
+reports/*.json
+reports/*.jsonl
+reports/*.log
+checkpoints/
+models/
+adapters/
+*.safetensors
+*.pt
+*.pth
+.env
+.env.*
+# Explicitly retain only the tiny measured CPU smoke checkpoint.
+!artifacts/revolution_x_scratch_cpu_demo_v0.1.pt

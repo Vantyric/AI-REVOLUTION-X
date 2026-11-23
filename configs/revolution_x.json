@@ -1,0 +1,13 @@
+{
+  "project": "AI REVOLUTION X",
+  "version": "0.1.0",
+  "backend": "mlx-lm",
+  "base_model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "upstream_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "max_tokens": 256,
+  "temperature": 0.0,
+  "system_prompt": "You are REVOLUTION-X v0.1, an experimental local AI model. Be accurate, concise, and candid about uncertainty. Do not claim that underlying weights are original. Reply in the user's language.",
+  "quick_test_model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "model_license": "Apache-2.0",
+  "model_status": "Qwen upstream base weights remain frozen during LoRA; only REVOLUTION-X adapter deltas become new trainable weights after a successful run. Accuracy requires separate tests."
+}

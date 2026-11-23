@@ -1,0 +1,10 @@
+[
+  {"id": "arithmetic-01", "question": "What is 7 + 5?", "answer": "12"},
+  {"id": "arithmetic-02", "question": "What is 9 * 4?", "answer": "36"},
+  {"id": "language-01", "question": "Translate 'book' into Arabic. Give one word.", "answer": "كتاب"},
+  {"id": "science-01", "question": "What is the chemical symbol of oxygen?", "answer": "O"},
+  {"id": "code-01", "question": "In Python, what is the output of print(2 ** 3)?", "answer": "8"},
+  {"id": "logic-01", "question": "If all squares are rectangles, is every square a rectangle? Answer yes or no.", "answer": "yes"},
+  {"id": "code-02", "question": "In Python, what is the result of len([1, 2, 3])?", "answer": "3"},
+  {"id": "arithmetic-03", "question": "Compute 18 - 11.", "answer": "7"}
+]
