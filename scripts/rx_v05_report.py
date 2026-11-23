@@ -48,6 +48,9 @@ def generate(root, output):
         stats=record['metrics']
         lines.append('| '+name+' | '+' | '.join(str(stats[s]['candidate_correct']) for s in ('dev','legacy_python','retention','smoke'))+
                      ' | '+('اجتاز الفحص التطويري فقط' if record['passes_dev_gate'] else 'مرفوض')+' |')
+    if 'final_metrics' in decision:
+        m=decision['final_metrics']
+        lines += ['', f'الاختبار النهائي للمرشح المثبت `{decision["selection"]["selected_tag"]}`: الأساسي **{m["baseline_correct"]}/{m["n"]}**، المرشح **{m["candidate_correct"]}/{m["n"]}**، فرق **{100*m["paired_accuracy_delta"]:+.2f} نقطة مئوية**، p زوجية أحادية الطرف **{m["one_sided_exact_p_unadjusted"]:.6f}**. القرار: `{decision["candidate_status"]}`. لم تُفتح هذه المجموعة لاختيار Checkpoint أو تغيير الوصفة.']
     lines += ['', 'شروط الفحص المثبتة قبل مقارنة Checkpoints: ربح صافٍ ≥3 أسئلة على تحقق v0.5؛ دون خسارة صافية على Python القديم؛ خسارة حالة احتفاظ واحدة كحد أقصى؛ صفر تراجع على Smoke وصفر مخرجات فارغة أو Tool/Thinking Tokens غير مطلوبة. نتائج المقارنة التفصيلية تتضمن الحالات المتحسنة والمتراجعة، وصيغة الجواب، وقيم p الزوجية غير المصححة. لا تصلح قيم p التطويرية مع تعدد المرشحين وحدها لإثبات تحسن عام.', '',
         'إذا اجتاز مرشح الفحص، يثبت مرشح واحد قبل فتح اختبار v0.5 النهائي: يلزم ربح ≥5 نقاط مئوية وp زوجية أحادية الطرف ≤0.05. خلاف ذلك يبقى الاختبار محجوزاً ولا يتغير النموذج النشط.', '',
         '## فحص v0.4 وأسباب المشكلة المثبتة', '',
