@@ -78,7 +78,9 @@ def generate(root, output):
         m=record['metrics']['dev'];f=m['numeric_format']
         report=read(evaluation/f'{name}-dev.json')
         lines.append(f'- `{name}`: NLL على تحقق v0.5 = {report["assistant_validation_nll"]:.5f}. مخرجات عددية صالحة {f["baseline_valid_integer_outputs"]} → {f["candidate_valid_integer_outputs"]}/{f["n"]}. على {f["both_valid_n"]} حالة كانت الصيغة العددية صالحة للطرفين، الإجابات الصحيحة {f["both_valid_baseline_correct"]} → {f["both_valid_candidate_correct"]}. التحسنات {len(m["improvements"])}، التراجعات {len(m["regressions"])}. الالتزام بالناتج فقط جزء من الدقة الصارمة، ويجب تمييزه عن تحسن الحساب نفسه.')
-    lines += ['', '## الأخطاء والقيود', '',
+    lines += ['', '## الاختبارات الهندسية', '',
+        'اجتازت 79 حالة pytest مسار CPU، وتخطيت حالتا Metal قصداً ضمن هذا المسار. شُغلت حالتا Metal منفصلتين ونجحتا: فحص تدرجات Padding/Prompt وفحص Template الحقيقي. نجح فحص تجميع Python وإعادة توليد البيانات دون تغير البصمات. سجلات الاختبارات في reports/v05-tests.log وreports/v05-provenance-addendum.json.', '',
+        '## الأخطاء والقيود', '',
         '- محاولة A الأولى توقفت قبل أي تحديث أوزان بسبب استخدام `.copy()` غير المدعوم في MLX arrays. أصلحناها إلى حفظ مصفوفات MLX غير القابلة للتعديل، وحُفظ سجل الفشل في مجلد مستقل ثم أُعيد التشغيل بمجلد جديد.',
         '- تثبيت psutil لم يكن موجوداً؛ استخدمت المراقبة أوامر macOS الأصلية دون تثبيت تبعيات. بيئة العزل منعت Metal؛ التجارب الموثقة نُفذت بصلاحية GPU المحلية المسموحة.',
         '- الملفات safetensors تحفظ أوزان LoRA، ولا تحفظ حالة Adam؛ لا يصح وصف تحميلها بأنه استئناف مطابق للـoptimizer.',

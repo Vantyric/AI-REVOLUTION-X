@@ -75,7 +75,14 @@ export PYTHONPATH=src
   --checkpoint runtime/adapters/UNIQUE-RUN/0000080_adapters.safetensors
 .venv/bin/python scripts/rx_v05_score.py --directory reports/UNIQUE-EVAL \
   --output reports/UNIQUE-SUMMARY.json
+.venv/bin/python scripts/rx_v05_select.py --summary reports/UNIQUE-SUMMARY.json \
+  --eval-dir reports/UNIQUE-EVAL --output reports/UNIQUE-SELECTION.json
 ```
+
+Final-test evaluation additionally requires `--final-test --selection ...` and
+exactly one checkpoint matching the frozen selection hash. A selection with no
+eligible checkpoint keeps the final test sealed. Never change the gate after
+seeing final-test results.
 
 Dataset generation is idempotent but refuses changed outputs. Training refuses an
 existing output directory. Evaluation can reuse matching saved reports. For a new
