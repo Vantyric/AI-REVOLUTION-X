@@ -23,6 +23,8 @@ def generate(root, output):
     base = {s:read(evaluation/f'base-{s}.json') for s in ('dev','legacy_python','retention','smoke')}
     decision_path = root/'reports/v05-decision.json'
     decision = read(decision_path) if decision_path.exists() else {'production':'base','promoted':False,'final_test':'sealed'}
+    test_log=(root/'reports/v05-tests.log').read_text()
+    cpu_passed=int(re.search(r'(\d+) passed',test_log).group(1))
     original = read(root/'reports/v05-original-artifact-inventory.json')
     source_root = Path(original['root'])
     changed, missing = [], []
@@ -69,12 +71,12 @@ def generate(root, output):
         '- بصمات البرامج الدلالية وبنى AST بعد توحيد الثوابت والأسماء منفصلة بين التقسيمات، وإجابات الاختبارات السابقة لا تدخل التدريب. كل ملف له SHA-256 وسجل مصدر. إعادة التوليد طابقت البصمات الأصلية.',
         '- البيانات اصطناعية مؤلفة محلياً، بدون تنزيل corpus خارجي أو استدعاء نموذج مدفوع. المفاهيم الحسابية متقاربة؛ فصل الأغلفة البنيوية لا يثبت تعميماً واسعاً في البرمجة.', '',
         '## تجارب LoRA واستهلاك الموارد', '',
-        '| التجربة | البيانات / LR / Batch / خطوات / طبقات | NLL قبل ← بعد | المعاملات المتدربة | Δ الأوزان L2 | زمن كلي بالثواني | ذروة MLX GiB | ذروة RSS GiB | Swap جديد |',
+        '| التجربة | البيانات / LR / Batch / خطوات / طبقات | NLL البداية / النهاية | المعاملات المتدربة | Δ الأوزان L2 | زمن كلي بالثواني | ذروة MLX GiB | ذروة RSS GiB | Swap جديد |',
         '|---|---|---:|---:|---:|---:|---:|---:|---:|']
     for name,r in runs.items():
         c=r['config'];mem=r['resources']
-        lines.append(f'| {name} | {c["data"]} / {c["learning_rate"]:g} / {c["batch_size"]} / {c["iters"]} / {c["num_layers"]} | {r["base_validation_nll"]:.5f} ← {r["final_validation_nll"]:.5f} | {r["trainable_parameters"]:,} | {r["adapter_delta_l2"]:.6f} | {r["wall_seconds"]:.2f} | {r["peak_mlx_bytes"]/2**30:.3f} | {mem["max_rss_bytes"]/2**30:.3f} | {(mem["max_swap_bytes"]-mem["initial_swap_bytes"])/2**30:.3f} GiB |')
-    lines += ['', 'السهم في عمود NLL يصف قيمة البداية وقيمة النهاية. تحقق A هو بيانات v0.4، وتحقق B هو بيانات v0.5؛ لا تقارن NLL بين التجربتين بوصفها نفس المهمة. لكل Checkpoint أيضاً NLL على نفس تحقق v0.5 محفوظ في تقرير التقييم.',
+        lines.append(f'| {name} | {c["data"]} / {c["learning_rate"]:g} / {c["batch_size"]} / {c["iters"]} / {c["num_layers"]} | {r["base_validation_nll"]:.5f} / {r["final_validation_nll"]:.5f} | {r["trainable_parameters"]:,} | {r["adapter_delta_l2"]:.6f} | {r["wall_seconds"]:.2f} | {r["peak_mlx_bytes"]/2**30:.3f} | {mem["max_rss_bytes"]/2**30:.3f} | {(mem["max_swap_bytes"]-mem["initial_swap_bytes"])/2**30:.3f} GiB |')
+    lines += ['', 'عمود NLL يعرض البداية ثم النهاية. تحقق A هو بيانات v0.4، وتحقق B هو بيانات v0.5؛ لا تقارن NLL بين التجربتين بوصفها نفس المهمة. لكل Checkpoint أيضاً NLL على نفس تحقق v0.5 محفوظ في تقرير التقييم.',
         'A يختبر المسار المصحح مع البيانات القديمة. B وصفة هندسية تجمع البيانات الجديدة ومعدل تحديث أكبر وميزانية مختلفة؛ لا تُنسب نتيجتها سببيّاً لعامل واحد. البذرة 505، Rank=8، Scale=20، Gradient Checkpointing، وطول أقصى 512 بدون سماح بقطع جواب التدريب.',
         'حد تخصيص MLX هو12 GiB، وسقف RSS المراقب14 GiB. المراقب يسجل كل ثانيتين ويوقف عند تدهور الذاكرة أو ارتفاع Swap بأكثر من2 GiB أو Loss غير محدود. الذاكرة المتاحة تقدير من vm_stat وليست وعداً بالسعة؛ فحوص التوقف الدورية تحدث عند callbacks، وقد لا تنقذ تحديثاً غير محفوظ.', '',
         '### التنسيق والحساب', '']
@@ -83,7 +85,7 @@ def generate(root, output):
         report=read(evaluation/f'{name}-dev.json')
         lines.append(f'- `{name}`: NLL على تحقق v0.5 = {report["assistant_validation_nll"]:.5f}. مخرجات عددية صالحة {f["baseline_valid_integer_outputs"]} → {f["candidate_valid_integer_outputs"]}/{f["n"]}. على {f["both_valid_n"]} حالة كانت الصيغة العددية صالحة للطرفين، الإجابات الصحيحة {f["both_valid_baseline_correct"]} → {f["both_valid_candidate_correct"]}. التحسنات {len(m["improvements"])}، التراجعات {len(m["regressions"])}. الالتزام بالناتج فقط جزء من الدقة الصارمة، ويجب تمييزه عن تحسن الحساب نفسه.')
     lines += ['', '## الاختبارات الهندسية', '',
-        'اجتازت 79 حالة pytest مسار CPU، وتخطيت حالتا Metal قصداً ضمن هذا المسار. شُغلت حالتا Metal منفصلتين ونجحتا: فحص تدرجات Padding/Prompt وفحص Template الحقيقي. نجح فحص تجميع Python وإعادة توليد البيانات دون تغير البصمات. سجلات الاختبارات في reports/v05-tests.log وreports/v05-provenance-addendum.json.', '',
+        f'اجتازت {cpu_passed} حالة pytest مسار CPU، وتخطيت حالتا Metal قصداً ضمن هذا المسار. شُغلت حالتا Metal منفصلتين ونجحتا: فحص تدرجات Padding/Prompt وفحص Template الحقيقي. تشمل الفحوص منع فتح الاختبار عند رفض المرشحين، ومنع تغيير بوابة القبول بعد تثبيت الاختيار. نجح فحص تجميع Python وإعادة توليد البيانات دون تغير البصمات. سجلات الاختبارات في reports/v05-tests.log وreports/v05-provenance-addendum.json.', '',
         '## الأخطاء والقيود', '',
         '- محاولة A الأولى توقفت قبل أي تحديث أوزان بسبب استخدام `.copy()` غير المدعوم في MLX arrays. أصلحناها إلى حفظ مصفوفات MLX غير القابلة للتعديل، وحُفظ سجل الفشل في مجلد مستقل ثم أُعيد التشغيل بمجلد جديد.',
         '- تثبيت psutil لم يكن موجوداً؛ استخدمت المراقبة أوامر macOS الأصلية دون تثبيت تبعيات. بيئة العزل منعت Metal؛ التجارب الموثقة نُفذت بصلاحية GPU المحلية المسموحة.',
