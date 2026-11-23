@@ -6,6 +6,7 @@ from datetime import datetime,timezone
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 
 
@@ -88,6 +89,23 @@ def generate(root, output):
         '- تثبيت psutil لم يكن موجوداً؛ استخدمت المراقبة أوامر macOS الأصلية دون تثبيت تبعيات. بيئة العزل منعت Metal؛ التجارب الموثقة نُفذت بصلاحية GPU المحلية المسموحة.',
         '- الملفات safetensors تحفظ أوزان LoRA، ولا تحفظ حالة Adam؛ لا يصح وصف تحميلها بأنه استئناف مطابق للـoptimizer.',
         '- بذرة واحدة وبيانات اصطناعية محدودة. لا يوجد إثبات تفوق عام أو اختبار لغوي/أمني شامل. الدقة صارمة، وقد تُرفض إجابة صحيحة إذا لم تتبع الصيغة المطلوبة؛ قياسات التنسيق توضح هذا العامل.', '',
+        '### أخطاء التحقق حسب مفهوم البرنامج', '',
+        '| الأوزان | المفهوم | صحيح / العدد | صيغة جواب غير عددية |',
+        '|---|---|---:|---:|']
+    from revolution_x.eval import parse_integer_answer
+    provenance=[json.loads(s) for s in (root/'data/lora_v05/provenance.jsonl').read_text().splitlines()]
+    family_by_code={r['code_sha256']:r['family'] for r in provenance}
+    for tag in ['base']+list(summary['candidates']):
+        r=read(evaluation/f'{tag}-dev.json')
+        counts={}
+        for item in r['items']:
+            code=re.search(r'```python\n(.*?)\n```',item['question'],re.S).group(1)
+            family=family_by_code[hashlib.sha256(code.encode()).hexdigest()]
+            c=counts.setdefault(family,[0,0,0])
+            c[0]+=bool(item['correct']);c[1]+=1;c[2]+=parse_integer_answer(item['predicted']) is None
+        for family,(correct,total,format_fail) in sorted(counts.items()):
+            lines.append(f'| {tag} | {family} | {correct}/{total} | {format_fail} |')
+    lines += ['',
         '## مسار Scratch المستقل', '']
     for label in ('step30','resume-step40'):
         r=read(root/f'reports/v05-scratch-{label}.json')
