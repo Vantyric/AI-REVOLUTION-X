@@ -106,6 +106,8 @@ def main():
     p.add_argument('--layers', type=int, default=4)
     p.add_argument('--batch', type=int, default=2)
     p.add_argument('--seed', type=int, default=505)
+    p.add_argument('--accumulate', type=int, default=1)
+    p.add_argument('--schedule', choices=('constant', 'cosine'), default='constant')
     a = p.parse_args()
     if not a.model.is_dir():
         raise ValueError('An existing LOCAL model snapshot is required')
@@ -113,6 +115,8 @@ def main():
         raise ValueError('Pilot bounds exceeded')
     if a.batch not in (1, 2) or a.save_every < 1 or a.iters % a.save_every:
         raise ValueError('Invalid batch/checkpoint interval')
+    if not 1 <= a.accumulate <= 8 or a.save_every % a.accumulate:
+        raise ValueError('Checkpoint interval must be a multiple of accumulation (1–8)')
     if snapshot()['host_available_bytes'] < 6*2**30:
         raise RuntimeError('Need 6GiB reclaimable memory before loading the model')
     a.output.mkdir(parents=True, exist_ok=False)
@@ -127,6 +131,8 @@ def main():
         return [json.loads(s) for s in (a.data/(name+'.jsonl')).read_text().splitlines() if s]
     train_data = EncodedDataset(read('train'), tok)
     valid_data = EncodedDataset(read('valid'), tok)
+    if len(valid_data) % a.batch:
+        raise ValueError('Validation rows must be divisible by batch size; no rows may be dropped')
     # Deliberately do not open test.jsonl during training or model selection.
     base_loss = evaluate(model, valid_data, 1, -1, max_seq_length=512,
                          loss=assistant_loss, iterate_batches=fixed_batches)
@@ -139,6 +145,8 @@ def main():
     config = {'fine_tune_type':'lora', 'num_layers':a.layers, 'lora_parameters':lora,
         'model':str(a.model), 'data':str(a.data), 'batch_size':a.batch,
         'learning_rate':a.lr, 'iters':a.iters, 'seed':a.seed,
+        'schedule':a.schedule, 'grad_accumulation_steps':a.accumulate,
+        'optimizer_updates':a.iters // a.accumulate,
         'max_seq_length':512, 'mask_prompt':True, 'grad_checkpoint':True,
         'loss_implementation':'revolution_x.sft.assistant_loss: offset <= token_index < length',
         'chat_template':INSTRUCT_TEMPLATE, 'chat_template_sha256':hashlib.sha256(INSTRUCT_TEMPLATE.encode()).hexdigest(),
@@ -150,12 +158,14 @@ def main():
     args = TrainingArgs(batch_size=a.batch, iters=a.iters, val_batches=-1,
         steps_per_report=5, steps_per_eval=a.save_every, steps_per_save=a.save_every,
         max_seq_length=512, grad_checkpoint=True, adapter_file=a.output/'adapters.safetensors',
-        clear_cache_threshold=2*2**30)
+        clear_cache_threshold=2*2**30, grad_accumulation_steps=a.accumulate)
     status = 'completed'
     error = None
     final_loss = None
     try:
-        train(model, optim.Adam(learning_rate=a.lr), train_data, valid_data, args=args,
+        lr = a.lr if a.schedule == 'constant' else optim.cosine_decay(
+            a.lr, a.iters // a.accumulate, end=a.lr * 0.2)
+        train(model, optim.Adam(learning_rate=lr), train_data, valid_data, args=args,
               loss=assistant_loss, iterate_batches=fixed_batches, training_callback=guard)
         final_loss = evaluate(model, valid_data, 1, -1, max_seq_length=512,
                              loss=assistant_loss, iterate_batches=fixed_batches)
