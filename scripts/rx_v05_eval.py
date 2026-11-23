@@ -88,9 +88,18 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--checkpoint', type=Path, action='append', default=[])
     p.add_argument('--final-test', action='store_true')
+    p.add_argument('--selection',type=Path)
     a = p.parse_args()
     if not a.model.is_dir():
         raise ValueError('Local model directory required')
+    if a.final_test:
+        if a.selection is None or len(a.checkpoint)!=1:
+            raise ValueError('Final test requires one checkpoint and a frozen --selection')
+        frozen=json.loads(a.selection.read_text())
+        if not frozen.get('checkpoint') or Path(frozen['checkpoint']).resolve()!=a.checkpoint[0].resolve():
+            raise ValueError('Checkpoint was not frozen by development selection')
+        if digest(a.checkpoint[0])!=frozen['checkpoint_sha256']:
+            raise ValueError('Selected checkpoint changed')
     a.output.mkdir(parents=True, exist_ok=True)
     mx.set_memory_limit(12*2**30); mx.set_cache_limit(2*2**30)
     suites = ({'final':(Path('data/lora_v05/test_qa.json'),False)} if a.final_test else {
