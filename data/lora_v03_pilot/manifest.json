@@ -1,0 +1,29 @@
+{
+  "version": "v0.3-controlled-pilot-1",
+  "source_sha256": {
+    "train": "ab74a70f0f263364c33d0186117828cf10db825a1380c313e269860a0daedd6d",
+    "valid": "aa6da25581d3a38653c97814652688f514bc343fb93f0f1e9b3a48f2150162ee",
+    "test": "8b4a75ada5fae57bda4d0a85420d10e11447eb6725197a363767b4da5c92c450"
+  },
+  "files": {
+    "train": {
+      "count": 840,
+      "sha256": "f452fe0e3253a6dda94a0d4981da61cae49ab782dce345ffa8f5c6d508967c5a"
+    },
+    "valid": {
+      "count": 184,
+      "sha256": "aa6da25581d3a38653c97814652688f514bc343fb93f0f1e9b3a48f2150162ee"
+    },
+    "test": {
+      "count": 176,
+      "sha256": "8b4a75ada5fae57bda4d0a85420d10e11447eb6725197a363767b4da5c92c450"
+    }
+  },
+  "rich_examples": 420,
+  "caveats": [
+    "Synthetic narrowly verified examples; NOT an intelligence benchmark",
+    "Original v0.2 test split is preserved untouched",
+    "No existing checkpoints or model weights are changed"
+  ],
+  "validation_qa_sha256": "771563eb00cbaa7c3557dd4579a503cc67915968c9e90ed06f5da5caa36b0654"
+}

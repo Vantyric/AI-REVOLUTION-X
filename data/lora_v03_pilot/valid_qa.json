@@ -1,0 +1,922 @@
+[
+  {
+    "id": "v03-valid-0001",
+    "question": "Is 103 greater than 93? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0002",
+    "question": "Compute 190 - 70.",
+    "answer": "120"
+  },
+  {
+    "id": "v03-valid-0003",
+    "question": "Is 188 greater than 54? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0004",
+    "question": "Solve for x: x + 44 = 109. Give x only.",
+    "answer": "65"
+  },
+  {
+    "id": "v03-valid-0005",
+    "question": "Is 23 greater than 50? Answer yes or no.",
+    "answer": "no"
+  },
+  {
+    "id": "v03-valid-0006",
+    "question": "What is 6 * 3?",
+    "answer": "18"
+  },
+  {
+    "id": "v03-valid-0007",
+    "question": "Compute 162 - 27.",
+    "answer": "135"
+  },
+  {
+    "id": "v03-valid-0008",
+    "question": "Compute 368 / 8. Give an integer.",
+    "answer": "46"
+  },
+  {
+    "id": "v03-valid-0009",
+    "question": "What is 104 + 44?",
+    "answer": "148"
+  },
+  {
+    "id": "v03-valid-0010",
+    "question": "Compute 126 / 9. Give an integer.",
+    "answer": "14"
+  },
+  {
+    "id": "v03-valid-0011",
+    "question": "Compute 59 - 33.",
+    "answer": "26"
+  },
+  {
+    "id": "v03-valid-0012",
+    "question": "احسب 157 + 29 وأجب بالعدد فقط.",
+    "answer": "186"
+  },
+  {
+    "id": "v03-valid-0013",
+    "question": "Is 79 greater than 12? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0014",
+    "question": "Solve for x: x + 28 = 61. Give x only.",
+    "answer": "33"
+  },
+  {
+    "id": "v03-valid-0015",
+    "question": "Compute 280 / 8. Give an integer.",
+    "answer": "35"
+  },
+  {
+    "id": "v03-valid-0016",
+    "question": "Is 177 greater than 96? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0017",
+    "question": "Is 184 greater than 14? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0018",
+    "question": "Is 14 greater than 89? Answer yes or no.",
+    "answer": "no"
+  },
+  {
+    "id": "v03-valid-0019",
+    "question": "Is 100 greater than 47? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0020",
+    "question": "In Python, what is the output of print(sum([5, 37, 2]))?",
+    "answer": "44"
+  },
+  {
+    "id": "v03-valid-0021",
+    "question": "Compute 221 - 30.",
+    "answer": "191"
+  },
+  {
+    "id": "v03-valid-0022",
+    "question": "Is 161 greater than 11? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0023",
+    "question": "Solve for x: x + 46 = 57. Give x only.",
+    "answer": "11"
+  },
+  {
+    "id": "v03-valid-0024",
+    "question": "احسب 43 + 85 وأجب بالعدد فقط.",
+    "answer": "128"
+  },
+  {
+    "id": "v03-valid-0025",
+    "question": "Solve for x: x + 63 = 137. Give x only.",
+    "answer": "74"
+  },
+  {
+    "id": "v03-valid-0026",
+    "question": "Compute 200 / 10. Give an integer.",
+    "answer": "20"
+  },
+  {
+    "id": "v03-valid-0027",
+    "question": "What is 195 + 29?",
+    "answer": "224"
+  },
+  {
+    "id": "v03-valid-0028",
+    "question": "احسب 132 + 46 وأجب بالعدد فقط.",
+    "answer": "178"
+  },
+  {
+    "id": "v03-valid-0029",
+    "question": "Is 105 greater than 35? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0030",
+    "question": "Solve for x: x + 57 = 68. Give x only.",
+    "answer": "11"
+  },
+  {
+    "id": "v03-valid-0031",
+    "question": "In Python, what is the output of print(sum([33, 36, 2]))?",
+    "answer": "71"
+  },
+  {
+    "id": "v03-valid-0032",
+    "question": "Compute 205 - 89.",
+    "answer": "116"
+  },
+  {
+    "id": "v03-valid-0033",
+    "question": "Compute 120 / 6. Give an integer.",
+    "answer": "20"
+  },
+  {
+    "id": "v03-valid-0034",
+    "question": "احسب 155 + 42 وأجب بالعدد فقط.",
+    "answer": "197"
+  },
+  {
+    "id": "v03-valid-0035",
+    "question": "In Python, what is the output of print(sum([1, 8, 2]))?",
+    "answer": "11"
+  },
+  {
+    "id": "v03-valid-0036",
+    "question": "What is 17 * 30?",
+    "answer": "510"
+  },
+  {
+    "id": "v03-valid-0037",
+    "question": "Compute 101 - 7.",
+    "answer": "94"
+  },
+  {
+    "id": "v03-valid-0038",
+    "question": "What is 118 + 78?",
+    "answer": "196"
+  },
+  {
+    "id": "v03-valid-0039",
+    "question": "What is 80 + 85?",
+    "answer": "165"
+  },
+  {
+    "id": "v03-valid-0040",
+    "question": "In Python, what is the output of print(sum([20, 18, 2]))?",
+    "answer": "40"
+  },
+  {
+    "id": "v03-valid-0041",
+    "question": "احسب 153 + 24 وأجب بالعدد فقط.",
+    "answer": "177"
+  },
+  {
+    "id": "v03-valid-0042",
+    "question": "احسب 15 + 41 وأجب بالعدد فقط.",
+    "answer": "56"
+  },
+  {
+    "id": "v03-valid-0043",
+    "question": "Solve for x: x + 57 = 109. Give x only.",
+    "answer": "52"
+  },
+  {
+    "id": "v03-valid-0044",
+    "question": "Solve for x: x + 40 = 91. Give x only.",
+    "answer": "51"
+  },
+  {
+    "id": "v03-valid-0045",
+    "question": "What is 120 + 39?",
+    "answer": "159"
+  },
+  {
+    "id": "v03-valid-0046",
+    "question": "Compute 220 / 5. Give an integer.",
+    "answer": "44"
+  },
+  {
+    "id": "v03-valid-0047",
+    "question": "Compute 126 / 6. Give an integer.",
+    "answer": "21"
+  },
+  {
+    "id": "v03-valid-0048",
+    "question": "Is 60 greater than 66? Answer yes or no.",
+    "answer": "no"
+  },
+  {
+    "id": "v03-valid-0049",
+    "question": "Is 48 greater than 11? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0050",
+    "question": "Solve for x: x + 60 = 63. Give x only.",
+    "answer": "3"
+  },
+  {
+    "id": "v03-valid-0051",
+    "question": "Compute 112 / 7. Give an integer.",
+    "answer": "16"
+  },
+  {
+    "id": "v03-valid-0052",
+    "question": "Compute 253 - 71.",
+    "answer": "182"
+  },
+  {
+    "id": "v03-valid-0053",
+    "question": "احسب 193 + 32 وأجب بالعدد فقط.",
+    "answer": "225"
+  },
+  {
+    "id": "v03-valid-0054",
+    "question": "Solve for x: x + 62 = 69. Give x only.",
+    "answer": "7"
+  },
+  {
+    "id": "v03-valid-0055",
+    "question": "Compute 174 - 88.",
+    "answer": "86"
+  },
+  {
+    "id": "v03-valid-0056",
+    "question": "Compute 93 - 25.",
+    "answer": "68"
+  },
+  {
+    "id": "v03-valid-0057",
+    "question": "Solve for x: x + 10 = 90. Give x only.",
+    "answer": "80"
+  },
+  {
+    "id": "v03-valid-0058",
+    "question": "Compute 76 - 31.",
+    "answer": "45"
+  },
+  {
+    "id": "v03-valid-0059",
+    "question": "Compute 57 - 16.",
+    "answer": "41"
+  },
+  {
+    "id": "v03-valid-0060",
+    "question": "احسب 124 + 27 وأجب بالعدد فقط.",
+    "answer": "151"
+  },
+  {
+    "id": "v03-valid-0061",
+    "question": "Compute 63 / 7. Give an integer.",
+    "answer": "9"
+  },
+  {
+    "id": "v03-valid-0062",
+    "question": "What is 3 * 9?",
+    "answer": "27"
+  },
+  {
+    "id": "v03-valid-0063",
+    "question": "What is 31 * 9?",
+    "answer": "279"
+  },
+  {
+    "id": "v03-valid-0064",
+    "question": "What is 98 + 16?",
+    "answer": "114"
+  },
+  {
+    "id": "v03-valid-0065",
+    "question": "Solve for x: x + 24 = 104. Give x only.",
+    "answer": "80"
+  },
+  {
+    "id": "v03-valid-0066",
+    "question": "Solve for x: x + 41 = 49. Give x only.",
+    "answer": "8"
+  },
+  {
+    "id": "v03-valid-0067",
+    "question": "What is 13 * 14?",
+    "answer": "182"
+  },
+  {
+    "id": "v03-valid-0068",
+    "question": "What is 174 + 38?",
+    "answer": "212"
+  },
+  {
+    "id": "v03-valid-0069",
+    "question": "What is 36 * 17?",
+    "answer": "612"
+  },
+  {
+    "id": "v03-valid-0070",
+    "question": "In Python, what is the output of print(sum([55, 22, 2]))?",
+    "answer": "79"
+  },
+  {
+    "id": "v03-valid-0071",
+    "question": "In Python, what is the output of print(sum([50, 17, 2]))?",
+    "answer": "69"
+  },
+  {
+    "id": "v03-valid-0072",
+    "question": "احسب 96 + 23 وأجب بالعدد فقط.",
+    "answer": "119"
+  },
+  {
+    "id": "v03-valid-0073",
+    "question": "Solve for x: x + 11 = 86. Give x only.",
+    "answer": "75"
+  },
+  {
+    "id": "v03-valid-0074",
+    "question": "Compute 76 - 45.",
+    "answer": "31"
+  },
+  {
+    "id": "v03-valid-0075",
+    "question": "In Python, what is the output of print(sum([50, 35, 2]))?",
+    "answer": "87"
+  },
+  {
+    "id": "v03-valid-0076",
+    "question": "What is 136 + 14?",
+    "answer": "150"
+  },
+  {
+    "id": "v03-valid-0077",
+    "question": "Compute 65 / 13. Give an integer.",
+    "answer": "5"
+  },
+  {
+    "id": "v03-valid-0078",
+    "question": "احسب 199 + 7 وأجب بالعدد فقط.",
+    "answer": "206"
+  },
+  {
+    "id": "v03-valid-0079",
+    "question": "Is 98 greater than 71? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0080",
+    "question": "Compute 177 - 71.",
+    "answer": "106"
+  },
+  {
+    "id": "v03-valid-0081",
+    "question": "Is 160 greater than 21? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0082",
+    "question": "Is 11 greater than 27? Answer yes or no.",
+    "answer": "no"
+  },
+  {
+    "id": "v03-valid-0083",
+    "question": "In Python, what is the output of print(sum([16, 60, 2]))?",
+    "answer": "78"
+  },
+  {
+    "id": "v03-valid-0084",
+    "question": "احسب 47 + 80 وأجب بالعدد فقط.",
+    "answer": "127"
+  },
+  {
+    "id": "v03-valid-0085",
+    "question": "Solve for x: x + 9 = 30. Give x only.",
+    "answer": "21"
+  },
+  {
+    "id": "v03-valid-0086",
+    "question": "Compute 112 - 31.",
+    "answer": "81"
+  },
+  {
+    "id": "v03-valid-0087",
+    "question": "In Python, what is the output of print(sum([5, 27, 2]))?",
+    "answer": "34"
+  },
+  {
+    "id": "v03-valid-0088",
+    "question": "احسب 109 + 71 وأجب بالعدد فقط.",
+    "answer": "180"
+  },
+  {
+    "id": "v03-valid-0089",
+    "question": "What is 69 + 41?",
+    "answer": "110"
+  },
+  {
+    "id": "v03-valid-0090",
+    "question": "What is 36 * 22?",
+    "answer": "792"
+  },
+  {
+    "id": "v03-valid-0091",
+    "question": "In Python, what is the output of print(sum([65, 44, 2]))?",
+    "answer": "111"
+  },
+  {
+    "id": "v03-valid-0092",
+    "question": "What is 22 * 26?",
+    "answer": "572"
+  },
+  {
+    "id": "v03-valid-0093",
+    "question": "Compute 180 / 5. Give an integer.",
+    "answer": "36"
+  },
+  {
+    "id": "v03-valid-0094",
+    "question": "What is 13 * 5?",
+    "answer": "65"
+  },
+  {
+    "id": "v03-valid-0095",
+    "question": "What is 193 + 64?",
+    "answer": "257"
+  },
+  {
+    "id": "v03-valid-0096",
+    "question": "In Python, what is the output of print(sum([13, 4, 2]))?",
+    "answer": "19"
+  },
+  {
+    "id": "v03-valid-0097",
+    "question": "What is 39 * 23?",
+    "answer": "897"
+  },
+  {
+    "id": "v03-valid-0098",
+    "question": "In Python, what is the output of print(sum([55, 52, 2]))?",
+    "answer": "109"
+  },
+  {
+    "id": "v03-valid-0099",
+    "question": "Compute 336 / 16. Give an integer.",
+    "answer": "21"
+  },
+  {
+    "id": "v03-valid-0100",
+    "question": "What is 190 + 25?",
+    "answer": "215"
+  },
+  {
+    "id": "v03-valid-0101",
+    "question": "Solve for x: x + 2 = 53. Give x only.",
+    "answer": "51"
+  },
+  {
+    "id": "v03-valid-0102",
+    "question": "What is 134 + 18?",
+    "answer": "152"
+  },
+  {
+    "id": "v03-valid-0103",
+    "question": "Compute 430 / 10. Give an integer.",
+    "answer": "43"
+  },
+  {
+    "id": "v03-valid-0104",
+    "question": "Compute 82 - 14.",
+    "answer": "68"
+  },
+  {
+    "id": "v03-valid-0105",
+    "question": "What is 10 + 35?",
+    "answer": "45"
+  },
+  {
+    "id": "v03-valid-0106",
+    "question": "Compute 111 - 55.",
+    "answer": "56"
+  },
+  {
+    "id": "v03-valid-0107",
+    "question": "Compute 112 / 8. Give an integer.",
+    "answer": "14"
+  },
+  {
+    "id": "v03-valid-0108",
+    "question": "In Python, what is the output of print(sum([35, 16, 2]))?",
+    "answer": "53"
+  },
+  {
+    "id": "v03-valid-0109",
+    "question": "What is 78 + 92?",
+    "answer": "170"
+  },
+  {
+    "id": "v03-valid-0110",
+    "question": "احسب 123 + 22 وأجب بالعدد فقط.",
+    "answer": "145"
+  },
+  {
+    "id": "v03-valid-0111",
+    "question": "Solve for x: x + 15 = 103. Give x only.",
+    "answer": "88"
+  },
+  {
+    "id": "v03-valid-0112",
+    "question": "Solve for x: x + 25 = 87. Give x only.",
+    "answer": "62"
+  },
+  {
+    "id": "v03-valid-0113",
+    "question": "What is 6 * 6?",
+    "answer": "36"
+  },
+  {
+    "id": "v03-valid-0114",
+    "question": "احسب 184 + 56 وأجب بالعدد فقط.",
+    "answer": "240"
+  },
+  {
+    "id": "v03-valid-0115",
+    "question": "Solve for x: x + 58 = 80. Give x only.",
+    "answer": "22"
+  },
+  {
+    "id": "v03-valid-0116",
+    "question": "What is 26 * 28?",
+    "answer": "728"
+  },
+  {
+    "id": "v03-valid-0117",
+    "question": "احسب 100 + 77 وأجب بالعدد فقط.",
+    "answer": "177"
+  },
+  {
+    "id": "v03-valid-0118",
+    "question": "Is 28 greater than 57? Answer yes or no.",
+    "answer": "no"
+  },
+  {
+    "id": "v03-valid-0119",
+    "question": "In Python, what is the output of print(sum([28, 33, 2]))?",
+    "answer": "63"
+  },
+  {
+    "id": "v03-valid-0120",
+    "question": "Is 45 greater than 18? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0121",
+    "question": "What is 18 + 75?",
+    "answer": "93"
+  },
+  {
+    "id": "v03-valid-0122",
+    "question": "احسب 38 + 63 وأجب بالعدد فقط.",
+    "answer": "101"
+  },
+  {
+    "id": "v03-valid-0123",
+    "question": "What is 190 + 65?",
+    "answer": "255"
+  },
+  {
+    "id": "v03-valid-0124",
+    "question": "Compute 455 / 13. Give an integer.",
+    "answer": "35"
+  },
+  {
+    "id": "v03-valid-0125",
+    "question": "What is 7 * 16?",
+    "answer": "112"
+  },
+  {
+    "id": "v03-valid-0126",
+    "question": "What is 26 + 9?",
+    "answer": "35"
+  },
+  {
+    "id": "v03-valid-0127",
+    "question": "احسب 20 + 39 وأجب بالعدد فقط.",
+    "answer": "59"
+  },
+  {
+    "id": "v03-valid-0128",
+    "question": "Compute 176 / 4. Give an integer.",
+    "answer": "44"
+  },
+  {
+    "id": "v03-valid-0129",
+    "question": "What is 105 + 25?",
+    "answer": "130"
+  },
+  {
+    "id": "v03-valid-0130",
+    "question": "Compute 175 / 7. Give an integer.",
+    "answer": "25"
+  },
+  {
+    "id": "v03-valid-0131",
+    "question": "In Python, what is the output of print(sum([58, 7, 2]))?",
+    "answer": "67"
+  },
+  {
+    "id": "v03-valid-0132",
+    "question": "Solve for x: x + 10 = 73. Give x only.",
+    "answer": "63"
+  },
+  {
+    "id": "v03-valid-0133",
+    "question": "Is 34 greater than 61? Answer yes or no.",
+    "answer": "no"
+  },
+  {
+    "id": "v03-valid-0134",
+    "question": "Solve for x: x + 8 = 81. Give x only.",
+    "answer": "73"
+  },
+  {
+    "id": "v03-valid-0135",
+    "question": "What is 6 * 12?",
+    "answer": "72"
+  },
+  {
+    "id": "v03-valid-0136",
+    "question": "In Python, what is the output of print(sum([50, 12, 2]))?",
+    "answer": "64"
+  },
+  {
+    "id": "v03-valid-0137",
+    "question": "احسب 12 + 77 وأجب بالعدد فقط.",
+    "answer": "89"
+  },
+  {
+    "id": "v03-valid-0138",
+    "question": "احسب 28 + 8 وأجب بالعدد فقط.",
+    "answer": "36"
+  },
+  {
+    "id": "v03-valid-0139",
+    "question": "Compute 238 / 14. Give an integer.",
+    "answer": "17"
+  },
+  {
+    "id": "v03-valid-0140",
+    "question": "Compute 84 / 2. Give an integer.",
+    "answer": "42"
+  },
+  {
+    "id": "v03-valid-0141",
+    "question": "What is 18 * 2?",
+    "answer": "36"
+  },
+  {
+    "id": "v03-valid-0142",
+    "question": "What is 159 + 84?",
+    "answer": "243"
+  },
+  {
+    "id": "v03-valid-0143",
+    "question": "In Python, what is the output of print(sum([1, 3, 2]))?",
+    "answer": "6"
+  },
+  {
+    "id": "v03-valid-0144",
+    "question": "Compute 133 - 89.",
+    "answer": "44"
+  },
+  {
+    "id": "v03-valid-0145",
+    "question": "Is 134 greater than 26? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0146",
+    "question": "Compute 197 - 95.",
+    "answer": "102"
+  },
+  {
+    "id": "v03-valid-0147",
+    "question": "Solve for x: x + 32 = 38. Give x only.",
+    "answer": "6"
+  },
+  {
+    "id": "v03-valid-0148",
+    "question": "Compute 130 / 10. Give an integer.",
+    "answer": "13"
+  },
+  {
+    "id": "v03-valid-0149",
+    "question": "What is 28 * 2?",
+    "answer": "56"
+  },
+  {
+    "id": "v03-valid-0150",
+    "question": "What is 180 + 56?",
+    "answer": "236"
+  },
+  {
+    "id": "v03-valid-0151",
+    "question": "In Python, what is the output of print(sum([7, 6, 2]))?",
+    "answer": "15"
+  },
+  {
+    "id": "v03-valid-0152",
+    "question": "In Python, what is the output of print(sum([39, 28, 2]))?",
+    "answer": "69"
+  },
+  {
+    "id": "v03-valid-0153",
+    "question": "Is 140 greater than 31? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0154",
+    "question": "Compute 183 - 2.",
+    "answer": "181"
+  },
+  {
+    "id": "v03-valid-0155",
+    "question": "Is 17 greater than 57? Answer yes or no.",
+    "answer": "no"
+  },
+  {
+    "id": "v03-valid-0156",
+    "question": "Solve for x: x + 40 = 53. Give x only.",
+    "answer": "13"
+  },
+  {
+    "id": "v03-valid-0157",
+    "question": "What is 96 + 43?",
+    "answer": "139"
+  },
+  {
+    "id": "v03-valid-0158",
+    "question": "What is 21 * 29?",
+    "answer": "609"
+  },
+  {
+    "id": "v03-valid-0159",
+    "question": "Compute 252 / 9. Give an integer.",
+    "answer": "28"
+  },
+  {
+    "id": "v03-valid-0160",
+    "question": "What is 18 * 26?",
+    "answer": "468"
+  },
+  {
+    "id": "v03-valid-0161",
+    "question": "Compute 133 - 12.",
+    "answer": "121"
+  },
+  {
+    "id": "v03-valid-0162",
+    "question": "In Python, what is the output of print(sum([60, 60, 2]))?",
+    "answer": "122"
+  },
+  {
+    "id": "v03-valid-0163",
+    "question": "احسب 197 + 4 وأجب بالعدد فقط.",
+    "answer": "201"
+  },
+  {
+    "id": "v03-valid-0164",
+    "question": "In Python, what is the output of print(sum([52, 59, 2]))?",
+    "answer": "113"
+  },
+  {
+    "id": "v03-valid-0165",
+    "question": "احسب 3 + 24 وأجب بالعدد فقط.",
+    "answer": "27"
+  },
+  {
+    "id": "v03-valid-0166",
+    "question": "What is 7 * 22?",
+    "answer": "154"
+  },
+  {
+    "id": "v03-valid-0167",
+    "question": "Compute 512 / 16. Give an integer.",
+    "answer": "32"
+  },
+  {
+    "id": "v03-valid-0168",
+    "question": "Is 181 greater than 97? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0169",
+    "question": "Compute 248 - 50.",
+    "answer": "198"
+  },
+  {
+    "id": "v03-valid-0170",
+    "question": "Compute 159 - 7.",
+    "answer": "152"
+  },
+  {
+    "id": "v03-valid-0171",
+    "question": "Solve for x: x + 27 = 106. Give x only.",
+    "answer": "79"
+  },
+  {
+    "id": "v03-valid-0172",
+    "question": "What is 101 + 33?",
+    "answer": "134"
+  },
+  {
+    "id": "v03-valid-0173",
+    "question": "What is 110 + 85?",
+    "answer": "195"
+  },
+  {
+    "id": "v03-valid-0174",
+    "question": "What is 7 * 9?",
+    "answer": "63"
+  },
+  {
+    "id": "v03-valid-0175",
+    "question": "Compute 38 / 2. Give an integer.",
+    "answer": "19"
+  },
+  {
+    "id": "v03-valid-0176",
+    "question": "احسب 104 + 61 وأجب بالعدد فقط.",
+    "answer": "165"
+  },
+  {
+    "id": "v03-valid-0177",
+    "question": "احسب 158 + 60 وأجب بالعدد فقط.",
+    "answer": "218"
+  },
+  {
+    "id": "v03-valid-0178",
+    "question": "Is 174 greater than 4? Answer yes or no.",
+    "answer": "yes"
+  },
+  {
+    "id": "v03-valid-0179",
+    "question": "What is 7 * 12?",
+    "answer": "84"
+  },
+  {
+    "id": "v03-valid-0180",
+    "question": "Compute 213 - 49.",
+    "answer": "164"
+  },
+  {
+    "id": "v03-valid-0181",
+    "question": "What is 26 * 5?",
+    "answer": "130"
+  },
+  {
+    "id": "v03-valid-0182",
+    "question": "What is 32 * 14?",
+    "answer": "448"
+  },
+  {
+    "id": "v03-valid-0183",
+    "question": "In Python, what is the output of print(sum([19, 52, 2]))?",
+    "answer": "73"
+  },
+  {
+    "id": "v03-valid-0184",
+    "question": "In Python, what is the output of print(sum([31, 3, 2]))?",
+    "answer": "36"
+  }
+]

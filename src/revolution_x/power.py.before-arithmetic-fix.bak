@@ -1,0 +1,94 @@
+"""Optional local system-level helper; does not alter the underlying model's weights.
+
+Deterministic arithmetic is an auditable external tool, not evidence that the LLM
+has learned mathematics. Model and tool answers must be benchmarked separately.
+"""
+from __future__ import annotations
+import ast
+import operator
+import re
+import unicodedata
+from dataclasses import dataclass
+from fractions import Fraction
+
+
+@dataclass
+class PowerReply:
+    text: str
+    source: str
+    original: str | None = None
+
+
+_ALLOWED = {ast.Add:operator.add, ast.Sub:operator.sub, ast.Mult:operator.mul,
+            ast.Div:operator.truediv}
+
+
+def _safe_value(node, depth=0) -> Fraction:
+    if depth > 10:
+        raise ValueError('Expression too deep')
+    if isinstance(node, ast.Constant) and type(node.value) is int and abs(node.value) < 1_000_000:
+        return Fraction(node.value)
+    if isinstance(node, ast.UnaryOp) and type(node.op) in (ast.UAdd,ast.USub):
+        value = _safe_value(node.operand,depth+1)
+        return value if type(node.op) is ast.UAdd else -value
+    if isinstance(node, ast.BinOp) and type(node.op) in _ALLOWED:
+        a,b=_safe_value(node.left,depth+1),_safe_value(node.right,depth+1)
+        if type(node.op) is ast.Div:
+            if not b: raise ValueError('Division by zero')
+            out = a/b
+        else:
+            out = _ALLOWED[type(node.op)](a,b)
+        if abs(out.numerator).bit_length()>80 or out.denominator.bit_length()>80:
+            raise ValueError('Magnitude too large')
+        return out
+    raise ValueError('Unsupported expression')
+
+
+def arithmetic_answer(prompt: str) -> str | None:
+    if len(prompt)>120:
+        return None
+    for pre in (r'what is\s+',r'calculate\s+',r'compute\s+',r'احسب\s+',
+                r'كم يساوي\s+',r'كم حاصل ضرب\s+'):
+        match=re.fullmatch(r'\s*'+pre+r'(.+?)\s*[؟?،.]?\s*',prompt,re.I)
+        if match:
+            expression=match.group(1)
+            break
+    else:
+        expression=prompt.strip()
+    expression=expression.rstrip('?؟. ').replace('×','*').replace('÷','/').replace('−','-')
+    normalized=[]
+    for ch in expression:
+        if ch.isdecimal():
+            normalized.append(str(unicodedata.decimal(ch)))
+        else:
+            normalized.append(ch)
+    expression=''.join(normalized)
+    # Only pure arithmetic; never interpret code, names or arbitrary strings.
+    if not re.fullmatch(r'[0-9\s()+*/\-]+',expression) or not expression:
+        return None
+    try:
+        result=_safe_value(ast.parse(expression,mode='eval').body)
+        return str(result.numerator) if result.denominator==1 else f'{result.numerator}/{result.denominator}'
+    except (SyntaxError, ValueError, ZeroDivisionError, OverflowError):
+        return None
+
+
+class PowerAssistant:
+    def __init__(self, model):
+        self.model=model
+
+    def answer(self, prompt:str, history:list[dict] | None=None) -> PowerReply:
+        # A verified tool can answer exact arithmetic. Never present this as LLM-only performance.
+        calc=arithmetic_answer(prompt)
+        if calc is not None:
+            return PowerReply(calc,'verified-arithmetic-tool')
+        output=self.model.answer(prompt,history=history).text
+        if not output.strip() or '<tool_call>' in output:
+            # One attempt to recover badly formatted generation; no silent grading fixes.
+            retry=self.model.answer('Answer the following question in plain text only, without tool tags. '\
+                                    'If unsure, say you are unsure.\nQuestion: '+prompt,history=history).text
+            if retry.strip() and '<tool_call>' not in retry:
+                return PowerReply(retry.strip(),'llm-format-retry',original=output)
+            return PowerReply('تعذّر توليد إجابة موثوقة لهذه الرسالة. جرّب صياغة أخرى.',
+                              'llm-generation-error',original=output)
+        return PowerReply(output,'llm')

@@ -31,9 +31,20 @@ def validate(directory: Path) -> dict:
         result[split] = {'count': len(lines), 'sha256': hashlib.sha256(data).hexdigest()}
     manifest = directory / 'manifest.json'
     if manifest.exists():
-        reference = json.loads(manifest.read_text())['files']
+        metadata = json.loads(manifest.read_text(encoding='utf-8'))
+        if 'files' in metadata:
+            reference = metadata['files']
+            lookup = lambda split: split  # v0.1-v0.3 manifest format
+        elif 'dataset' in metadata:
+            reference = metadata['dataset']
+            lookup = lambda split: f'{split}.jsonl'  # v0.4 manifest format
+        else:
+            raise ValueError('Unsupported manifest format: missing files/dataset')
+        if not isinstance(reference, dict):
+            raise ValueError('Invalid manifest: files/dataset must be an object')
         for split in result:
-            if result[split] != reference[split]:
+            expected = reference.get(lookup(split))
+            if result[split] != expected:
                 raise ValueError(f'Data hash/count mismatch in {split}')
     return result
 

@@ -1,0 +1,52 @@
+{
+  "version": "v0.2-curriculum-1",
+  "purpose": "Synthetic instruction-format training only",
+  "warning": "Not a benchmark of general model intelligence; held-out means exact examples not reused",
+  "files": {
+    "train": {
+      "count": 840,
+      "sha256": "ab74a70f0f263364c33d0186117828cf10db825a1380c313e269860a0daedd6d"
+    },
+    "valid": {
+      "count": 184,
+      "sha256": "aa6da25581d3a38653c97814652688f514bc343fb93f0f1e9b3a48f2150162ee"
+    },
+    "test": {
+      "count": 176,
+      "sha256": "8b4a75ada5fae57bda4d0a85420d10e11447eb6725197a363767b4da5c92c450"
+    }
+  },
+  "domains": {
+    "train": {
+      "logic": 105,
+      "algebra": 105,
+      "multiply": 105,
+      "arabic": 105,
+      "python": 105,
+      "add": 105,
+      "subtract": 105,
+      "divide": 105
+    },
+    "valid": {
+      "logic": 23,
+      "subtract": 23,
+      "algebra": 23,
+      "multiply": 23,
+      "divide": 23,
+      "add": 23,
+      "arabic": 23,
+      "python": 23
+    },
+    "test": {
+      "subtract": 22,
+      "python": 22,
+      "logic": 22,
+      "add": 22,
+      "arabic": 22,
+      "algebra": 22,
+      "multiply": 22,
+      "divide": 22
+    }
+  },
+  "heldout_sha256": "64568c91458855dfdab967dc0faeac6e0e6aa476a73e3b3198317c0380d08783"
+}

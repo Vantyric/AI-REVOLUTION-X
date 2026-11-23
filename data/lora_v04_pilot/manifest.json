@@ -1,0 +1,95 @@
+{
+  "version": "v0.4-executed-python-pilot-1",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "generation_seeds": {
+    "train": 4104,
+    "valid": 5104,
+    "test": 6104
+  },
+  "new_python_examples_per_family": {
+    "train": 64,
+    "valid": 16,
+    "test": 16
+  },
+  "families": [
+    "sum4",
+    "sum_negative",
+    "loop_sum",
+    "step_range",
+    "filter_evens",
+    "slice_sum",
+    "dictionary",
+    "function",
+    "enumerate",
+    "nested_loop"
+  ],
+  "distribution": {
+    "train": {
+      "dictionary": 64,
+      "enumerate": 64,
+      "filter_evens": 64,
+      "function": 64,
+      "loop_sum": 64,
+      "nested_loop": 64,
+      "slice_sum": 64,
+      "step_range": 64,
+      "sum4": 64,
+      "sum_negative": 64
+    },
+    "valid": {
+      "dictionary": 16,
+      "enumerate": 16,
+      "filter_evens": 16,
+      "function": 16,
+      "loop_sum": 16,
+      "nested_loop": 16,
+      "slice_sum": 16,
+      "step_range": 16,
+      "sum4": 16,
+      "sum_negative": 16
+    },
+    "test": {
+      "dictionary": 16,
+      "enumerate": 16,
+      "filter_evens": 16,
+      "function": 16,
+      "loop_sum": 16,
+      "nested_loop": 16,
+      "slice_sum": 16,
+      "step_range": 16,
+      "sum4": 16,
+      "sum_negative": 16
+    }
+  },
+  "retention_count": 240,
+  "retention_source_train_sha256": "f452fe0e3253a6dda94a0d4981da61cae49ab782dce345ffa8f5c6d508967c5a",
+  "dataset": {
+    "train.jsonl": {
+      "count": 880,
+      "sha256": "6328ead1d232d355680aec712d0f397b85e9251585b083a43fa00f68916fdeb7"
+    },
+    "valid.jsonl": {
+      "count": 160,
+      "sha256": "be23b18d2de56e1289e5dadc306d13ba33d6695718da611a3598480943dca0ed"
+    },
+    "test.jsonl": {
+      "count": 160,
+      "sha256": "0fd59c2faa67948386be91c44c6c0d1e3c7304d140ed5bfdb65b93bbfcccb926"
+    },
+    "valid_qa.json": {
+      "count": null,
+      "sha256": "ba1cbeee3233fd880e8e6472296f86aee06c75934b40302a69e1452da7339116"
+    },
+    "test_qa.json": {
+      "count": null,
+      "sha256": "b3a4694eda06b14099733f64e86fe85edeeccbe41c456375a97cd2ee082fc401"
+    }
+  },
+  "limitations": [
+    "Only synthetic Python snippet outputs; not full coding ability",
+    "Original v0.3 validation/test never used for training",
+    "New v0.4 test reserved, not used in training pilot",
+    "Hardcoded safe templates are executed with local Python",
+    "Prior adapters and source files unchanged"
+  ]
+}
