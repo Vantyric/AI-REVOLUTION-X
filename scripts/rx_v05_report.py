@@ -38,7 +38,10 @@ def generate(root, output):
         'original_artifact_verification':{'files':len(original['files']),'missing':missing,'changed':changed},
         'source_commit':subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()}
     (output/'REVOLUTION-X-v0.5-measured.json').write_text(json.dumps(measured,ensure_ascii=False,indent=2)+'\n')
-    lines=['# تقرير تطوير AI REVOLUTION X — v0.5','',
+    verdict = ('لم يثبت تحسن مقبول: رُفضت جميع الـCheckpoints وبقي النموذج الأساسي دون Adapter، والاختبار النهائي محجوز.'
+               if decision.get('candidate_status')=='all_rejected_on_development' else
+               'تُقرأ النتيجة النهائية المحددة أدناه ضمن حدود هذا الاختبار، دون اعتماد تلقائي للأوزان.')
+    lines=['# تقرير تطوير AI REVOLUTION X — v0.5','',verdict,'',
         'هذا التقرير مبني على تشغيل محلي فعلي. الأوزان الأساسية بقيت ثابتة، وتدربت أوزان LoRA جديدة. لا يُعتمد انخفاض Loss دليلاً على تفوق النموذج.', '',
         '## القرار والنتائج', '',
         f'- النموذج النشط: `{decision.get("production","base")}`. الاعتماد التلقائي: **معطّل**.',
