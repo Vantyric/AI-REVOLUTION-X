@@ -15,7 +15,6 @@ import subprocess
 import threading
 import time
 import numpy as np
-import psutil
 import mlx.core as mx
 import mlx.optimizers as optim
 from mlx.utils import tree_flatten
@@ -24,6 +23,7 @@ from mlx_lm.tuner.trainer import TrainingArgs, train, evaluate, iterate_batches
 from mlx_lm.tuner.callbacks import TrainingCallback
 from mlx_lm.tuner.utils import linear_to_lora_layers
 from revolution_x.sft import EncodedDataset, assistant_loss, INSTRUCT_TEMPLATE
+from revolution_x.resources import snapshot
 
 
 def fixed_batches(*args, **kwargs):
@@ -48,7 +48,7 @@ class Guard(TrainingCallback):
         self.bad = 0
         self.stop = None
         self.history = []
-        self.swap_start = psutil.swap_memory().used
+        self.swap_start = snapshot()['host_swap_used_bytes']
         self.finished = threading.Event()
         self.monitor = threading.Thread(target=self.watch, daemon=True)
         self.monitor.start()
@@ -61,13 +61,10 @@ class Guard(TrainingCallback):
     def watch(self):
         with (self.output/'resources.jsonl').open('x') as f:
             while not self.finished.is_set():
-                vm = psutil.virtual_memory()
-                value = {'seconds': time.monotonic(), 'rss_bytes': psutil.Process().memory_info().rss,
-                         'host_available_bytes': vm.available,
-                         'host_swap_used_bytes': psutil.swap_memory().used}
+                value = {'seconds': time.monotonic(), **snapshot()}
                 self.history.append(value)
                 f.write(json.dumps(value)+'\n'); f.flush()
-                if vm.available < 2*2**30:
+                if value['host_available_bytes'] < 2*2**30:
                     self.stop = 'Host available memory below 2GiB'
                 if value['host_swap_used_bytes'] > self.swap_start + 2*2**30:
                     self.stop = 'Host swap increased by more than 2GiB'
@@ -111,8 +108,8 @@ def main():
         raise ValueError('Pilot bounds exceeded')
     if a.batch not in (1, 2) or a.save_every < 1 or a.iters % a.save_every:
         raise ValueError('Invalid batch/checkpoint interval')
-    if psutil.virtual_memory().available < 7*2**30:
-        raise RuntimeError('Need 7GiB available before loading the model')
+    if snapshot()['host_available_bytes'] < 6*2**30:
+        raise RuntimeError('Need 6GiB reclaimable memory before loading the model')
     a.output.mkdir(parents=True, exist_ok=False)
     mx.set_memory_limit(12*2**30)
     mx.set_cache_limit(2*2**30)
