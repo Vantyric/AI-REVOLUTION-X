@@ -114,6 +114,8 @@ def main():
     mx.set_memory_limit(12*2**30)
     mx.set_cache_limit(2*2**30)
     random.seed(a.seed); np.random.seed(a.seed); mx.random.seed(a.seed)
+    start_commit = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
+    source_hashes = {str(p):digest(p) for p in (Path(__file__),Path('src/revolution_x/sft.py'))}
     t0 = time.perf_counter()
     model, tok = load(str(a.model))
     def read(name):
@@ -168,7 +170,7 @@ def main():
         'peak_mlx_bytes':mx.get_peak_memory(), 'trainable_parameters':sum(v.size for v in initial.values()),
         'adapter_delta_l2':math.sqrt(delta_squared), 'weights_actually_changed':delta_squared > 0,
         'config':config, 'data_sha256':{s:digest(a.data/(s+'.jsonl')) for s in ('train','valid')},
-        'git_commit':subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
+        'git_commit_at_start':start_commit, 'source_sha256':source_hashes,
         'versions':{k:importlib.metadata.version(k) for k in ('mlx','mlx-lm','transformers','numpy')},
         'checkpoints':{f.name:digest(f) for f in sorted(a.output.glob('*adapters.safetensors'))},
         'resources':{'max_rss_bytes':max(x['rss_bytes'] for x in guard.history),

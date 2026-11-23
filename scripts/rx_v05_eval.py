@@ -16,7 +16,7 @@ from mlx_lm.tuner.utils import linear_to_lora_layers
 from mlx.utils import tree_flatten
 from revolution_x.llm import DEFAULT_SYSTEM
 from revolution_x.eval import parse_integer_answer, normalize
-from revolution_x.sft import render_chat, INSTRUCT_TEMPLATE
+from revolution_x.sft import render_chat, INSTRUCT_TEMPLATE, EncodedDataset, assistant_loss
 
 
 def digest(path):
@@ -46,6 +46,13 @@ def evaluate_suite(model, tokenizer, model_path, checkpoint, data, target, legac
     items, prompts = [], hashlib.sha256()
     sampler = make_sampler(temp=0)
     model.eval()
+    nll = None
+    if not legacy:
+        from mlx_lm.tuner.trainer import evaluate as evaluate_nll
+        ds = EncodedDataset([{'messages':r['eval_messages']+[{'role':'assistant','content':str(r['answer'])}]} for r in rows], tokenizer)
+        import numpy as np
+        np.random.seed(17505)
+        nll = evaluate_nll(model,ds,1,-1,max_seq_length=512,loss=assistant_loss)
     for i,r in enumerate(rows):
         prompt = render_chat(tokenizer, r['eval_messages'], tokenize=False, add_generation_prompt=True)
         prompt_ids = tokenizer.encode(prompt, add_special_tokens=False)
@@ -69,7 +76,7 @@ def evaluate_suite(model, tokenizer, model_path, checkpoint, data, target, legac
             'chat_template_sha256':hashlib.sha256(INSTRUCT_TEMPLATE.encode()).hexdigest(),
             'adapter':str(checkpoint) if checkpoint else None,
             'adapter_sha256':digest(checkpoint) if checkpoint else None},
-        'n':len(rows), 'accuracy':sum(x['correct'] for x in items)/len(rows),
+        'n':len(rows), 'accuracy':sum(x['correct'] for x in items)/len(rows), 'assistant_validation_nll':nll,
         'wall_seconds':time.perf_counter()-start, 'peak_mlx_bytes':mx.get_peak_memory(), 'items':items}
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
     return report
