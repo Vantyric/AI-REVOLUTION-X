@@ -126,7 +126,8 @@ def main():
     model.freeze()
     lora = {'rank':8, 'dropout':0.0, 'scale':20.0}
     linear_to_lora_layers(model, a.layers, lora)
-    initial = {k:v.copy() for k,v in tree_flatten(model.trainable_parameters())}
+    # MLX arrays are immutable; retain evaluated initial values before updates.
+    initial = {k:mx.array(v) for k,v in tree_flatten(model.trainable_parameters())}
     mx.eval(initial)
     config = {'fine_tune_type':'lora', 'num_layers':a.layers, 'lora_parameters':lora,
         'model':str(a.model), 'data':str(a.data), 'batch_size':a.batch,
