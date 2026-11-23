@@ -115,3 +115,11 @@ AI-REVOLUTION-X/
 - No API calls to GPT/Claude/Gemini; fair comparisons need fixed test samples, same data access/budgets, disclosed model versions, and measured uncertainty.
 
 **Status:** code can be tested on a CPU machine. Local 4B inference, LoRA update success, and GPU/RAM fit remain unverified until run on the Mac.
+# v0.5 local research update
+
+The production model remains the unmodified Qwen base. No adapter is automatically
+accepted. Start with [the v0.5 protocol](docs/v05_protocol.md), which documents the
+measured template and padding-mask defects in the installed MLX-LM 0.32.2 path.
+Use `scripts/rx_v05_train.py` for new controlled trials; older training scripts
+remain preserved for reproducibility and use the legacy supervision path.
+

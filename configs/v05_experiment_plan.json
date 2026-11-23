@@ -1,0 +1,58 @@
+{
+  "version": "0.5.0",
+  "local_only": true,
+  "base_snapshot": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "upstream": "Qwen/Qwen3-4B-Instruct-2507",
+  "production_adapter": null,
+  "experiments": [
+    {
+      "id": "A-fix-only",
+      "hypothesis": "Correct Instruct rendering and excluding padding produce valid supervision without phantom think tokens.",
+      "data": "data/lora_v04_pilot",
+      "lr": 0.000001,
+      "iterations": 20,
+      "checkpoints": [10, 20],
+      "layers": 4,
+      "batch": 1,
+      "seed": 505,
+      "limits": "Compared with v0.4 this also changes seed and doubles steps; does not isolate a training-effect cause. The no-training token audit isolates the supervision defect."
+    },
+    {
+      "id": "B-grouped-curriculum",
+      "hypothesis": "A larger but bounded update budget on executed, structurally grouped examples improves unseen program-output accuracy while retaining prior skills.",
+      "data": "data/lora_v05",
+      "lr": 0.00001,
+      "iterations": 80,
+      "checkpoints": [40, 80],
+      "layers": 4,
+      "batch": 2,
+      "seed": 505,
+      "limits": "Data, learning rate, batch and update budget change together as an engineering candidate recipe; no causal claim for any single factor."
+    }
+  ],
+  "dev_gate": {
+    "v05_dev_min_net_gain_cases": 3,
+    "v04_python_min_net_gain_cases": 0,
+    "retention_max_regressed_cases": 1,
+    "smoke_max_regressed_cases": 0,
+    "invalid_outputs_allowed": 0
+  },
+  "final_confirmation": {
+    "candidates": 1,
+    "test": "data/lora_v05/test_qa.json",
+    "min_accuracy_gain": 0.05,
+    "one_sided_exact_p_max": 0.05,
+    "selection": "Among dev-gate passers: dev net gain, then legacy Python net gain, then lower dev NLL. Freeze choice before unsealing final test.",
+    "no_auto_promotion": true,
+    "no_dev_passer": "Keep test sealed, reject all candidates and retain base."
+  },
+  "safety": {
+    "mlx_memory_limit_GiB": 12,
+    "process_rss_stop_GiB": 14,
+    "min_reclaimable_host_GiB": 2,
+    "max_new_swap_GiB": 2,
+    "validation_stop": "NLL exceeds baseline + 0.5 twice, or any nonfinite loss",
+    "overwrite_existing_artifacts": false,
+    "external_reporting": false
+  }
+}
