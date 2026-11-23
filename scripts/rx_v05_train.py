@@ -61,7 +61,12 @@ class Guard(TrainingCallback):
     def watch(self):
         with (self.output/'resources.jsonl').open('x') as f:
             while not self.finished.is_set():
-                value = {'seconds': time.monotonic(), **snapshot()}
+                try:
+                    value = {'seconds': time.monotonic(), **snapshot()}
+                except Exception as exc:
+                    self.stop = f'Resource monitor failed: {exc}'
+                    self.append({'kind':'monitor_failure','error':self.stop})
+                    return
                 self.history.append(value)
                 f.write(json.dumps(value)+'\n'); f.flush()
                 if value['host_available_bytes'] < 2*2**30:
@@ -173,10 +178,10 @@ def main():
         'git_commit_at_start':start_commit, 'source_sha256':source_hashes,
         'versions':{k:importlib.metadata.version(k) for k in ('mlx','mlx-lm','transformers','numpy')},
         'checkpoints':{f.name:digest(f) for f in sorted(a.output.glob('*adapters.safetensors'))},
-        'resources':{'max_rss_bytes':max(x['rss_bytes'] for x in guard.history),
-            'min_host_available_bytes':min(x['host_available_bytes'] for x in guard.history),
+        'resources':{'max_rss_bytes':max((x['rss_bytes'] for x in guard.history),default=None),
+            'min_host_available_bytes':min((x['host_available_bytes'] for x in guard.history),default=None),
             'initial_swap_bytes':guard.swap_start,
-            'max_swap_bytes':max(x['host_swap_used_bytes'] for x in guard.history)},
+            'max_swap_bytes':max((x['host_swap_used_bytes'] for x in guard.history),default=None)},
         'resume_note':'LoRA files contain weights only; optimizer state is not checkpointed by MLX-LM trainer. Use fresh independent seeds for new runs.',
         'promoted':False}
     (a.output/'experiment.json').write_text(json.dumps(report, indent=2)+'\n')
