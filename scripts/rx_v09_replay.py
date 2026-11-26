@@ -61,15 +61,22 @@ def main():
     outcomes=[]
     for seed in (909,910):
         output=Path(f'runtime/adapters/v09-replay-{seed}')
-        call(['scripts/rx_v09_replay_train.py','--model',paths['base'],'--data',TRAINING,'--output',output,
-            '--seed',seed,'--updates',160,'--save-every',80,'--targets','all','--replay-data',replay])
+        training_args=['scripts/rx_v09_replay_train.py','--model',paths['base'],'--data',TRAINING,'--output',output,
+            '--seed',seed,'--updates',160,'--save-every',80,'--targets','all','--replay-data',replay]
+        call(training_args+['--stop-after',80])
         for step in (80,160):
             checkpoint=output/f'step-{step:06}.safetensors'
             result=REPORTS/f'replay-{seed}-{step:06}-development.json'
             regression=REPORTS/f'replay-{seed}-{step:06}-regression.json'
             evaluate(paths['base'],ROOT/'development-pilot.json',result,checkpoint)
             evaluate(paths['base'],Path('runtime/v08/data-v3/development.json'),regression,checkpoint)
-            outcomes.append(compare(result,regression))
+            decision=compare(result,regression);outcomes.append(decision)
+            if step==80:
+                safe=(decision['primary']['gain']>=-.02 and all(
+                    (row['base']-row['candidate'])/row['n']<=.1
+                    for part in ('primary','regression') for row in decision[part]['domains'].values()))
+                if not safe:break
+                call(training_args+['--resume',output/'step-000080.state.json'])
         if seed==909 and not any(row['passes_development'] for row in outcomes):break
     write_json(REPORTS/'replay-decision.json',{'executed':True,'outcomes':outcomes,'promoted':False,
         'change':'Half of corrected reasoning-data sequences replaced by verified full-response replay at equal optimizer and microbatch count. The matched no-replay control is v09-reason-909.'})

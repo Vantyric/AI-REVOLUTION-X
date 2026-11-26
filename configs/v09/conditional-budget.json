@@ -1,0 +1,8 @@
+{
+  "replay_control": "50% verified base-response replay against the corrected reasoning-data control, all linear targets in four layers, seed 909; replicate only a passing recipe.",
+  "target_ablation": "If replay still fails all development gates, change only to Q/V attention targets, with the same replay ratio, data, rank, scale, learning rate, planned 160-step cosine schedule and seeds.",
+  "quality_early_stop": "First stop at 80 on the planned 160-step schedule. Resume only if primary gain >= -0.02 and no primary or retained domain loses over 0.10 absolute accuracy. Acceptance gates stay unchanged and stricter than continuation.",
+  "maximum_additional_updates": 640,
+  "confirmation_access": "Only after a frozen passing selection",
+  "auto_promotion": false
+}
