@@ -43,7 +43,7 @@ DIALECT = [
 def record(split, group, domain, prompt, answer, *, scorer='exact', difficulty=2, language='ar', **extra):
     return dict(id=group, group=group, split=split, domain=domain, language=language,
         difficulty=difficulty, source='authored', question=prompt, answer=answer, scorer=scorer,
-        messages=[{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt}],
+        messages=[{'role': 'system', 'content': ('Return only a complete Python function. Do not add examples or explanation.' if domain == 'python-code' else SYSTEM)}, {'role': 'user', 'content': prompt}],
         verified=True, **extra)
 
 
@@ -305,17 +305,17 @@ def main(args):
                     'id':row['id'],'difficulty':row['difficulty'],'domain':row['domain']},ensure_ascii=False)+'\n')
         files[path.name]=file_sha256(path)
     write_json(args.output/'rejected.json',factory.rejections)
-    manifest=factory.summary() | {'schema':1,'version':'v08.2','seed':808,'sources':SOURCES,
+    manifest=factory.summary() | {'schema':1,'version':'v08.3','seed':808,'sources':SOURCES,
         'source_sha256':{p.name:file_sha256(p) for p in (gsm_path,code_path)},'files':files,
         'split_domains':{s:dict(Counter(row['domain'] for row in rows)) for s,rows in by_split.items()},
         'split_groups':{s:len({r['group'] for r in rows}) for s,rows in by_split.items()},
         'unreviewed_human_items':'Iraqi phrase labels are authored. Human native-speaker review is pending.'}
     write_json(args.output/'manifest.json',manifest)
-    write_json('docs/measurements/v08/data-v2-manifest.json',manifest)
+    write_json('docs/measurements/v08/data-v3-manifest.json',manifest)
     print(json.dumps({k:v for k,v in manifest.items() if k not in {'files','sources'}},ensure_ascii=False,indent=2))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--output',type=Path,default=Path('runtime/v08/data-v2'))
+    parser.add_argument('--output',type=Path,default=Path('runtime/v08/data-v3'))
     main(parser.parse_args())

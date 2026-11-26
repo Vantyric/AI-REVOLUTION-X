@@ -81,8 +81,8 @@ def collect(data, output, model):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('operation',choices=('prepare','collect'))
-    p.add_argument('--data',type=Path,default=Path('runtime/v08/data-v2'))
-    p.add_argument('--output',type=Path,default=Path('runtime/v08/distillation'))
+    p.add_argument('--data',type=Path,default=Path('runtime/v08/data-v3'))
+    p.add_argument('--output',type=Path,default=Path('runtime/v08/distillation-v3'))
     p.add_argument('--model',type=Path)
     a=p.parse_args()
     if a.operation=='prepare': prepare(a.data,a.output)

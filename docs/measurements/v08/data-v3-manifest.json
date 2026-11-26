@@ -1,0 +1,128 @@
+{
+  "accepted": 1640,
+  "rejected": 311,
+  "domains": {
+    "arabic-math": 133,
+    "code-trace": 133,
+    "arabic-instruction": 124,
+    "calc": 62,
+    "logic": 133,
+    "direct": 63,
+    "iraqi-comprehension": 32,
+    "math-en": 850,
+    "python-code": 110
+  },
+  "splits": {
+    "confirmation": 231,
+    "final_locked": 230,
+    "development": 88,
+    "validation": 47,
+    "train": 1044
+  },
+  "languages": {
+    "ar": 648,
+    "ar-IQ": 32,
+    "en": 960
+  },
+  "rejection_reasons": {
+    "exact_duplicate_or_exposed_prompt": 22,
+    "reference_verification_failed": 289
+  },
+  "deduplication": "NFKC exact, word-fourgram Jaccard >= 0.88, explicit group split isolation",
+  "semantic_limit": "No embedding or human semantic deduplication has been performed.",
+  "schema": 1,
+  "version": "v08.3",
+  "seed": 808,
+  "sources": {
+    "authored": {
+      "license": "MIT",
+      "url": "local-authored-v08",
+      "verification": "deterministic oracles and authored labels; native-speaker review pending"
+    },
+    "gsm8k": {
+      "license": "MIT",
+      "url": "https://github.com/openai/grade-school-math",
+      "verification": "arithmetic annotations and final result cross-check; prose not independently proven"
+    },
+    "mbpp": {
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+      "attribution": "Austin et al., Program Synthesis with Large Language Models, Google Research",
+      "verification": "reference assertions in isolated restricted Python worker"
+    }
+  },
+  "source_sha256": {
+    "gsm8k-train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "mbpp.json": "ca95deaa9a01ef0a6f439f88bcf0dd3db3563d22f22aad6cae04ebb9a8d8c8e9"
+  },
+  "files": {
+    "train.json": "7120b54222b0a00a471b16c552a115d49a92d39182f63f176349d920a49954aa",
+    "validation.json": "0ca81454a8f608e0f9e1e4df436588f2d5a32a7a83d2cf7a02f2b545595343a3",
+    "development.json": "f12766c6de57c774d63c8a77b8785a57252ae26b9ff4c4bb63aa81e1b8bcd222",
+    "confirmation.json": "e79c8c62962f1e25c3e7b308e396bc6455b04f5852e9a5616d21e80ff06637cf",
+    "final_locked.json": "6bcf915b00cb9bac110a3c105aa6794d107dfdf73e0d361b1d1d4e8dc45477a2",
+    "train.jsonl": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+    "valid.jsonl": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85"
+  },
+  "split_domains": {
+    "train": {
+      "arabic-math": 30,
+      "code-trace": 30,
+      "arabic-instruction": 30,
+      "calc": 14,
+      "logic": 30,
+      "direct": 14,
+      "iraqi-comprehension": 8,
+      "math-en": 850,
+      "python-code": 38
+    },
+    "validation": {
+      "arabic-math": 8,
+      "code-trace": 8,
+      "arabic-instruction": 8,
+      "calc": 4,
+      "logic": 8,
+      "direct": 3,
+      "iraqi-comprehension": 4,
+      "python-code": 4
+    },
+    "development": {
+      "arabic-math": 16,
+      "code-trace": 16,
+      "arabic-instruction": 16,
+      "calc": 6,
+      "logic": 15,
+      "direct": 7,
+      "iraqi-comprehension": 8,
+      "python-code": 4
+    },
+    "confirmation": {
+      "arabic-math": 40,
+      "code-trace": 40,
+      "arabic-instruction": 35,
+      "calc": 18,
+      "logic": 40,
+      "direct": 20,
+      "iraqi-comprehension": 6,
+      "python-code": 32
+    },
+    "final_locked": {
+      "arabic-math": 39,
+      "code-trace": 39,
+      "arabic-instruction": 35,
+      "calc": 20,
+      "logic": 40,
+      "direct": 19,
+      "iraqi-comprehension": 6,
+      "python-code": 32
+    }
+  },
+  "split_groups": {
+    "train": 913,
+    "validation": 25,
+    "development": 29,
+    "confirmation": 55,
+    "final_locked": 55
+  },
+  "unreviewed_human_items": "Iraqi phrase labels are authored. Human native-speaker review is pending."
+}

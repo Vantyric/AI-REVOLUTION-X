@@ -13,7 +13,7 @@ export TRANSFORMERS_OFFLINE=1
 python scripts/rx_v08_data.py --output runtime/v08/data-reproduction
 python scripts/rx_v08_eval.py --model "$MODEL" \
   --data runtime/v08/public-fair.json --output reports/v08/reproduction-public.json
-python scripts/rx_v08_train.py --model "$MODEL" --data runtime/v08/data-v2 \
+python scripts/rx_v08_train.py --model "$MODEL" --data runtime/v08/data-v3 \
   --output runtime/adapters/v08-reproduction-808 --seed 808 \
   --updates 80 --save-every 40 --preserve 0.2
 ```

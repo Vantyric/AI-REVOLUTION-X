@@ -1,5 +1,6 @@
 """Actual local MLX inference. Does not send prompts to a hosted API."""
 from copy import deepcopy
+from . import __version__
 from dataclasses import dataclass
 from time import perf_counter
 
@@ -7,7 +8,7 @@ from time import perf_counter
 DEFAULT_MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
 QUICK_TEST_MODEL = "mlx-community/Qwen2.5-0.5B-Instruct-4bit"
 DEFAULT_SYSTEM = (
-    "You are REVOLUTION-X v0.1, a local experimental language model. "
+    f"You are REVOLUTION-X v{__version__}, a local experimental language model. "
     "Be accurate, explain uncertainty, and reply in the user's language."
 )
 

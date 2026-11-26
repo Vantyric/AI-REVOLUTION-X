@@ -7,8 +7,8 @@ from revolution_x.research import file_sha256,write_json
 
 
 def main():
-    source=Path('runtime/v08/data-v2')
-    output=Path('runtime/v08/curriculum-data')
+    source=Path('runtime/v08/data-v3')
+    output=Path('runtime/v08/curriculum-v3-data')
     output.mkdir(exist_ok=False)
     rows=[json.loads(line) for line in (source/'train.jsonl').read_text().splitlines()]
     counts=Counter()

@@ -35,7 +35,7 @@ def run():
     control=json.loads((REPORTS/'resume-verification.json').read_text())
     if not control['bitwise_equal']:raise RuntimeError('Resume control failed')
     base=json.loads((ROOT/'paths.json').read_text())['base']
-    data=ROOT/'data-v2'
+    data=ROOT/'data-v3'
     evaluate(base,data/'development.json',REPORTS/'base-development.json')
     paths=json.loads((ROOT/'paths.json').read_text())
     evaluate(paths['nine'],data/'development.json',REPORTS/'nine-development.json')
@@ -45,7 +45,7 @@ def run():
         output=Path('runtime/adapters')/('v08-'+arm['id'])
         end=output/f"experiment-through-{arm['updates']:06}.json"
         if not end.exists():
-            training_data=ROOT/'curriculum-data' if arm.get('curriculum') else data
+            training_data=ROOT/'curriculum-v3-data' if arm.get('curriculum') else data
             args=['scripts/rx_v08_train.py','--model',base,'--data',str(training_data),'--output',str(output),
                   '--seed',str(arm['seed']),'--updates',str(arm['updates']),'--save-every','40',
                   '--preserve',str(arm['preserve'])]
