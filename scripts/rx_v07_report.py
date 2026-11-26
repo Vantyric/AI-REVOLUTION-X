@@ -108,9 +108,30 @@ lines += ['', '## Scratch والمنتج', '',
           'واجهة الويب والـAPI تشتركان في تحميل MLX من إعداد المشغّل فقط. يُتحقق من ملفات LoRA المطابقة لبصمات الأساس، ومن دليل اعتماد صريح للمحادثة. فحص Linux/CUDA جاهز للتشغيل على مضيف يملك CUDA. هذه البيئة Darwin دون Docker أو CUDA، لذلك لم يُنفذ اختبار Linux الكامل ولم تبدأ خدمة استضافة. النشر العام يحتاج موافقتك.',
           '',
           'استئناف البحث من التراجع المحدد في تتبّع Python واختبار اتباع التعليمات العربية. احجز مجموعة جديدة لأي تعديل بعد مشاهدة نتائج هذه الدفعة. في التشغيل، وفّر مضيف Linux/CUDA ونسخة Transformers كاملة قبل خطوة القبول.']
+followup = {}
+for trial in sorted((repo/'reports/v071').glob('*-dev.json')):
+    followup[trial.stem]=load(trial)['domains']
+if followup:
+    lines += ['', '## الجولة اللاحقة للرياضيات والبرمجة', '',
+              'تدريب جديد من الأساس يضم 276 مثالاً، منها 132 مسألة عربية محلولة، و12 إصلاح دالة بمحاولات سليمة ومعطوبة متحققة، و132 مثال إعادة تشغيل من التدريب السابق. لا يستعمل الاختبار المحجوز السابق لاختيار المرشحين. عينة التطوير الجديدة فيها 28 حالة، وعينة التأكيد الجديدة 56 حالة.',
+              '', '| مرشح التطوير | الرياضيات العربية | تنفيذ الدالة |','|---|---:|---:|']
+    for name,domains in followup.items():
+        lines.append('| '+name+' | '+' | '.join(cells({'domains':domains},('arabic-math-explained','mbpp-pure')))+' |')
+    for name in ('selection','selection-scaled','decision'):
+        f=repo/'reports/v071'/f'{name}.json'
+        if f.is_file():
+            followup[name]=load(f)
+    if 'decision' in followup:
+        result=followup['decision']
+        lo,hi=result['grouped_ci95']
+        lines += ['',f"فرق التأكيد {result['gain']*100:+.2f} نقطة مئوية على {result['n']} حالة، وفاصل 95% [{lo*100:+.2f}، {hi*100:+.2f}]. اجتياز البوابة = {result['passes_confirm']}."]
+    elif 'selection-scaled' in followup and followup['selection-scaled']['chosen'] is None:
+        lines += ['', 'مقادير LoRA الكاملة والمخفضة لم تجتز بوابة التطوير. بقيت مجموعة التأكيد الجديدة محجوزة.']
+    elif 'selection' in followup and followup['selection']['chosen'] is None:
+        lines += ['', 'لم تجتز الأوزان الكاملة بوابة التطوير. فحص المقادير المخفضة منفصل.']
 (repo/'docs/v07_measured_ar.md').write_text('\n'.join(lines)+'\n')
 (reports/'compact-summary.json').write_text(json.dumps({'confirmation':decision,'training':measured,
-    'public':variants,'cache_groups':[{'prefix_tokens':g['prefix_tokens'],'metrics':g['metrics'],
+    'public':variants,'followup':followup,'cache_groups':[{'prefix_tokens':g['prefix_tokens'],'metrics':g['metrics'],
     'identical':g['identical'],'kv4_identical':g['kv4_identical']} for g in cache.get('groups',[])],
     'paired_tool_exact':{'n':len(tool_rows),'base':sum(r['model_exact'] for r in tool_rows),
     'tool':sum(r['tool_exact'] for r in tool_rows),'base_numeric_suffix':sum(r['numeric_correct'] for r in tool_rows)}},ensure_ascii=False,indent=2)+'\n')

@@ -1,0 +1,18 @@
+{
+  "train": 276,
+  "verified_arabic_repairs": 12,
+  "valid": {
+    "arabic-math-explained": 16,
+    "mbpp-pure": 12
+  },
+  "test": {
+    "arabic-math-explained": 32,
+    "mbpp-pure": 24
+  },
+  "files": {
+    "train.jsonl": "2905ddc96ed6ea10d5f905fc58566df17e5fc82e90c5d78e18f52248afd6a5a2",
+    "valid.jsonl": "f47d8247c40812e40985784bf864cefb9b8c99decd2d854cef0a10e0e558d9c3",
+    "valid_qa.json": "b56cdd0c37769911b43fd6790dd55c3b85273ac6c5e4685562e880324f3ed2cf",
+    "test_qa.json": "ffa8500fcea6a7156a7b71e79ef547b6067dde020c735e1cbdf8472670ae3110"
+  }
+}
