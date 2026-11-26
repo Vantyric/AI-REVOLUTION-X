@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from . import __version__
 from .doctor import save_inventory
 from .llm import DEFAULT_MODEL, QUICK_TEST_MODEL, LocalModel
 from .memory import MemoryStore
@@ -14,7 +15,7 @@ def _llm(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="revolution-x", description="AI REVOLUTION X v0.1")
+    parser = argparse.ArgumentParser(prog="revolution-x", description=f"AI REVOLUTION X v{__version__}")
     subs = parser.add_subparsers(dest="cmd", required=True)
     doctor = subs.add_parser("doctor", help="Read-only hardware inventory of THIS machine")
     doctor.add_argument("--output", default="reports/local_hardware.json")
@@ -70,7 +71,7 @@ def main(argv=None):
         return 0
     if args.cmd == "chat":
         history = []
-        print("REVOLUTION-X v0.1 (local). /exit to quit, /clear to clear this chat")
+        print(f"REVOLUTION-X v{__version__} (local). /exit to quit, /clear to clear this chat")
         while True:
             try:
                 prompt = input("You> ")

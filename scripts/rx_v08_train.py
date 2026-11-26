@@ -318,7 +318,9 @@ if __name__=='__main__':
     p.add_argument('--stop-after',type=int)
     a=p.parse_args()
     if (not 1<=a.updates<=200 or not 1<=a.layers<=8 or not 1<=a.accumulate<=4
-        or a.rank not in (4,8,16) or not 0<a.lr<=3e-5 or not 0<a.scale<=32 or not 0<=a.preserve<=1):
+        or a.rank not in (4,8,16) or not 0<a.lr<=3e-5 or not 0<a.scale<=32 or not 0<=a.preserve<=1
+        or not 1<=a.save_every<=200 or not 0<a.clip<=10 or not 0<a.beta<=2
+        or (a.stop_after is not None and not 1<=a.stop_after<=a.updates)):
         p.error('Local experiment bounds exceeded')
     import fcntl
     lock=Path('runtime/v08/metal.lock')
