@@ -28,6 +28,9 @@ def correct(row, prediction):
     if domain == 'gsm8k':
         match = re.search(r'(?im)^\s*\**(?:final(?: answer)?|answer)\**\s*:\s*\**\s*([+-]?[\d,]+(?:\.\d+)?)\**[.!]?\s*$', text)
         return bool(match and match[1].replace(',','') == expected)
+    if domain == 'bbh-explained':
+        match = re.search(r'(?im)^\s*\**(?:final(?: answer)?|answer)\**\s*:\s*\**\(?([A-C])\)?\**[.!]?\s*$', text)
+        return bool(match and match[1].upper() == expected)
     if domain in CHOICE:
         match = re.fullmatch(r'\(?([A-D])\)?[. ]?', text)
         return bool(match and match[1] == expected)
@@ -82,7 +85,7 @@ def evaluate(model_path, dataset, output, checkpoint=None, native_template=False
         else:
             tokens = [render_chat(tokenizer,r['messages'],add_generation_prompt=True) for r in cases]
         prompts.extend(tokens)
-        limits = [256 if r['domain'] in {'gsm8k','mbpp-pure'} else 24 if r['domain']=='arabic-instruction' else 8 for r in cases]
+        limits = [256 if r['domain'] in {'gsm8k','mbpp-pure','bbh-explained'} else 24 if r['domain']=='arabic-instruction' else 8 for r in cases]
         responses=batch_generate(model,tokenizer,tokens,max_tokens=limits,
                                  completion_batch_size=batch,prefill_batch_size=batch)
         for row, text in zip(cases,responses.texts,strict=True):
