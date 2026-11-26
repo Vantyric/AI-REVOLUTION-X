@@ -25,13 +25,12 @@ def test_loss_gradient_excludes_padding_and_prompt():
 
 
 def test_fixed_template_has_only_assistant_answer_targets():
-    from pathlib import Path
-    from mlx_lm import load
-    from revolution_x.sft import encode_chat,render_chat
-    root=Path('<local>/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots')
-    # Tokenizer only: do not load the model a second time during unit checks.
+    from revolution_x.llm import DEFAULT_MODEL
+    from revolution_x.sft import encode_chat
     from transformers import AutoTokenizer
-    tok=AutoTokenizer.from_pretrained(str(next(root.iterdir())),local_files_only=True)
+
+    snapshot = os.environ.get('RX_TEST_MODEL', DEFAULT_MODEL)
+    tok = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
     messages=[{'role':'system','content':'Be accurate.'},{'role':'user','content':'6*7?'},{'role':'assistant','content':'42'}]
     tokens,offset=encode_chat(tok,messages)
     assert tok.decode(tokens[offset:])=='42<|im_end|>\n'
