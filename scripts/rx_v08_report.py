@@ -41,6 +41,19 @@ def main(registry_path):
             f"{experiment['resources']['wall_seconds']:.1f}",f"{experiment['resources']['peak_mlx_bytes']/1e9:.2f}"])
     cache=read(reports/'cache-diagnosis.json')
     precision=read(reports/'cache-precision.json')
+    acceptance=read(reports/'cache-independent-acceptance.json') if (reports/'cache-independent-acceptance.json').exists() else None
+    acceptance_ar=[];acceptance_en=[]
+    if acceptance:
+        hits=sum(group['token_matches'] for group in acceptance['groups'])
+        acceptance_rows=[[group['prefix_tokens'],f"{group['token_matches']}/{group['n']}",
+            f"{group['full_first_median']:.3f} → {group['cached_first_median']:.3f}",
+            f"{group['full_total_median']:.3f} → {group['cached_total_median']:.3f}",
+            f"{group['full_decode_tps_median']:.1f} → {group['cached_decode_tps_median']:.1f}",
+            f"{group['setup_seconds']:.3f}",f"{group['cache_bytes']/1e6:.1f}"] for group in acceptance['groups']]
+        acceptance_ar=['',f"اختبار Float32 المستقل أضاف {acceptance['n']} طلباً، وحقق تطابقاً رمزياً في {hits}/{acceptance['n']}. قرار بوابة الكاش: {acceptance['passes_cache_parity']}. تضم العينة 60 صيغة سؤال جديدة تُعاد عبر أربع مقدمات، وليست 240 مهارة مستقلة. المقارنة داخل حساب Float32 فقط؛ اختلافه عن مخرجات الدقة الأصلية غير مقاس. لم يُفعّل افتراضياً.",'']
+        acceptance_ar+=table(['رموز المقدمة','تطابق الرموز','أول رمز كامل ثم كاش s','الإجابة كاملة ثم كاش s','رمز/s كامل ثم كاش','إنشاء s','الكاش MB'],acceptance_rows)
+        acceptance_en=['',f"A preregistered independent Float32 cache suite adds {acceptance['n']} requests and matches {hits}/{acceptance['n']} token sequences. Cache-parity gate: {acceptance['passes_cache_parity']}. Sixty fresh question variants are repeated across four prefixes, so these are not 240 independent skills. The comparison uses Float32 on both paths. Native-precision output equivalence remains unmeasured, and default activation remains disabled.",'']
+        acceptance_en+=table(['Prefix tokens','Token parity','Full → cached TTFT s','Full → cached total s','Full → cached token/s','Setup s','Cache MB'],acceptance_rows)
     cache_rows=[[g['prefix_tokens'],f"{g['exact_match']}/{g['n']}",f"{g['full_correct']}/{g['n']}",
         f"{g['cached_correct']}/{g['n']}",f"{g['full_first_median']:.3f}",f"{g['cached_first_median']:.3f}",
         f"{g['setup_seconds']:.3f}",f"{g['cache_bytes']/1e6:.1f}"] for g in cache['groups']]
@@ -86,12 +99,14 @@ def main(registry_path):
          '## نتائج التطوير لجميع نقاط الحفظ','']
     ar+=table(['المرشح','رياضيات عربية','تتبع Python','تعليمات عربية','CALC','DIRECT','ترتيب منطقي','فهم عراقي','تنفيذ Python'],development)
     ar+=['','بوابة التطوير تتطلب خمس نقاط مئوية على الأقل مع حماية المجالات وحالات DIRECT. بوابة التأكيد تضيف حداً أدنى موجباً لفاصل ثقة زوجي مجمّع 95%. اختبارات المحتوى بعد إزالة وسوم التنسيق تشخيص لاحق منفصل ولا تدخل اختيار المرشح.','',
+         'فُحص 23 مرشحاً على التطوير. ارتفع أفضل مرشح محافظ على المجالات من 48/88 إلى 50/88 فقط، وفاصل الفرق المجمع يشمل الصفر. حقق معدل 3e-5 نتيجة إجمالية 60/88، لكنه خفض الرياضيات العربية من 16/16 إلى 7/16 والفهم العراقي من 7/8 إلى 4/8، فرفض. أدى توسيع الأهداف إلى 56/88 مع بقاء خسارة الفهم العراقي، فرفض أيضاً.','',
+         'في تشخيص المحتوى اللاحق، يحقق الأساس 11/16 في محتوى التعليمات العربية مقابل 0/16 بصيغتها الصارمة. يحقق فرع جميع الأهداف 12/16 محتوى و4/16 صيغة. لذلك لا يجوز تفسير كل تحسن في الدرجة الصارمة على أنه اكتساب معرفة أو استدلال جديد.','',
          '## الكاش والدقة العددية','']
     ar+=table(['رموز المقدمة','تطابق النص','صحيح كامل','صحيح بالكاش','أول رمز كامل s','أول رمز كاش s','إنشاء الكاش s','حجم الكاش MB'],cache_rows)
     ar+=['','على 120 طلباً تطابق النص في 113/120، واتفق حكم صحة الإجابة بين المسارين في 120/120. حافظت نسخة الكاش الأصلية على بصمتها وإزاحتها. تكرر المخرج الكامل بثبات في 16 فحصاً. كانت مطابقة KV 8-bit الرمزية 17/18 ضمن عينته الخاصة.','',
          f"على الحالات السبع المختارة للتشخيص، حقق المسار الأصلي {precision['runs'][0]['token_matches']}/7 تطابقاً رمزياً وFloat32 {precision['runs'][1]['token_matches']}/7. انخفض أكبر فرق Logits من {precision['runs'][0]['max_abs_logit_difference']:.6f} إلى {precision['runs'][1]['max_abs_logit_difference']:.6f}. هذه قرينة على أثر التقريب العددي بين مساري الحساب. الاختيار التشخيصي جاء من حالات اختلاف معروفة ويحتاج اختبار قبول مستقل قبل تفعيل إعداد جديد.",'',
-         'عند قراءة سرعة الكاش، أضف كلفة الإنشاء موزعة على مرات الاستخدام. تبقى مساحة الكاش كلفة مقيمة. أرقام MLX وحجم RSS والذاكرة الموحدة مقاييس مختلفة. قياس الطاقة والحرارة غير متاح.','',
-         '## Scratch وTokenizer','']
+         'عند قراءة سرعة الكاش، أضف كلفة الإنشاء موزعة على مرات الاستخدام. تبقى مساحة الكاش كلفة مقيمة. أرقام MLX وحجم RSS والذاكرة الموحدة مقاييس مختلفة. قياس الطاقة والحرارة غير متاح.','']
+    ar+=acceptance_ar+['','## Scratch وTokenizer','']
     ar+=table(['المعمارية','البذرة','المعاملات','رموز التدريب','NLL الاختبار','زمن s'],scratch_rows)
     ar+=['','تستخدم المقارنة الرموز نفسها و240 تحديثاً وعمق حساب مقداره كتلتان لكل خطوة. مشاركة الطبقة عند العرض نفسه تقلل التخزين مع تراجع NLL. تقريب المعاملات بعرض 88 يضيف عمليات حسابية. بلغت دقة توليد أجوبة الجمع 0/100 لكل نقطة حفظ، لذلك يقتصر الاستنتاج على نمذجة البايتات والتكلفة. نجح Round-trip في كل عينات Byte وBPE وUnigram المقاسة.','',
          '## الاستدلال والأدوات والمنتج','',
@@ -131,11 +146,12 @@ def main(registry_path):
     en+=table(['Candidate','Arabic math','Python tracing','Arabic instructions','CALC','DIRECT','Ordering','Iraqi meaning','Python execution'],development)
     en+=['',outcome_en,'',
          'The fixed gate requires at least five percentage points, protected-domain accuracy and individual DIRECT preservation. Confirmation also requires a strictly positive lower bound from 10,000 paired group-bootstrap resamples. This avoids treating generated variants as independent observations. Small domain samples and the limited number of groups constrain detection of small effects. Post-hoc content extraction diagnoses formatting separately and cannot choose checkpoints.','',
+         'Twenty-three development candidates were compared. The best protected-domain result is 50/88 versus 48/88, with a grouped difference interval including zero. The high-rate adapter reaches 60/88 while reducing Arabic math from 16/16 to 7/16 and Iraqi comprehension from 7/8 to 4/8. All-target adaptation reaches 56/88 with the same Iraqi regression. Both are rejected. Post-hoc Arabic instruction content is 11/16 for the base and 12/16 for all-target adaptation, compared with strict scores of 0/16 and 4/16. Strict-format gains are therefore not synonymous with new reasoning knowledge.','',
          '## Efficiency and cache analysis','']
     en+=table(['Prefix tokens','Exact parity','Full correct','Cached correct','Full TTFT s','Cached TTFT s','Setup s','Cache MB'],cache_rows)
     en+=['','Exact cache output parity is 113/120 and answer-validity status agrees on 120/120. The shared prefix has identical token IDs, its state hash and offsets remain intact after cloned use, and 16 repeated full generations are stable. On the seven selected mismatch cases, native computation reproduces zero token matches and Float32 floating tensors produce seven matches. Maximum logit difference falls from 0.75 to approximately 0.000209. The result supports a numerical explanation and requires an independently sampled acceptance suite. Cache setup, storage and repeated-use amortization belong to its cost. The cache remains opt-in.','',
-         'The separate eight-bit KV slice reaches token parity on 17/18 cases. It has its own task/output configuration. The historical four-bit KV experiment uses a different slice and is reported separately. Efficiency normalization by nominal billions of parameters and peak allocator memory is descriptive. It does not define a universal intelligence metric.','',
-         '## Scratch architecture and tokenizers','']
+         'The separate eight-bit KV slice reaches token parity on 17/18 cases. It has its own task/output configuration. The historical four-bit KV experiment uses a different slice and is reported separately. Efficiency normalization by nominal billions of parameters and peak allocator memory is descriptive. It does not define a universal intelligence metric.','']
+    en+=acceptance_en+['','## Scratch architecture and tokenizers','']
     en+=table(['Architecture','Seed','Parameters','Training tokens','Test NLL','Seconds'],scratch_rows)
     en+=['','At fixed width and block count, sharing reduces stored parameters and worsens NLL. Increasing the shared width nearly matches the independent parameter count and improves NLL with more arithmetic work. Each checkpoint generates 0/100 exact held-out addition answers after three training demonstrations. The evidence supports a limited byte-language-model tradeoff. Byte/BPE/Unigram studies record exact round trips, compression and encoding cost on development text without changing any pretrained Qwen tokenizer.','',
          '## Inference-time and product engineering','',

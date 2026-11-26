@@ -60,7 +60,7 @@ def main(registry_path,output):
     figure.text(.5,.01,'48 GSM8K questions. Wilson 95% intervals. Suite time includes generation and grading.',ha='center',fontsize=9)
     figure.tight_layout(rect=(0,.05,1,.94))
     figure.savefig(output/'public-efficiency.png',dpi=180);figure.savefig(output/'public-efficiency.pdf');plt.close(figure)
-    figure,axis=plt.subplots(figsize=(8,4.8))
+    figure,axis=plt.subplots(figsize=(12,5.4))
     baseline=json.loads(Path('reports/v08/base-development.json').read_text())
     baseline_accuracy=100*sum(row['correct'] for row in baseline['items'])/len(baseline['items'])
     axis.axhline(baseline_accuracy,color='#777777',linestyle='--',label='Original foundation')
@@ -73,8 +73,9 @@ def main(registry_path,output):
     axis.set_xlabel('Run time to completed optimizer step (seconds)')
     axis.set_ylabel('Strict development pass rate (%)')
     axis.set_title('Development outcomes across training arms')
-    axis.grid(alpha=.2);axis.legend(fontsize=8,frameon=False)
-    figure.tight_layout();figure.savefig(output/'training-quality.png',dpi=180);figure.savefig(output/'training-quality.pdf');plt.close(figure)
+    axis.grid(alpha=.2);axis.legend(fontsize=8,frameon=False,loc='upper left',bbox_to_anchor=(1.01,1))
+    figure.text(.5,.01,'88 format-sensitive development cases. Aggregate gains do not override protected-domain regressions.',ha='center',fontsize=9)
+    figure.tight_layout(rect=(0,.04,1,1));figure.savefig(output/'training-quality.png',dpi=180);figure.savefig(output/'training-quality.pdf');plt.close(figure)
     print('Wrote resource and development figures',output,flush=True)
 
 
