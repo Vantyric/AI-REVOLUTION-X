@@ -25,9 +25,10 @@ def main(registry_path):
     reports=Path('reports/v08')
     selection=read(reports/'selection.json')
     public=[]
+    model_names={'base':'Qwen3-4B','four':'Qwen3.5-4B','nine':'Qwen3.5-9B'}
     for label in ('base','four','nine'):
         report=read(reports/f'public-{label}-rescore.json')
-        public.append([label,*scores(report,('gsm8k','bbh-explained','mmmlu-ar','mbpp-pure','ifeval-slice')),
+        public.append([model_names[label],*scores(report,('gsm8k','bbh-explained','mmmlu-ar','mbpp-pure','ifeval-slice')),
                        f"{report['this_session_seconds']:.1f}",f"{report['peak_mlx_bytes']/1e9:.2f}",report['budget_exhausted']])
     development=[]
     domains=('arabic-math','code-trace','arabic-instruction','calc','direct','logic','iraqi-comprehension','python-code')
@@ -111,7 +112,7 @@ def main(registry_path):
     ar+=['','تستخدم المقارنة الرموز نفسها و240 تحديثاً وعمق حساب مقداره كتلتان لكل خطوة. مشاركة الطبقة عند العرض نفسه تقلل التخزين مع تراجع NLL. تقريب المعاملات بعرض 88 يضيف عمليات حسابية. بلغت دقة توليد أجوبة الجمع 0/100 لكل نقطة حفظ، لذلك يقتصر الاستنتاج على نمذجة البايتات والتكلفة. نجح Round-trip في كل عينات Byte وBPE وUnigram المقاسة.','',
          '## الاستدلال والأدوات والمنتج','',
          f"بميزانية 512 رمزاً لكل حالة برمجية، حقق الجواب المنفرد {inference['greedy_hidden']}/{inference['n']} على الاختبارات المحجوبة عن الاختيار. حقق أول مرشح عشوائي {inference['first_sample_hidden']}/{inference['n']} والاختيار من مرشحين {inference['selected_hidden']}/{inference['n']}. التغير يجمع أخذ العينات والاختبار الظاهر ومرورَي Prefill، ويجب نسبته إلى الاستدلال والنظام.",'',
-         f"اجتازت Wheel مستقلة {wheel['tests_passed']} اختباراً برمجياً، واجتاز اختبارا Metal فحص Loss الحقيقي. اختُبر HTTP محلياً للواجهة والحالة والحاسبة وحد الطلبات. يُنسب جواب الحاسبة إلى الأداة. يقيد مخطط الأدوات صلاحيات الإدخال، ويُعاد طلب تنسيق النص مرة واحدة عند ظهور وسوم أدوات. كتابة النتائج ذرية وتحافظ على الملف السابق عند تعارض الكتابة.",'',
+         f"اجتازت Wheel مثبتة في بيئة Python معزولة على الماك {wheel['tests_passed']} اختباراً برمجياً، واجتاز اختبارا Metal فحص Loss الحقيقي بصورة منفصلة. اختُبر HTTP محلياً للواجهة والحالة والحاسبة وحد الطلبات. يُنسب جواب الحاسبة إلى الأداة. يقيد مخطط الأدوات صلاحيات الإدخال، ويُعاد طلب تنسيق النص مرة واحدة عند ظهور وسوم أدوات. كتابة النتائج ذرية وتحافظ على الملف السابق عند تعارض الكتابة.",'',
          'أصبح مدخل train_adapter.sh المعتاد يستخدم التدريب المدقق مع حفظ صيغة ملفات الـAdapter التي يتوقعها مدخل التقييم. أثبت تشغيل فعلي من خطوتين توافق المدخلين، وحقق الأساس والمعدل 8/8 في فحص التشغيل الصغير. هذا يثبت سلامة المسار البرمجي دون ادعاء تحسن في الذكاء.','',
          'بُنيت بطاقات النموذج والبيانات ووثائق التراخيص وإعادة الإنتاج والـAPI والأمان. تراخيص الكود MIT وAdapters Qwen المضافة Apache-2.0، مع حفظ نسب الأصول. ملفات Linux/CUDA جاهزة، واختبار النموذج الكامل مؤجل بطلب المستخدم. النشر الخارجي غير منفذ.','',
          '## الملفات والاستئناف','',

@@ -6,6 +6,14 @@ separate local artifacts. Never treat a code archive as an archive of weights.
 The private `runtime/v08/paths.json` maps the labels base, four and nine to
 operator-provisioned directories. The source release excludes that file.
 
+The local evidence review archive contains the selected train/validation/
+development payloads, the public suite, generated responses and training
+events. Its manifest distinguishes original file hashes from portable JSON
+hashes after operator-path redaction. Confirmation and final locked payloads
+are excluded. The separate weights archive includes graded experimental LoRA
+checkpoints and the six Scratch research checkpoints. These archives are local
+review deliverables and carry no automatic approval or publication status.
+
 ```bash
 export PYTHONPATH=src
 export HF_HUB_OFFLINE=1
@@ -47,3 +55,10 @@ replaces only teacher answers that pass verification.
 produce separate reports. Keep previous experiment directories when changing a
 recipe. Final locked data requires a frozen selection and a passed confirmation.
 The public comparison and controls cannot automatically activate adapters.
+
+`rx_v08_cache_accept.py` evaluates 240 fresh requests across four prefixes in
+Float32. It compares full and reused-prefix computation at the same precision;
+it does not establish equivalence to the native-precision deployment.
+`rx_v08_api_model_review.py` loads the installed review wheel and the real MLX
+foundation through loopback HTTP with tools disabled. It is an interoperability
+smoke test, separate from the capability suites.

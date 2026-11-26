@@ -17,6 +17,14 @@ base weights or derivatives requires their own notices. Generated teacher
 responses retain their question-source lineage and teacher revision. A passing
 verifier establishes only the documented result or code assertions.
 
+MBPP attribution: Jacob Austin et al., Google Research, *Program Synthesis with
+Large Language Models*. The selected training/evaluation rows and executable
+reference assertions originate from
+[the MBPP dataset](https://huggingface.co/datasets/google-research-datasets/mbpp)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Local derivatives
+add chat instructions, filtering, verified targets and split metadata. Source
+task identifiers and dataset hashes are preserved in the data manifests.
+
 Dependencies are installed separately under their respective licenses. The
 source review archive excludes pretrained weights, local databases and private
 model paths. Scratch model weights are trained within this project from the
