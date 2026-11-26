@@ -1,0 +1,11 @@
+{
+  "phase": "conditional early-checkpoint recovery",
+  "condition": "Use only if the preceding development candidates fail the fixed gate.",
+  "hypothesis": "The high-rate run first learned useful behavior and then forgot protected skills. A checkpoint before step 40 may retain a better balance than scaling the final adapter.",
+  "training_trajectory": "Reproduce seed 808, learning rate 3e-5, planned cosine schedule of 80 updates, Q/V targets and prompt anchors. Save at 20 and 40, and stop at 40.",
+  "comparison": "Compare the recovered step-40 adapter hash with the original high-rate step-40 adapter. Reuse its generation result only if the hashes match exactly.",
+  "new_candidate": "Step 20",
+  "max_extra_optimizer_updates": 40,
+  "confirmation_access": false,
+  "auto_promote": false
+}
