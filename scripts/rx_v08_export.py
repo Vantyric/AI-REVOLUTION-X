@@ -100,14 +100,21 @@ def archive_evidence(output):
     with tarfile.open(output,'x:gz') as archive:
         for source in sorted(set(paths)):
             if source.suffix=='.jsonl':
-                content=''.join(json.dumps(redact(json.loads(line)),ensure_ascii=False)+'\n'
-                    for line in source.read_text().splitlines() if line.strip()).encode()
-            else:content=(json.dumps(redact(json.loads(source.read_text())),ensure_ascii=False,indent=2)+'\n').encode()
+                parsed=[json.loads(line) for line in source.read_text().splitlines() if line.strip()]
+                sanitized=[redact(row) for row in parsed]
+                content=(source.read_bytes() if sanitized==parsed else
+                    ''.join(json.dumps(row,ensure_ascii=False)+'\n' for row in sanitized).encode())
+            else:
+                parsed=json.loads(source.read_text())
+                sanitized=redact(parsed)
+                content=(source.read_bytes() if sanitized==parsed else
+                    (json.dumps(sanitized,ensure_ascii=False,indent=2)+'\n').encode())
             info=tarfile.TarInfo('AI-REVOLUTION-X-evidence/'+str(source))
             info.size=len(content);info.mode=0o644
             archive.addfile(info,io.BytesIO(content))
-            records.append({'path':str(source),'original_sha256':file_sha256(source),
-                            'portable_sha256':hashlib.sha256(content).hexdigest()})
+            original=file_sha256(source);portable_digest=hashlib.sha256(content).hexdigest()
+            records.append({'path':str(source),'original_sha256':original,
+                            'portable_sha256':portable_digest,'byte_identical':original==portable_digest})
         metadata={'files':records,'redaction':'Operator paths replaced; case text, tokens and scores retained.',
                   'sealed_splits_included':False,'license':'See THIRD_PARTY_NOTICES.md and dataset source manifests.'}
         content=(json.dumps(metadata,indent=2)+'\n').encode()
