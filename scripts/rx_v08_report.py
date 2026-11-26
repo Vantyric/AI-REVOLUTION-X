@@ -49,7 +49,7 @@ def main(registry_path):
                    f"{r['test_nll']:.4f}",f"{r['seconds']:.3f}"] for r in scratch]
     teacher=read('runtime/v08/distillation-v3/distillation-manifest.json')
     inference=read(reports/'inference-code-search.json')
-    wheel=read(reports/'wheel-review-atomic.json') if (reports/'wheel-review-atomic.json').exists() else read(reports/'wheel-review.json')
+    wheel=next(read(reports/name) for name in ('wheel-review-final.json','wheel-review-atomic.json','wheel-review.json') if (reports/name).exists())
     confirmation=read(reports/'confirmation-decision.json') if (reports/'confirmation-decision.json').exists() else None
     chosen=selection['chosen']
     if chosen:
@@ -82,6 +82,7 @@ def main(registry_path):
     ar+=['','رموز التدريب في الجدول تخص تسلسلات SFT أو أزواج DPO التي عولجت. لا تشمل كل تمريرات KL والتحقق المسبق. زمن التشغيل يشمل إعداد التجربة والتحقق. عدد خطوات المحسن وحده لا يمثل كلفة متساوية بين جميع الطرق. ضُبطت مقارنة حفظ المعرفة بتغيير معامل KL وحده، ومقارنة التدرج تغيّر ترتيب الصعوبة وعدد الرموز الفعلي.','',
          f"قبل المعلم المحلي {teacher['accepted']}/{teacher['tasks']} استجابة بعد التصحيح، واستبعد {teacher['rejected']}. تشمل الاستجابات المقبولة حلولاً برمجية مجتازة للاختبارات. نُفذ نقل الاستجابات كتبديلات داخل بيانات التدريب، ثم دُرّبت أوزان طالب حقيقية. بقيت جميع الاستجابات المرفوضة محفوظة.",'',
          'تجربة DPO قصيرة تستخدم تفضيلات من التدريب فقط. زارت هذه الجولة أول 20 زوجاً حسابياً. أزواج البرمجة أُعدت وتحققت، ويجب توثيق أي استعمال لاحق لها. المكافأة مشتقة من صحة الحساب أو الاختبارات، دون مكافأة لطول الجواب.','',
+         'اختبرت مراحل لاحقة رفع معدل التعلم إلى 3e-5، وتخفيف Adapter خطياً، وتثبيت 137 موضعاً يتنبأ الأساس برمزها الصحيح، وتوسيع أهداف LoRA في الطبقات الأربع نفسها إلى جميع التحويلات الخطية المدعومة. استعادة نقطة مبكرة تعيد مسار الـ80 خطوة المخطط له حتى الخطوة 40 وتتحقق من التطابق البتي. تسجل ملفات القرار شروط التوسع والبذور المنفذة؛ لم تُنفذ بذرة ثانية لفرع فشل شرطه الأول.','',
          '## نتائج التطوير لجميع نقاط الحفظ','']
     ar+=table(['المرشح','رياضيات عربية','تتبع Python','تعليمات عربية','CALC','DIRECT','ترتيب منطقي','فهم عراقي','تنفيذ Python'],development)
     ar+=['','بوابة التطوير تتطلب خمس نقاط مئوية على الأقل مع حماية المجالات وحالات DIRECT. بوابة التأكيد تضيف حداً أدنى موجباً لفاصل ثقة زوجي مجمّع 95%. اختبارات المحتوى بعد إزالة وسوم التنسيق تشخيص لاحق منفصل ولا تدخل اختيار المرشح.','',
@@ -96,6 +97,7 @@ def main(registry_path):
          '## الاستدلال والأدوات والمنتج','',
          f"بميزانية 512 رمزاً لكل حالة برمجية، حقق الجواب المنفرد {inference['greedy_hidden']}/{inference['n']} على الاختبارات المحجوبة عن الاختيار. حقق أول مرشح عشوائي {inference['first_sample_hidden']}/{inference['n']} والاختيار من مرشحين {inference['selected_hidden']}/{inference['n']}. التغير يجمع أخذ العينات والاختبار الظاهر ومرورَي Prefill، ويجب نسبته إلى الاستدلال والنظام.",'',
          f"اجتازت Wheel مستقلة {wheel['tests_passed']} اختباراً برمجياً، واجتاز اختبارا Metal فحص Loss الحقيقي. اختُبر HTTP محلياً للواجهة والحالة والحاسبة وحد الطلبات. يُنسب جواب الحاسبة إلى الأداة. يقيد مخطط الأدوات صلاحيات الإدخال، ويُعاد طلب تنسيق النص مرة واحدة عند ظهور وسوم أدوات. كتابة النتائج ذرية وتحافظ على الملف السابق عند تعارض الكتابة.",'',
+         'أصبح مدخل train_adapter.sh المعتاد يستخدم التدريب المدقق مع حفظ صيغة ملفات الـAdapter التي يتوقعها مدخل التقييم. أثبت تشغيل فعلي من خطوتين توافق المدخلين، وحقق الأساس والمعدل 8/8 في فحص التشغيل الصغير. هذا يثبت سلامة المسار البرمجي دون ادعاء تحسن في الذكاء.','',
          'بُنيت بطاقات النموذج والبيانات ووثائق التراخيص وإعادة الإنتاج والـAPI والأمان. تراخيص الكود MIT وAdapters Qwen المضافة Apache-2.0، مع حفظ نسب الأصول. ملفات Linux/CUDA جاهزة، واختبار النموذج الكامل مؤجل بطلب المستخدم. النشر الخارجي غير منفذ.','',
          '## الملفات والاستئناف','',
          'البيانات داخل runtime/v08، والأوزان ونقاط الحفظ داخل runtime/adapters/v08-*، ونتائج الحالات داخل reports/v08. سجل JSON/CSV والرسوم داخل docs/measurements/v08. الاستئناف من state.json يحفظ الإعدادات وبصمات البيانات والمصدر وحالة المحسن. اجتاز الضبط المرجعي مقارنة بتية مع تشغيل متصل.','',
@@ -124,6 +126,7 @@ def main(registry_path):
     en+=table(['Experiment','Sequence tokens','Trainable parameters','Adapter L2 delta','Validation NLL','Wall seconds','Peak MLX GB'],training)
     en+=['','Sequence-token counts exclude auxiliary preservation and validation forwards. Wall time includes experiment setup and validation. The registry records induced weight-update Frobenius norms, source/data/checkpoint hashes, software versions, RSS and swap observations. A changed tensor hash establishes a weight update. Generation evaluation establishes whether that update is useful.','',
          f"The local teacher accepted {teacher['accepted']} of {teacher['tasks']} outputs under the corrected instructions and strict verifier. Accepted responses substitute within the same training pool. Rejected responses remain available for review. The DPO feasibility run visits 20 arithmetic preference pairs from the training split. Its prepared programming pairs are outside this run’s visited prefix.",'',
+         'Conditional refinements test a 3e-5 learning rate, linear adapter attenuation, 137 training-only correct-token preservation positions and all supported linear targets within the same four layers. Earlier-checkpoint recovery repeats the planned 80-step schedule through step 40 and checks byte equality before reusing prior evaluation. Decision records distinguish executed seeds from conditional replications that did not qualify.','',
          '## Development, ablations and statistical analysis','']
     en+=table(['Candidate','Arabic math','Python tracing','Arabic instructions','CALC','DIRECT','Ordering','Iraqi meaning','Python execution'],development)
     en+=['',outcome_en,'',
@@ -138,6 +141,7 @@ def main(registry_path):
          '## Inference-time and product engineering','',
          f"Under a 512-token output allowance, a single greedy response passes {inference['greedy_hidden']}/{inference['n']} hidden code tests. Two 256-token samples with visible-test selection pass {inference['selected_hidden']}/{inference['n']}; the first sample already passes {inference['first_sample_hidden']}/{inference['n']}. Two prefills, sampling and a verifier change the computation. This experiment establishes no isolated verifier gain or weight improvement.",'',
          'The API validates structured arithmetic permissions and attributes tool results. It retries malformed control-tag output once, enforces a bounded request rate and protects concurrent model work. Arabic note retrieval normalization and explicit deletion have regression coverage. A clean wheel installation, source-byte comparison, local HTTP checks and explicit Metal loss tests validate the product within the measured environment. Result publication is atomic and refuses replacement of existing evidence.','',
+         'The familiar train_adapter.sh entry now delegates to audited supervision and preserves the expected root adapter filenames. A real two-update run followed by the normal evaluation entry returns 8/8 for both base and tuned smoke cases. This validates launcher interoperability and does not establish a capability gain.','',
          '## Failure analysis and limitations','',
          'Loss reductions frequently exceed generation gains. Short-answer instructions can provoke reasoning or final markers, so formatting and content diverge. Ambiguous numbered object labels sometimes trigger irrelevant periodic-table reasoning. Teacher errors and unsupported code syntax limit accepted distillation records. Small preferences and anchors have limited coverage. Synthetic families, incomplete human review, restricted code execution, desktop timing noise and exposed public questions constrain generalization. Cross-platform full-model Linux/CUDA and Windows execution remain unverified.','',
          '## Reproducibility and continuation','',

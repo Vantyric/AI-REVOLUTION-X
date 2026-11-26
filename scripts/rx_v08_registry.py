@@ -18,9 +18,11 @@ def portable(value):
 
 def main(output):
     experiments=[]
-    for path in sorted(Path('runtime/adapters').glob('v08-*/experiment-through-*.json')):
+    outcomes=list(Path('runtime/adapters').glob('v08-*/experiment-through-*.json'))
+    outcomes+=list(Path('runtime/adapters').glob('qwen3-4b-v08-*/checked-run/experiment-through-*.json'))
+    for path in sorted(outcomes):
         report=json.loads(path.read_text())
-        job=path.parent.name
+        job=path.parent.parent.name if path.parent.name=='checked-run' else path.parent.name
         evaluations=[]
         for evaluation in sorted(Path('reports/v08').glob('*-development.json')):
             data=json.loads(evaluation.read_text())
@@ -35,7 +37,11 @@ def main(output):
                     'training_sequence_tokens_at_checkpoint':event['tokens_consumed'],
                     'domains':data['domains'],'budget_exhausted':data['budget_exhausted']})
         config=report['config']
-        if config['mode']=='dpo':hypothesis='Verified preference pairs may improve correct-answer preference without generation regressions.'
+        if path.parent.name=='checked-run':hypothesis='The familiar shell entry must preserve its artifact contract while using audited supervision.'
+        elif config['mode']=='dpo':hypothesis='Verified preference pairs may improve correct-answer preference without generation regressions.'
+        elif config.get('anchor_mode')=='correct-tokens':hypothesis='Anchoring verified tokens already predicted correctly by the base may reduce forgetting at a fixed high learning rate.'
+        elif config.get('targets')=='all':hypothesis='Expanding the same four layers from Q/V to all supported linear targets may improve instruction learning without regressions.'
+        elif 'early' in job:hypothesis='An earlier checkpoint on the same high-rate trajectory may improve the balance before forgetting.'
         elif config.get('curriculum'):hypothesis='A syntax/length difficulty schedule may change sample efficiency at the same optimizer budget.'
         elif 'distilled' in job:hypothesis='Verified local teacher responses may improve development generation at a matched 40-update budget.'
         elif config['preserve']==0:hypothesis='A matched zero-preservation arm isolates the coarsened KL term.'
@@ -46,6 +52,8 @@ def main(output):
             'git_commit':report['git_commit_at_start'],'training_configuration':portable(config),
             'seed':config['seed'],'training_tokens':report['consumed_training_tokens'],
             'trainable_parameters':report['trainable_parameters'],
+            'anchor_count':report.get('preservation_anchor_count'),
+            'anchor_domain_counts':report.get('preservation_anchor_domains'),
             'checkpoints':report['checkpoint_sha256'],'resources':{
                 key:report[key] for key in ('peak_mlx_bytes','wall_seconds','resources_initial','resources_final','resource_peaks','min_host_available_bytes')},
             'weight_delta_l2':report['adapter_delta_l2'],

@@ -1,0 +1,14 @@
+{
+  "phase": "independent Float32 cache acceptance",
+  "reason": "The seven previously selected mismatch cases support a numerical hypothesis but cannot establish acceptance.",
+  "cases": 240,
+  "contexts_ledger_lines": [15, 40, 85, 160],
+  "domains": ["arithmetic", "arabic-json", "ledger-retrieval", "boolean-json", "python-trace", "sorting"],
+  "selection": "Deterministic new inputs, no selected failure cases, no training or checkpoint selection.",
+  "precision": "Convert floating model tensors to Float32 in memory, preserving packed integer weights.",
+  "comparison": "Full Float32 generation versus prefix-reused Float32 generation with identical token IDs and greedy decoding.",
+  "gate": "All 240 token sequences must match, with no validity disagreement or original-cache mutation.",
+  "output_tokens_per_generation": 48,
+  "default_activation": false,
+  "limitations": "This tests cache parity within Float32 computation. It does not establish parity with native precision, free-text semantics, or an intelligence gain."
+}

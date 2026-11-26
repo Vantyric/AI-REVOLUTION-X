@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -56,12 +57,63 @@ def archive_adapters(output):
                 append_bytes(archive,prefix+'/development-evidence.json',(json.dumps(portable(evidence),indent=2)+'\n').encode())
                 records.append({'path':prefix+'/adapters.safetensors','sha256':digest,
                                 'evaluation_sha256':file_sha256(evaluated[digest]),'license':'Apache-2.0','scope':'research'})
+        for weight in sorted(Path('runtime/v08/architecture-lab').glob('*.pt')):
+            prefix='scratch/'+weight.name
+            append_bytes(archive,prefix,weight.read_bytes())
+            records.append({'path':prefix,'sha256':file_sha256(weight),'license':'MIT','scope':'scratch research',
+                            'evaluation_sha256':file_sha256(Path('reports/v08/architecture-lab.json'))})
         append_bytes(archive,'manifest.json',(json.dumps({'artifacts':records,'promoted':False,
             'limitations':'Development evidence alone cannot approve general chat. Use the independent decision report.'},indent=2)+'\n').encode())
     return records
 
 
-def validate_source(path):
+def redact(value):
+    value=portable(value)
+    if isinstance(value,dict):return {key:redact(item) for key,item in value.items()}
+    if isinstance(value,list):return [redact(item) for item in value]
+    if isinstance(value,str):return re.sub(r'/(?:Users|home)/[^/\s\"\']+/', '<local>/',value)
+    return value
+
+
+def archive_evidence(output):
+    """Keep raw case text while removing operator-specific paths from metadata."""
+    paths=list(Path('reports/v08').glob('*.json'))+list(Path('reports/v08').glob('*.jsonl'))
+    paths+=list(Path('reports').glob('qwen3-4b-v08-entry-smoke-*.json'))
+    data=Path('runtime/v08/data-v3')
+    paths+=[data/name for name in ('train.json','train.jsonl','valid.jsonl','validation.json',
+                                  'development.json','preferences.json','manifest.json')]
+    paths.append(Path('runtime/v08/public-fair.json'))
+    for directory in ('distillation-v3','curriculum-v3-data'):
+        paths+=list(Path('runtime/v08',directory).rglob('*.json'))
+        paths+=list(Path('runtime/v08',directory).rglob('*.jsonl'))
+    for run in Path('runtime/adapters').glob('v08-*'):
+        paths+=list(run.glob('experiment-through-*.json'))+list(run.glob('events.jsonl'))+list(run.glob('derivation.json'))
+    paths+=list(Path('runtime/adapters').glob('qwen3-4b-v08-*/checked-run/experiment-through-*.json'))
+    paths+=list(Path('runtime/adapters').glob('qwen3-4b-v08-*/checked-run/events.jsonl'))
+    records=[]
+    with tarfile.open(output,'x:gz') as archive:
+        for source in sorted(set(paths)):
+            if source.suffix=='.jsonl':
+                content=''.join(json.dumps(redact(json.loads(line)),ensure_ascii=False)+'\n'
+                    for line in source.read_text().splitlines() if line.strip()).encode()
+            else:content=(json.dumps(redact(json.loads(source.read_text())),ensure_ascii=False,indent=2)+'\n').encode()
+            info=tarfile.TarInfo('AI-REVOLUTION-X-evidence/'+str(source))
+            info.size=len(content);info.mode=0o644
+            archive.addfile(info,io.BytesIO(content))
+            records.append({'path':str(source),'original_sha256':file_sha256(source),
+                            'portable_sha256':hashlib.sha256(content).hexdigest()})
+        metadata={'files':records,'redaction':'Operator paths replaced; case text, tokens and scores retained.',
+                  'sealed_splits_included':False,'license':'See THIRD_PARTY_NOTICES.md and dataset source manifests.'}
+        content=(json.dumps(metadata,indent=2)+'\n').encode()
+        info=tarfile.TarInfo('AI-REVOLUTION-X-evidence/manifest.json');info.size=len(content);info.mode=0o644
+        archive.addfile(info,io.BytesIO(content))
+        content=Path('THIRD_PARTY_NOTICES.md').read_bytes()
+        info=tarfile.TarInfo('AI-REVOLUTION-X-evidence/THIRD_PARTY_NOTICES.md');info.size=len(content);info.mode=0o644
+        archive.addfile(info,io.BytesIO(content))
+    return records
+
+
+def validate_source(path, *, allow_research_runtime=False):
     credentials=re.compile(rb'(?:sk-[A-Za-z0-9_-]{32,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
     private_paths=re.compile(rb'/(?:Users|home)/[A-Za-z0-9._-]+/')
     count=0
@@ -69,7 +121,8 @@ def validate_source(path):
         for member in archive:
             count+=1
             components=Path(member.name).parts
-            if any(value in components for value in ('runtime','.venv','.git','__pycache__')):
+            excluded=('.venv','.git','__pycache__') if allow_research_runtime else ('runtime','.venv','.git','__pycache__')
+            if any(value in components for value in excluded):
                 raise ValueError('Unexpected private directory in source archive')
             if member.name.endswith(('.pt','.safetensors','.sqlite3')):
                 raise ValueError('Unexpected binary in source archive')
@@ -84,18 +137,21 @@ def main(output):
     output.mkdir(parents=True,exist_ok=True)
     source=output/'AI-REVOLUTION-X-v0.8-source-review.tar.gz'
     adapters=output/'AI-REVOLUTION-X-v0.8-adapters-review.tar.gz'
-    if source.exists() or adapters.exists():raise FileExistsError('Choose a new review output directory')
+    evidence=output/'AI-REVOLUTION-X-v0.8-evidence-review.tar.gz'
+    if any(path.exists() for path in (source,adapters,evidence)):raise FileExistsError('Choose a new review output directory')
     subprocess.run(['git','archive','--format=tar.gz','--prefix=AI-REVOLUTION-X/',
         '--output='+str(source),'HEAD','--',*SOURCE_PATHS],check=True)
     count=validate_source(source)
     records=archive_adapters(adapters)
+    evidence_records=archive_evidence(evidence)
+    validate_source(evidence,allow_research_runtime=True)
     with tarfile.open(adapters) as archive:
         for record in records:
             content=archive.extractfile('AI-REVOLUTION-X-adapters/'+record['path']).read()
-            import hashlib
             if hashlib.sha256(content).hexdigest()!=record['sha256']:raise ValueError('Exported weight mismatch')
     write_json(output/'review-archives.json',{'source_sha256':file_sha256(source),'source_entries':count,
         'adapters_sha256':file_sha256(adapters),'adapter_artifacts':len(records),
+        'evidence_sha256':file_sha256(evidence),'evidence_files':len(evidence_records),
         'code_license':'MIT','adapter_license':'Apache-2.0','base_weights_included':False,'published':False})
     print('Verified local source entries',count,'and experimental adapter artifacts',len(records),flush=True)
 

@@ -137,11 +137,12 @@ AI-REVOLUTION-X/
 - No API calls to GPT/Claude/Gemini; fair comparisons need fixed test samples, same data access/budgets, disclosed model versions, and measured uncertainty.
 
 Local 4B and 9B inference and real LoRA updates have been measured on Apple M4 Pro with 24 GiB unified memory. Full external Linux/CUDA acceptance is deferred. Exact per-run data, weights and resource fingerprints accompany the research reports.
-# v0.5 local research update
+# Historical v0.5 research
 
 The production model remains the unmodified Qwen base. No adapter is automatically
-accepted. Start with [the v0.5 protocol](docs/v05_protocol.md), which documents the
+accepted. [The v0.5 protocol](docs/v05_protocol.md) documents the
 measured template and padding-mask defects in the installed MLX-LM 0.32.2 path.
-Use `scripts/rx_v05_train.py` for new controlled trials; older training scripts
-remain preserved for reproducibility and use the legacy supervision path.
+Use `scripts/rx_v08_train.py` and [the v0.8 protocol](docs/v08_protocol.md) for new
+controlled trials. The familiar `scripts/train_adapter.sh` entry now uses this
+audited trainer. Historical versioned scripts remain available for reproduction.
 
