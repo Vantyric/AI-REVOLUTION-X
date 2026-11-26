@@ -38,6 +38,12 @@ def archive_adapters(output):
         for source,destination in [('MODEL_CARD.md','README.md'),('deploy/huggingface-model/LICENSE','LICENSE'),
                                    ('THIRD_PARTY_NOTICES.md','THIRD_PARTY_NOTICES.md')]:
             append_bytes(archive,destination,Path(source).read_bytes())
+        append_bytes(archive,'scratch/LICENSE',Path('LICENSE').read_bytes())
+        append_bytes(archive,'scratch/README.md',
+            b'# Independent Scratch research checkpoints\n\n'
+            b'Trained locally on the documented synthetic byte corpus under MIT.\n'
+            b'These contain no Qwen weights. All six checkpoints scored 0/100 exact\n'
+            b'held-out addition answers; their evidence concerns token NLL and resources.\n')
         for run in sorted(Path('runtime/adapters').glob('v08-*')):
             weights=list(run.glob('step-*.safetensors'))+list(run.glob('adapters.safetensors'))
             for weight in weights:
@@ -150,10 +156,12 @@ def main(output):
             content=archive.extractfile('AI-REVOLUTION-X-adapters/'+record['path']).read()
             if hashlib.sha256(content).hexdigest()!=record['sha256']:raise ValueError('Exported weight mismatch')
     write_json(output/'review-archives.json',{'source_sha256':file_sha256(source),'source_entries':count,
-        'adapters_sha256':file_sha256(adapters),'adapter_artifacts':len(records),
+        'adapters_sha256':file_sha256(adapters),'weight_artifacts':len(records),
+        'adapter_artifacts':sum(record['scope']=='research' for record in records),
+        'scratch_artifacts':sum(record['scope']=='scratch research' for record in records),
         'evidence_sha256':file_sha256(evidence),'evidence_files':len(evidence_records),
         'code_license':'MIT','adapter_license':'Apache-2.0','base_weights_included':False,'published':False})
-    print('Verified local source entries',count,'and experimental adapter artifacts',len(records),flush=True)
+    print('Verified local source entries',count,'and research weight artifacts',len(records),flush=True)
 
 
 if __name__=='__main__':
