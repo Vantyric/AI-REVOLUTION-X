@@ -1,0 +1,94 @@
+"""v0.9 controlled pilots and immutable selection, retaining v0.8 regression gates."""
+import argparse
+from collections import defaultdict
+import json
+from pathlib import Path
+import random
+import subprocess
+import sys
+from revolution_x.research import file_sha256, paired_comparison, write_json
+
+REPORTS=Path('reports/v09')
+ROOT=Path('runtime/v09')
+DATA=ROOT/'data-v2'
+
+
+def call(args):subprocess.run([sys.executable,'-u',*map(str,args)],check=True)
+
+
+def evaluate(model,data,output,checkpoint=None,selection=None):
+    if output.exists():return
+    args=['scripts/rx_v08_eval.py','--model',model,'--data',data,'--output',output,'--max-tokens',1024 if 'regression' in output.name else 512]
+    if checkpoint:args+=['--checkpoint',checkpoint]
+    if selection:args+=['--selection',selection]
+    call(args)
+
+
+def prepare():
+    rows=json.loads((DATA/'development.json').read_text())
+    groups=defaultdict(lambda:defaultdict(list))
+    for item in rows:groups[item['domain']][item['group']].append(item)
+    picked=[]
+    for domain,buckets in sorted(groups.items()):
+        pool=[buckets[key][:] for key in sorted(buckets)]
+        selected=[]
+        for _ in range(16):
+            active=[bucket for bucket in pool if bucket]
+            if not active:break
+            selected.append(active[len(selected)%len(active)].pop(0))
+        picked+=selected
+    write_json(ROOT/'development-pilot.json',picked)
+    write_json(REPORTS/'data-contract.json',{'data_manifest_sha256':file_sha256(DATA/'manifest.json'),
+        'pilot_sha256':file_sha256(ROOT/'development-pilot.json'),'pilot_cases':len(picked),
+        'domain_counts':{domain:sum(row['domain']==domain for row in picked) for domain in groups},
+        'regression_dataset_sha256':file_sha256(Path('runtime/v08/data-v3/development.json')),
+        'sealed_confirmation_sha256':file_sha256(DATA/'confirmation.json'),
+        'sealed_final_sha256':file_sha256(DATA/'final_locked.json')})
+
+
+def trials():
+    if not (ROOT/'development-pilot.json').exists():prepare()
+    model=json.loads(Path('runtime/v08/paths.json').read_text())['base']
+    evaluate(model,ROOT/'development-pilot.json',REPORTS/'base-development.json')
+    for seed in (909,910):
+        output=Path(f'runtime/adapters/v09-sft-{seed}')
+        if not (output/'experiment-through-000160.json').exists():
+            call(['scripts/rx_v08_train.py','--model',model,'--data',DATA,'--output',output,
+                '--seed',seed,'--updates',160,'--save-every',80,'--targets','all'])
+        for step in (80,160):
+            checkpoint=output/f'step-{step:06}.safetensors'
+            evaluate(model,ROOT/'development-pilot.json',REPORTS/f'sft-{seed}-{step:06}-development.json',checkpoint)
+            evaluate(model,Path('runtime/v08/data-v3/development.json'),REPORTS/f'sft-{seed}-{step:06}-regression.json',checkpoint)
+
+
+def compare(result,regression):
+    baseline=json.loads((REPORTS/'base-development.json').read_text())
+    old=json.loads(Path('reports/v08/base-development.json').read_text())
+    new=json.loads(result.read_text());retention=json.loads(regression.read_text())
+    primary=paired_comparison(baseline,new,seed=909)
+    guard=paired_comparison(old,retention,seed=909)
+    direct={row['id'] for row in old['items'] if row['domain']=='direct'}
+    passed=(primary['gain']>=.05 and all(row['candidate']>=row['base'] for row in primary['domains'].values())
+        and all(row['candidate']>=row['base'] for row in guard['domains'].values()) and not direct.intersection(guard['lost_cases']))
+    return {'report':str(result),'checkpoint_sha256':new['checkpoint_sha256'],'primary':primary,'regression':guard,'passes_development':passed}
+
+
+def select():
+    comparisons=[]
+    for result in sorted(REPORTS.glob('*-development.json')):
+        if result.name=='base-development.json':continue
+        regression=result.with_name(result.name.replace('-development.json','-regression.json'))
+        if regression.exists():comparisons.append(compare(result,regression))
+    eligible=[r for r in comparisons if r['passes_development']]
+    chosen=max(eligible,key=lambda r:r['primary']['gain']) if eligible else None
+    manifest=json.loads((DATA/'manifest.json').read_text())
+    write_json(REPORTS/'selection.json',{'comparisons':comparisons,'chosen':chosen,
+        'checkpoint_sha256':chosen['checkpoint_sha256'] if chosen else None,
+        'confirmation_sha256':manifest['files']['confirmation.json'],
+        'final_locked_sha256':manifest['files']['final_locked.json'],'promoted':False})
+    print('Development selection:',chosen['report'] if chosen else None,flush=True)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('operation',choices=('prepare','trials','select'))
+    {'prepare':prepare,'trials':trials,'select':select}[parser.parse_args().operation]()

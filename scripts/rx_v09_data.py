@@ -84,12 +84,12 @@ def generated(split,seed):
         # Constant variants share a family; held-out compositions are separate.
         if i<40 or not train:
             for k,(expression,description) in enumerate(zip(expressions,descriptions)):
-                limit=3+i
+                limit=3+i+shift*100
                 expr=expression.replace('LIMIT',str(limit))
                 name=f'transform_{k}'
                 function=f'def {name}(xs):\n    return {expr}'
                 tests=[]
-                for xs in ([],[-3,0,2,2,9],[7,-5,1,7],[-12,-2]):
+                for xs in ([],[-3,0,limit-1,limit,limit+1,limit+2],[limit+10,-5,1,limit+10],[-12,-2]):
                     # Numeric/list oracle is evaluated in this trusted generator only.
                     value=eval(expr,{'__builtins__':{}},{'xs':xs,'sum':sum,'sorted':sorted,'set':set,'list':list,'reversed':reversed,'enumerate':enumerate})
                     tests.append(f'assert {name}({xs}) == {value!r}')
@@ -131,7 +131,7 @@ def arithmetic(expression):
 
 
 def main():
-    output=Path('runtime/v09/data')
+    output=Path('runtime/v09/data-v2')
     if output.exists():raise FileExistsError(output)
     mapping=json.loads(Path('runtime/v08/paths.json').read_text())
     tokenizer=AutoTokenizer.from_pretrained(mapping['base'],local_files_only=True,trust_remote_code=False)
@@ -188,7 +188,7 @@ def main():
                         'id':item['id'],'domain':item['domain'],'difficulty':item['difficulty']},ensure_ascii=False)+'\n')
             files[path.name]=file_sha256(path)
     write_json(output/'rejected.json',factory.rejections)
-    manifest=factory.summary()|{'version':'v09.1','sources':SOURCES,'source_sha256':{str(source):file_sha256(source)},
+    manifest=factory.summary()|{'version':'v09.2','sources':SOURCES,'source_sha256':{str(source):file_sha256(source)},
         'files':files,'split_domains':{s:dict(Counter(r['domain'] for r in rows if r['split']==s)) for s in ('train','validation','development','confirmation','final_locked')},
         'semantic_screening':'Canonical oracle task+parameters and protected prompt hashes. General embedding semantic deduplication is not implemented.',
         'limitations':'Synthetic templates are not independent skills. Math/code training uses different expressions from held-out compositions; validation/development/confirmation share held-out expression families with new parameterized scenarios. Contextual dialect transfer shares lexemes across scenarios. Groups encode scenario/template clusters, not proof of general semantic independence. No human language review.',
