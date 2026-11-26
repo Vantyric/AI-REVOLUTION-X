@@ -92,3 +92,22 @@ operator, use `docker compose -f deploy/compose.cuda.yml up --build`. A TLS
 reverse proxy is needed for access from another host. The separate
 `Full model CUDA acceptance` workflow is manual and requires a trusted
 self-hosted runner labeled `rx-gpu`. Both files remain local until release.
+
+### Follow-up math and programming experiment
+
+`rx_v071_curriculum.py` builds a separate train/dev/confirmation recipe. It
+samples rows only from the v0.7 training split, adds worked Arabic math, and
+adds 12 Arabic Python repairs whose corrected function passes the assertions
+while the intentionally broken control fails. The new Arabic math confirmation
+uses operation families held out from its own training generator. Verification
+groups variants of the same operation together. MBPP development IDs come from
+the official validation range, and confirmation comes from the official test
+range with the earlier v0.7 MBPP slice excluded. Development and confirmation
+are separate from v0.7's prior confirmation sets.
+
+The v071 run starts from the original Qwen3-4B base rather than the rejected
+v0.7 adapter. It uses seeds 711 and 712, a cosine schedule at 9e-6, batch size 2
+with accumulation 2, 100 minibatches, and checkpoints at 50 and 100. The
+checkpoint gate assesses both skills on development before a final measurement.
+Development training NLL uses the short supervised math reference; it is a
+diagnostic, while the benchmark grades freely generated answers and code tests.
