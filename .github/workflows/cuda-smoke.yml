@@ -1,0 +1,33 @@
+name: Full model CUDA acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    # A trusted maintainer provisions the runner and the read-only full model.
+    runs-on: [self-hosted, linux, rx-gpu]
+    timeout-minutes: 35
+    env:
+      RX_MODEL_SNAPSHOT: ${{ vars.RX_MODEL_SNAPSHOT }}
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify local model and CUDA
+        run: |
+          test -n "$RX_MODEL_SNAPSHOT"
+          test -f "$RX_MODEL_SNAPSHOT/config.json"
+          nvidia-smi
+      - name: Install portable backend
+        run: |
+          python3.12 -m venv .venv
+          .venv/bin/python -m pip install '.[portable]'
+      - name: Run the full model on GPU
+        run: |
+          .venv/bin/python scripts/rx_v07_cuda_smoke.py --model "$RX_MODEL_SNAPSHOT" --output cuda-smoke.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cuda-smoke
+          path: cuda-smoke.json
+          if-no-files-found: error
