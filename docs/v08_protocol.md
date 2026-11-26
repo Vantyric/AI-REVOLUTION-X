@@ -21,7 +21,9 @@ or checkpoints. The comprehensive Arabic directive is recorded separately.
    mixed-domain data and two seeds. Test a base-distribution preservation
    penalty against the same training budget. Apply gradient clipping. Store
    weights and optimizer state to support a checked continuation.
-5. Select at most one checkpoint on fresh development cases. Confirmation
+5. Select at most one candidate on fresh development cases. The promising local
+   9B foundation enters the same development gate alongside LoRA checkpoints.
+   The 4B alternative is screened out after its poor public BBH result. Confirmation
    requires a gain of at least five percentage points, a strictly positive
    lower 95% paired group-bootstrap bound, zero DIRECT losses, and no domain
    accuracy loss. Run the complete sealed confirmation even if a domain fails.

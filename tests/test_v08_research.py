@@ -56,3 +56,11 @@ def test_number_grading_does_not_credit_an_intermediate_number():
     assert grade(row,'نحسب ٢٣.\nFinal: ٢٣')
     assert not grade(row,'The intermediate value is 23.\nFinal: 24')
     assert not grade(row,'Perhaps 23 or 24')
+
+
+def test_ambiguous_final_line_and_json_boolean_are_not_credited():
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+    from rx_v08_eval import grade
+    assert not grade({'scorer':'number','answer':'23'},'Final: 23 or 24')
+    assert not grade({'scorer':'json','answer':{'approved':True}},'{"approved":1}')

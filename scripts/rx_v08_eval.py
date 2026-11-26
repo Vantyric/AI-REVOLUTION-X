@@ -23,12 +23,13 @@ def grade(row, prediction):
         return score(text, row['answer'], row['tests'])
     if kind == 'number':
         text = text.translate(DIGITS).replace(',', '')
-        match = re.findall(r'(?im)^\s*(?:\*\*)?(?:Final(?: answer)?|Answer|الجواب|النتيجة)\s*[:：]\s*(?:\*\*)?([+-]?\d+(?:\.\d+)?)', text)
+        match = re.findall(r'(?im)^\s*\**(?:Final(?: answer)?|Answer|الجواب|النتيجة)\s*[:：]\s*\**([+-]?\d+(?:\.\d+)?)\**\s*[.!]?\s*$', text)
         extracted = match[-1] if match else text.rstrip('.!')
         return extracted == str(row['answer'])
     if kind == 'json':
         try:
-            return json.loads(text) == row['answer']
+            value = json.loads(text)
+            return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False) == json.dumps(row['answer'], sort_keys=True, ensure_ascii=False, allow_nan=False)
         except (ValueError, TypeError):
             return False
     if kind == 'choice':
