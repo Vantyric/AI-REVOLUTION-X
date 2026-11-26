@@ -106,4 +106,9 @@ if __name__=='__main__':
     p.add_argument('--native-template',action='store_true')
     p.add_argument('--selection',type=Path)
     a=p.parse_args()
-    evaluate(a.model,a.data,a.output,a.checkpoint,a.native_template,selection=a.selection)
+    import fcntl
+    lock_path=Path('runtime/v07-metal.lock')
+    lock_path.parent.mkdir(parents=True,exist_ok=True)
+    with lock_path.open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        evaluate(a.model,a.data,a.output,a.checkpoint,a.native_template,selection=a.selection)
