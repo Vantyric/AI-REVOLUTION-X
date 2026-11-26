@@ -8,4 +8,4 @@ if [[ -e "$output" ]]; then
 fi
 git archive --format=tar.gz --prefix=AI-REVOLUTION-X/ --output="$output" HEAD -- \
   LICENSE CONTRIBUTING.md SECURITY.md pyproject.toml .dockerignore \
-  README.md src deploy .github docs configs data scripts tests artifacts
+  README.md src deploy .github docs configs data scripts tests
