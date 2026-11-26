@@ -4,15 +4,60 @@ Only positional functions and literal test assertions are supported. The isolate
 worker evaluates an allowlisted AST and is killed by a parent-side timeout.
 """
 import ast
+import builtins
+import operator
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
 
-SAFE = {name: getattr(__builtins__,name) if not isinstance(__builtins__,dict) else __builtins__[name]
-        for name in ('abs','all','any','bool','enumerate','float','int','len','list','max','min',
-                     'range','reversed','round','set','sorted','str','sum','tuple','zip')}
+def bounded_range(*args):
+    values = range(*args)
+    if len(values) > 256:
+        raise ValueError('Range bound')
+    return values
+
+
+SAFE = {name: getattr(builtins,name) for name in
+        ('abs','all','any','bool','enumerate','float','int','len','list','max','min',
+         'reversed','round','set','sorted','str','sum','tuple','zip')}
+SAFE['range'] = bounded_range
+OPERATORS = {k:getattr(operator,v) for k,v in
+             {'Add':'add','Sub':'sub','Mult':'mul','Div':'truediv','FloorDiv':'floordiv',
+              'Mod':'mod','BitAnd':'and_','BitOr':'or_','BitXor':'xor'}.items()}
+
+
+def bounded_binop(name, left, right):
+    if name == 'Mult':
+        for seq,count in ((left,right),(right,left)):
+            if isinstance(seq,(str,list,tuple,bytes)) and isinstance(count,int) and len(seq)*count>4096:
+                raise ValueError('Sequence bound')
+    if name == 'Mod' and isinstance(left,(str,bytes)):
+        raise ValueError('String formatting is outside this subset')
+    out = OPERATORS[name](left,right)
+    if isinstance(out,(str,list,tuple,bytes,dict,set)) and len(out)>4096:
+        raise ValueError('Collection bound')
+    if isinstance(out,int) and out.bit_length()>128:
+        raise ValueError('Integer bound')
+    return out
+
+
+class GuardOperations(ast.NodeTransformer):
+    def visit_BinOp(self, node):
+        self.generic_visit(node)
+        return ast.copy_location(ast.Call(ast.Name('_bounded_binop',ast.Load()),
+                  [ast.Constant(type(node.op).__name__),node.left,node.right],[]),node)
+
+    def visit_AugAssign(self, node):
+        if not isinstance(node.target,ast.Name):
+            raise ValueError('Subscript mutation is outside this subset')
+        left=ast.copy_location(ast.Name(node.target.id,ast.Load()),node.target)
+        replacement=ast.Assign([node.target],self.visit_BinOp(ast.copy_location(
+            ast.BinOp(left,node.op,node.value),node)))
+        return ast.copy_location(replacement,node)
+
+
 ALLOWED = tuple(getattr(ast,name) for name in '''
 Module FunctionDef arguments arg Return Assign AugAssign Expr If IfExp For Break Continue Pass Assert
 Name Load Store Constant List Tuple Dict Set Subscript Slice ListComp SetComp GeneratorExp comprehension BinOp UnaryOp
@@ -56,6 +101,9 @@ def validated(text, name, is_test):
                 raise ValueError('Large constant')
             if isinstance(value,(str,bytes)) and len(value)>1000:
                 raise ValueError('Large constant')
+    if sum(isinstance(node,ast.comprehension) for node in nodes)>2:
+        raise ValueError('Comprehension bound')
+    tree = ast.fix_missing_locations(GuardOperations().visit(tree))
     return compile(tree,'<mbpp-pure>','exec')
 
 
@@ -64,10 +112,11 @@ def worker(request):
     resource.setrlimit(resource.RLIMIT_CPU,(1,1))
     # Prevent unusually large heap allocations; subprocess has no script imports
     # after validation and its AST cannot address files, modules or attributes.
-    resource.setrlimit(resource.RLIMIT_DATA,(192*2**20,192*2**20))
+    if sys.platform == 'linux':
+        resource.setrlimit(resource.RLIMIT_AS,(192*2**20,192*2**20))
     code=validated(request['code'],request['name'],False)
     tests=validated('\n'.join(request['tests']),request['name'],True)
-    context={'__builtins__':SAFE}
+    context={'__builtins__':SAFE,'_bounded_binop':bounded_binop}
     exec(code,context)
     exec(tests,context)
 
