@@ -1,0 +1,3628 @@
+{
+  "schema": 1,
+  "git_commit_at_collection": "22fadcbc6fcd0e54365bc972931c2324b63188d2",
+  "hardware": {
+    "machine": "arm64",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.16",
+    "cpu": "Apple M4 Pro",
+    "physical_memory_bytes": 25769803776,
+    "resources": {
+      "rss_bytes": 19677184,
+      "host_available_bytes": 10795384832,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+    },
+    "energy_joules": null,
+    "temperature_celsius": null,
+    "sensor_limits": "No unprivileged reliable energy or temperature telemetry was available."
+  },
+  "versions": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "torch": "2.15.0",
+    "transformers": "5.24.0",
+    "numpy": "2.5.5",
+    "tokenizers": "0.23.3",
+    "sentencepiece": "0.2.3",
+    "matplotlib": "3.11.2"
+  },
+  "dataset": {
+    "accepted": 1640,
+    "rejected": 311,
+    "domains": {
+      "arabic-math": 133,
+      "code-trace": 133,
+      "arabic-instruction": 124,
+      "calc": 62,
+      "logic": 133,
+      "direct": 63,
+      "iraqi-comprehension": 32,
+      "math-en": 850,
+      "python-code": 110
+    },
+    "splits": {
+      "confirmation": 231,
+      "final_locked": 230,
+      "development": 88,
+      "validation": 47,
+      "train": 1044
+    },
+    "languages": {
+      "ar": 648,
+      "ar-IQ": 32,
+      "en": 960
+    },
+    "rejection_reasons": {
+      "exact_duplicate_or_exposed_prompt": 22,
+      "reference_verification_failed": 289
+    },
+    "deduplication": "NFKC exact, word-fourgram Jaccard >= 0.88, explicit group split isolation",
+    "semantic_limit": "No embedding or human semantic deduplication has been performed.",
+    "schema": 1,
+    "version": "v08.3",
+    "seed": 808,
+    "sources": {
+      "authored": {
+        "license": "MIT",
+        "url": "local-authored-v08",
+        "verification": "deterministic oracles and authored labels; native-speaker review pending"
+      },
+      "gsm8k": {
+        "license": "MIT",
+        "url": "https://github.com/openai/grade-school-math",
+        "verification": "arithmetic annotations and final result cross-check; prose not independently proven"
+      },
+      "mbpp": {
+        "license": "CC-BY-4.0",
+        "url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+        "attribution": "Austin et al., Program Synthesis with Large Language Models, Google Research",
+        "verification": "reference assertions in isolated restricted Python worker"
+      }
+    },
+    "source_sha256": {
+      "gsm8k-train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "mbpp.json": "ca95deaa9a01ef0a6f439f88bcf0dd3db3563d22f22aad6cae04ebb9a8d8c8e9"
+    },
+    "files": {
+      "train.json": "7120b54222b0a00a471b16c552a115d49a92d39182f63f176349d920a49954aa",
+      "validation.json": "0ca81454a8f608e0f9e1e4df436588f2d5a32a7a83d2cf7a02f2b545595343a3",
+      "development.json": "f12766c6de57c774d63c8a77b8785a57252ae26b9ff4c4bb63aa81e1b8bcd222",
+      "confirmation.json": "e79c8c62962f1e25c3e7b308e396bc6455b04f5852e9a5616d21e80ff06637cf",
+      "final_locked.json": "6bcf915b00cb9bac110a3c105aa6794d107dfdf73e0d361b1d1d4e8dc45477a2",
+      "train.jsonl": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+      "valid.jsonl": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85"
+    },
+    "split_domains": {
+      "train": {
+        "arabic-math": 30,
+        "code-trace": 30,
+        "arabic-instruction": 30,
+        "calc": 14,
+        "logic": 30,
+        "direct": 14,
+        "iraqi-comprehension": 8,
+        "math-en": 850,
+        "python-code": 38
+      },
+      "validation": {
+        "arabic-math": 8,
+        "code-trace": 8,
+        "arabic-instruction": 8,
+        "calc": 4,
+        "logic": 8,
+        "direct": 3,
+        "iraqi-comprehension": 4,
+        "python-code": 4
+      },
+      "development": {
+        "arabic-math": 16,
+        "code-trace": 16,
+        "arabic-instruction": 16,
+        "calc": 6,
+        "logic": 15,
+        "direct": 7,
+        "iraqi-comprehension": 8,
+        "python-code": 4
+      },
+      "confirmation": {
+        "arabic-math": 40,
+        "code-trace": 40,
+        "arabic-instruction": 35,
+        "calc": 18,
+        "logic": 40,
+        "direct": 20,
+        "iraqi-comprehension": 6,
+        "python-code": 32
+      },
+      "final_locked": {
+        "arabic-math": 39,
+        "code-trace": 39,
+        "arabic-instruction": 35,
+        "calc": 20,
+        "logic": 40,
+        "direct": 19,
+        "iraqi-comprehension": 6,
+        "python-code": 32
+      }
+    },
+    "split_groups": {
+      "train": 913,
+      "validation": 25,
+      "development": 29,
+      "confirmation": 55,
+      "final_locked": 55
+    },
+    "unreviewed_human_items": "Iraqi phrase labels are authored. Human native-speaker review is pending."
+  },
+  "experiments": [
+    {
+      "experiment_id": "qwen3-4b-v08-entry-smoke-through-2",
+      "hypothesis": "The familiar shell entry must preserve its artifact contract while using audited supervision.",
+      "report": "runtime/adapters/qwen3-4b-v08-entry-smoke/checked-run/experiment-through-000002.json",
+      "report_sha256": "f478de7b0284fb5386f8a66a885dffbbb8935c2e1eb86cba1c753a38198c1369",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "3dd9f2858eefd7d334980d07bef0babffe859dce5a23def526c1ad83962e9064",
+      "git_commit": "e50f23003223f2319083ace33e96939aee9bfe64",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/adapters/qwen3-4b-v08-entry-smoke/normalized-data",
+        "mode": "sft",
+        "targets": "attention",
+        "anchor_mode": "prompt",
+        "seed": 808,
+        "updates": 2,
+        "save_every": 2,
+        "accumulate": 1,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "3dd9f2858eefd7d334980d07bef0babffe859dce5a23def526c1ad83962e9064",
+        "validation_sha256": "bd33f94c30c86281dd3cb278a4cc26920675c5b39761ecea5d87b67a104d3201",
+        "source_sha256": "ae08825ac70c312e6bda06fdfd17dd7460241fb773a1cc6d1575dc3799dd5f97"
+      },
+      "seed": 808,
+      "training_tokens": 76,
+      "trainable_parameters": 327680,
+      "anchor_count": 2,
+      "anchor_domain_counts": {
+        "legacy-sft": 2
+      },
+      "checkpoints": {
+        "step-000002.safetensors": "9775990548612ac162d1c2eeffae1262838267b8ace9e420477ca88c4c8e2050",
+        "step-000002.optimizer.safetensors": "8d26fe5905dae8e5151b8004b6a92722ec75fdb9f1977cd92f690430d37578f3",
+        "step-000002.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9"
+      },
+      "resources": {
+        "peak_mlx_bytes": 2502541540,
+        "wall_seconds": 7.417554749999908,
+        "resources_initial": {
+          "rss_bytes": 256147456,
+          "host_available_bytes": 13727219712,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2764849152,
+          "host_available_bytes": 10635886592,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2762031104,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 10608607232
+      },
+      "weight_delta_l2": 0.021639771304025206,
+      "induced_weight_delta_frobenius": 0.09372422474322088,
+      "validation_nll_before": 1.0004046180944763,
+      "validation_nll_after": 0.8496738378837537,
+      "status": "completed",
+      "error": null,
+      "evaluation": [],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-all-targets-808-through-80",
+      "hypothesis": "Expanding the same four layers from Q/V to all supported linear targets may improve instruction learning without regressions.",
+      "report": "runtime/adapters/v08-all-targets-808/experiment-through-000080.json",
+      "report_sha256": "cfe0ff94bf6da449d9126c2db50754912884e8235896e7b3e08fece446444f21",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+      "git_commit": "e50f23003223f2319083ace33e96939aee9bfe64",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v3",
+        "mode": "sft",
+        "targets": "all",
+        "anchor_mode": "prompt",
+        "seed": 808,
+        "updates": 80,
+        "save_every": 40,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "ae08825ac70c312e6bda06fdfd17dd7460241fb773a1cc6d1575dc3799dd5f97"
+      },
+      "seed": 808,
+      "training_tokens": 16756,
+      "trainable_parameters": 1835008,
+      "anchor_count": 18,
+      "anchor_domain_counts": {
+        "arabic-instruction": 2,
+        "arabic-math": 2,
+        "calc": 2,
+        "code-trace": 2,
+        "direct": 2,
+        "iraqi-comprehension": 2,
+        "logic": 2,
+        "math-en": 2,
+        "python-code": 2
+      },
+      "checkpoints": {
+        "step-000040.safetensors": "17aab7a7efe09f0871de8751998c7fd9fb04be6e9c00e108e739b6d4bec683b0",
+        "step-000040.random.safetensors": "1f41299a61d127e33d3227cd50397e74de8c7f52eca00d7d61ee587f44372545",
+        "step-000080.safetensors": "aee78e0f2b29b545792688b5452bb8055edddc3dd095e639419d0879c101e5e8",
+        "step-000080.random.safetensors": "1f41299a61d127e33d3227cd50397e74de8c7f52eca00d7d61ee587f44372545",
+        "step-000040.optimizer.safetensors": "1b65c1d7dd92d2062bcc9bc9601805cd86f798e78ef021822e0636e2f1b3ca18",
+        "step-000080.optimizer.safetensors": "cc91c871b5b2c82af473ebc14ad0682767b44c2c33e8a022c0955573b085ad02"
+      },
+      "resources": {
+        "peak_mlx_bytes": 3280217150,
+        "wall_seconds": 112.8833407080001,
+        "resources_initial": {
+          "rss_bytes": 256442368,
+          "host_available_bytes": 13818249216,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2810281984,
+          "host_available_bytes": 9567830016,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2805596160,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9338191872
+      },
+      "weight_delta_l2": 1.2287334327142352,
+      "induced_weight_delta_frobenius": 3.387548903696441,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 1.273917708993332,
+      "status": "completed",
+      "error": null,
+      "evaluation": [
+        {
+          "report": "reports/v08/all-targets-808-000040-development.json",
+          "sha256": "a1434a5dbc88c958e5101ff6fb4429bd685c79fa4ce0dc19855bc8ba9687ff37",
+          "optimizer_step": 40,
+          "training_seconds_at_checkpoint": 50.34259833299984,
+          "training_sequence_tokens_at_checkpoint": 8379,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 4,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 14
+        },
+        {
+          "report": "reports/v08/all-targets-808-000080-development.json",
+          "sha256": "cd797789d685393ed57e77876d243f1689aa3d20a0e557f0b54b9291ea78dd6f",
+          "optimizer_step": 80,
+          "training_seconds_at_checkpoint": 97.3906033330004,
+          "training_sequence_tokens_at_checkpoint": 16756,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 4,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 4,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 12
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-correct-anchors-808-through-80",
+      "hypothesis": "Anchoring verified tokens already predicted correctly by the base may reduce forgetting at a fixed high learning rate.",
+      "report": "runtime/adapters/v08-correct-anchors-808/experiment-through-000080.json",
+      "report_sha256": "d4113a1f29b72a1973e00c6ddf9596fb7a70b694d2fe1beeea56306805d6d4be",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+      "git_commit": "2a0551b98d14c967343ef2bdf1b100b0cc023208",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v3",
+        "mode": "sft",
+        "targets": "attention",
+        "anchor_mode": "correct-tokens",
+        "seed": 808,
+        "updates": 80,
+        "save_every": 40,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 3e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "e7673e1647d8a6b7d8eaf1438670dd34dd1f1aee12696c4bd09e11d6c630583e"
+      },
+      "seed": 808,
+      "training_tokens": 16756,
+      "trainable_parameters": 327680,
+      "anchor_count": 137,
+      "anchor_domain_counts": {
+        "arabic-instruction": 23,
+        "arabic-math": 19,
+        "calc": 8,
+        "code-trace": 15,
+        "direct": 8,
+        "iraqi-comprehension": 4,
+        "logic": 24,
+        "math-en": 21,
+        "python-code": 15
+      },
+      "checkpoints": {
+        "step-000040.safetensors": "35c23340f16dcd79bf81345fdd73808b09bde6142ef12842099a61d6ada72ac9",
+        "step-000040.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000080.safetensors": "6e8c1f9d9a9955e8d92dae080374c237ea8247547da83b6b5144193a38a79812",
+        "step-000080.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000040.optimizer.safetensors": "9fa07e3cc98dec3963ff74cef9d9b416441bcacb76541f211feb5ae7caf41015",
+        "step-000080.optimizer.safetensors": "6b958b3dd5676ee55fe8c66408b46ecaa092f6d3b1b6fd05214589e5dce6e9c3"
+      },
+      "resources": {
+        "peak_mlx_bytes": 3279880530,
+        "wall_seconds": 151.26872300000105,
+        "resources_initial": {
+          "rss_bytes": 257409024,
+          "host_available_bytes": 13945176064,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2774925312,
+          "host_available_bytes": 10223206400,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2771173376,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9696051200
+      },
+      "weight_delta_l2": 1.4569779122947368,
+      "induced_weight_delta_frobenius": 4.264191215364457,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 1.0493398787049544,
+      "status": "completed",
+      "error": null,
+      "evaluation": [
+        {
+          "report": "reports/v08/correct-anchors-808-000040-development.json",
+          "sha256": "f75a01e6f9d1295a720b5585317949377591fbdb827a917fcdc186b73b255831",
+          "optimizer_step": 40,
+          "training_seconds_at_checkpoint": 85.37457437500052,
+          "training_sequence_tokens_at_checkpoint": 8379,
+          "domains": {
+            "arabic-math": {
+              "correct": 15,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 14,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 3,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 4,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 18
+        },
+        {
+          "report": "reports/v08/correct-anchors-808-000080-development.json",
+          "sha256": "08914747542b6c46f60634faf3faf758ac45230adb53f70e82799ec8b24b366f",
+          "optimizer_step": 80,
+          "training_seconds_at_checkpoint": 134.89993708300062,
+          "training_sequence_tokens_at_checkpoint": 16756,
+          "domains": {
+            "arabic-math": {
+              "correct": 8,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 13,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 14,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 4,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 0
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-curriculum-808-through-80",
+      "hypothesis": "A syntax/length difficulty schedule may change sample efficiency at the same optimizer budget.",
+      "report": "runtime/adapters/v08-curriculum-808/experiment-through-000080.json",
+      "report_sha256": "34adaa2ad7f42c82b3ef3b1be6f0ade35a12ea7776d458456c5a650e45a1f9a1",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "adbbd1f0b1677a0fad703744bf1cfd3ea3644eae0694847fe731b29707821c57",
+      "git_commit": "79e26d628524647228bf8a329aeddff2d198f69b",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/curriculum-v3-data",
+        "mode": "sft",
+        "seed": 808,
+        "updates": 80,
+        "save_every": 40,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": true,
+        "data_sha256": "adbbd1f0b1677a0fad703744bf1cfd3ea3644eae0694847fe731b29707821c57",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "aafeb2877cedc4eac0c3fd983da2540bb0c95c6d30ceda6cdfbba4a3bcca84d8"
+      },
+      "seed": 808,
+      "training_tokens": 16372,
+      "trainable_parameters": 327680,
+      "anchor_count": null,
+      "anchor_domain_counts": null,
+      "checkpoints": {
+        "step-000040.safetensors": "9e407a8feb2ff3d79263706b1c7b94e3a9e3676022b8d6f3090b436a66425b30",
+        "step-000040.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000080.safetensors": "c4f66a592f50da47dd6b81c5a38e713ca915c17ca27a5e48ca92deab233bc5fa",
+        "step-000080.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000040.optimizer.safetensors": "44bc279facf8063a88abfc885f4cce0153bd3ae8c9d165d65c469a35ce8d2c39",
+        "step-000080.optimizer.safetensors": "84d916162a75f7a8f9d398919b41f0699be5a8f0a954cd21cfd5f43b56a64f29"
+      },
+      "resources": {
+        "peak_mlx_bytes": 3184618514,
+        "wall_seconds": 112.32899004199862,
+        "resources_initial": {
+          "rss_bytes": 255836160,
+          "host_available_bytes": 14351646720,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2770976768,
+          "host_available_bytes": 10258202624,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2768404480,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 10119086080
+      },
+      "weight_delta_l2": 0.6576214609355654,
+      "induced_weight_delta_frobenius": 1.7482604210697226,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 2.85061693103115,
+      "status": "completed",
+      "error": null,
+      "evaluation": [
+        {
+          "report": "reports/v08/curriculum-808-000040-development.json",
+          "sha256": "34519f8d24c3c0503371af418f6b57d36453ab92c32f8d622546924787e43a7f",
+          "optimizer_step": 40,
+          "training_seconds_at_checkpoint": 49.18578662499931,
+          "training_sequence_tokens_at_checkpoint": 8020,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 14,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 6,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 17
+        },
+        {
+          "report": "reports/v08/curriculum-808-000080-development.json",
+          "sha256": "395becffed1a783456a69e0e227121ea14cce338a391e6c559ddebf436cfe86e",
+          "optimizer_step": 80,
+          "training_seconds_at_checkpoint": 96.468509291999,
+          "training_sequence_tokens_at_checkpoint": 16372,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 15,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 16
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-distilled-808-through-40",
+      "hypothesis": "Verified local teacher responses may improve development generation at a matched 40-update budget.",
+      "report": "runtime/adapters/v08-distilled-808/experiment-through-000040.json",
+      "report_sha256": "8a75ad2293189a3d78346459615a0699e9240155277724cc72ab5a2e73e7964b",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "97ae5eeaad2f1188c84e36509f367f5eb359f4696a3729699ed71c0666ab91d5",
+      "git_commit": "e8cccdeccff842f20be01bae79311ce74b630d40",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/distillation-v3/student-data",
+        "mode": "sft",
+        "seed": 808,
+        "updates": 40,
+        "save_every": 40,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "97ae5eeaad2f1188c84e36509f367f5eb359f4696a3729699ed71c0666ab91d5",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "aafeb2877cedc4eac0c3fd983da2540bb0c95c6d30ceda6cdfbba4a3bcca84d8"
+      },
+      "seed": 808,
+      "training_tokens": 8489,
+      "trainable_parameters": 327680,
+      "anchor_count": null,
+      "anchor_domain_counts": null,
+      "checkpoints": {
+        "step-000040.safetensors": "4fbeca6a234cc91dd18df3f477f0ae2310b252556aa743f105ab60a61fc62cce",
+        "step-000040.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000040.optimizer.safetensors": "6cbc8f1ad6fe1ed7a388eb279cf561c89db50819a071a52bad288d75f36e519c"
+      },
+      "resources": {
+        "peak_mlx_bytes": 3211517994,
+        "wall_seconds": 64.94477491699945,
+        "resources_initial": {
+          "rss_bytes": 256442368,
+          "host_available_bytes": 10676928512,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2770780160,
+          "host_available_bytes": 9304784896,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2766848000,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9544908800
+      },
+      "weight_delta_l2": 0.36160705632133266,
+      "induced_weight_delta_frobenius": 1.003947823031048,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 3.776364340438264,
+      "status": "completed",
+      "error": null,
+      "evaluation": [
+        {
+          "report": "reports/v08/distilled-808-000040-development.json",
+          "sha256": "92b4c587b2cd8e8b447cfc653317d12abde3c207f66e978395cfe6afe2ab3d63",
+          "optimizer_step": 40,
+          "training_seconds_at_checkpoint": 49.597087749998536,
+          "training_sequence_tokens_at_checkpoint": 8489,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 14,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 16
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-dpo-808-through-20",
+      "hypothesis": "Verified preference pairs may improve correct-answer preference without generation regressions.",
+      "report": "runtime/adapters/v08-dpo-808/experiment-through-000020.json",
+      "report_sha256": "a18fe97512df97d38fc4062db1ec8fc39c93b969f447d328436a2f1e4579a1e9",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+      "git_commit": "e8cccdeccff842f20be01bae79311ce74b630d40",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v3",
+        "mode": "dpo",
+        "seed": 808,
+        "updates": 20,
+        "save_every": 10,
+        "accumulate": 1,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 5e-06,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "aafeb2877cedc4eac0c3fd983da2540bb0c95c6d30ceda6cdfbba4a3bcca84d8",
+        "preferences_sha256": "cdf12d457a3ce3b970658e794b2412348073e91260299001e7cb1cff5487e587"
+      },
+      "seed": 808,
+      "training_tokens": 3137,
+      "trainable_parameters": 327680,
+      "anchor_count": null,
+      "anchor_domain_counts": null,
+      "checkpoints": {
+        "step-000020.safetensors": "c97741144ef8a7feb36d57bc541c9f2997f462b7f341ec87d7c40c952f4ca3f1",
+        "step-000020.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000010.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000010.optimizer.safetensors": "25eb83d51e5d5411ceef72b26882bfe36551985d11510b3b8bca1ddac3b727d5",
+        "step-000020.optimizer.safetensors": "c18017f4945eb94507d582ef61a22e0c8e96bb7bb846e0a62e4695f21460716d",
+        "step-000010.safetensors": "42788bfd9d459fd32d9ec8ad9dfa2d1149d765c88829a431c8220ba752ff82da"
+      },
+      "resources": {
+        "peak_mlx_bytes": 3318033204,
+        "wall_seconds": 67.00261770799989,
+        "resources_initial": {
+          "rss_bytes": 254541824,
+          "host_available_bytes": 11221417984,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2776481792,
+          "host_available_bytes": 9724854272,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2773975040,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9458122752
+      },
+      "weight_delta_l2": 0.06870053948248264,
+      "induced_weight_delta_frobenius": 0.22762317699017112,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 4.465354321450823,
+      "status": "completed",
+      "error": null,
+      "evaluation": [
+        {
+          "report": "reports/v08/dpo-808-000010-development.json",
+          "sha256": "6375b928bfea2bc154707facc38fae604ef3570d77f35032489dd422a3a4ebfa",
+          "optimizer_step": 10,
+          "training_seconds_at_checkpoint": 37.787314250001145,
+          "training_sequence_tokens_at_checkpoint": 1568,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 14,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 0,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 15
+        },
+        {
+          "report": "reports/v08/dpo-808-000020-development.json",
+          "sha256": "8ecb833bf15896a9e64a5fa9ee993f93f11f617b76b8cce2bae3b4c577f29616",
+          "optimizer_step": 20,
+          "training_seconds_at_checkpoint": 51.67899879200013,
+          "training_sequence_tokens_at_checkpoint": 3137,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 15,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 0,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 15
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-early-808-through-40",
+      "hypothesis": "An earlier checkpoint on the same high-rate trajectory may improve the balance before forgetting.",
+      "report": "runtime/adapters/v08-early-808/experiment-through-000040.json",
+      "report_sha256": "8fdc9dae91cfbbe0f48da773e23959327806409241a345ddde1774310fee3751",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+      "git_commit": "39081163b6c5a7838faffb77c73630ab1fd2fd12",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v3",
+        "mode": "sft",
+        "targets": "attention",
+        "anchor_mode": "prompt",
+        "seed": 808,
+        "updates": 80,
+        "save_every": 20,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 3e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "ae08825ac70c312e6bda06fdfd17dd7460241fb773a1cc6d1575dc3799dd5f97"
+      },
+      "seed": 808,
+      "training_tokens": 8379,
+      "trainable_parameters": 327680,
+      "anchor_count": 18,
+      "anchor_domain_counts": {
+        "arabic-instruction": 2,
+        "arabic-math": 2,
+        "calc": 2,
+        "code-trace": 2,
+        "direct": 2,
+        "iraqi-comprehension": 2,
+        "logic": 2,
+        "math-en": 2,
+        "python-code": 2
+      },
+      "checkpoints": {
+        "step-000040.safetensors": "ee79bd964b6d154ba3f14270fad8b5539fae5ab0fe2a2b4e0904250c70932ac6",
+        "step-000040.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000020.safetensors": "87371a59136dc39a65f74ae9924236cf24e0a6b0a4e4608bdafac15609f44b90",
+        "step-000020.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000040.optimizer.safetensors": "f4015cd6ec78b40d386a9787dc08ee09c7f568cb9e2b85839782df6d15ae21d1",
+        "step-000020.optimizer.safetensors": "24bf2cd23eff6fc8212e0eb6bb4d9a30cf674de04996ddc0537ed1979af6ad7c"
+      },
+      "resources": {
+        "peak_mlx_bytes": 3198323878,
+        "wall_seconds": 72.56829666699923,
+        "resources_initial": {
+          "rss_bytes": 256688128,
+          "host_available_bytes": 13671858176,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2772058112,
+          "host_available_bytes": 9641607168,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2769158144,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9373089792
+      },
+      "weight_delta_l2": 1.226712504708574,
+      "induced_weight_delta_frobenius": 3.6052728271153205,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 1.527715813845795,
+      "status": "checkpointed",
+      "error": null,
+      "evaluation": [
+        {
+          "report": "reports/v08/early-808-000020-development.json",
+          "sha256": "e8be7a6f895ed00e40b4fef80404003119deab577c7121b0d771d2f05eabebb5",
+          "optimizer_step": 20,
+          "training_seconds_at_checkpoint": 30.263313249997736,
+          "training_sequence_tokens_at_checkpoint": 4177,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 15
+        },
+        {
+          "report": "reports/v08/lr3e5-808-000040-development.json",
+          "sha256": "a7a8eaac586edde9c0fbcedde961ab247d4ae7f9e1d379c26339106de0ee3e1a",
+          "optimizer_step": 40,
+          "training_seconds_at_checkpoint": 57.22562249999828,
+          "training_sequence_tokens_at_checkpoint": 8379,
+          "domains": {
+            "arabic-math": {
+              "correct": 15,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 12,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 5,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 4,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 19
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-lr3e5-808-through-80",
+      "hypothesis": "Balanced verified SFT with base-distribution anchors may improve strict instruction following while preserving skills.",
+      "report": "runtime/adapters/v08-lr3e5-808/experiment-through-000080.json",
+      "report_sha256": "8e2f73cd79c02202b1e1d3cf6e626c3dae22f84e6e15324bc1803a330f1f6f8c",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+      "git_commit": "61bad24f924d2d2e786cb1b6f2ead0cd00e2dded",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v3",
+        "mode": "sft",
+        "seed": 808,
+        "updates": 80,
+        "save_every": 40,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 3e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "aafeb2877cedc4eac0c3fd983da2540bb0c95c6d30ceda6cdfbba4a3bcca84d8"
+      },
+      "seed": 808,
+      "training_tokens": 16756,
+      "trainable_parameters": 327680,
+      "anchor_count": null,
+      "anchor_domain_counts": null,
+      "checkpoints": {
+        "step-000040.safetensors": "ee79bd964b6d154ba3f14270fad8b5539fae5ab0fe2a2b4e0904250c70932ac6",
+        "step-000040.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000080.safetensors": "ec6ac80252c079b0d9c6f1bd2052de4c99e19a06c4e1fecf63c20b59478eeb68",
+        "step-000080.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000040.optimizer.safetensors": "f4015cd6ec78b40d386a9787dc08ee09c7f568cb9e2b85839782df6d15ae21d1",
+        "step-000080.optimizer.safetensors": "0a248bd4c8b24562a9ec3aef0c24b4233e90350efa12c2a71f307907e820af2e"
+      },
+      "resources": {
+        "peak_mlx_bytes": 3203852216,
+        "wall_seconds": 110.67604041699997,
+        "resources_initial": {
+          "rss_bytes": 256835584,
+          "host_available_bytes": 14315274240,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2773139456,
+          "host_available_bytes": 10570530816,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2770829312,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 10174873600
+      },
+      "weight_delta_l2": 1.4072780149690887,
+      "induced_weight_delta_frobenius": 4.081823564566612,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 1.1708068088334531,
+      "status": "completed",
+      "error": null,
+      "evaluation": [
+        {
+          "report": "reports/v08/lr3e5-808-000040-development.json",
+          "sha256": "a7a8eaac586edde9c0fbcedde961ab247d4ae7f9e1d379c26339106de0ee3e1a",
+          "optimizer_step": 40,
+          "training_seconds_at_checkpoint": 49.34362037500068,
+          "training_sequence_tokens_at_checkpoint": 8379,
+          "domains": {
+            "arabic-math": {
+              "correct": 15,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 12,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 5,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 4,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 19
+        },
+        {
+          "report": "reports/v08/lr3e5-808-000080-development.json",
+          "sha256": "68e1023596ec136a97cbf4a170c3855a318090886233a1a3a49c921a2a472adc",
+          "optimizer_step": 80,
+          "training_seconds_at_checkpoint": 95.35448816700045,
+          "training_sequence_tokens_at_checkpoint": 16756,
+          "domains": {
+            "arabic-math": {
+              "correct": 7,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 14,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 5,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 14,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 4,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 1
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-no-kl-808-through-80",
+      "hypothesis": "A matched zero-preservation arm isolates the coarsened KL term.",
+      "report": "runtime/adapters/v08-no-kl-808/experiment-through-000080.json",
+      "report_sha256": "c34cdb239192de1400492de6516b7649ce5a55abe7084fd64179fe89b3adfef9",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+      "git_commit": "79e26d628524647228bf8a329aeddff2d198f69b",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v3",
+        "mode": "sft",
+        "seed": 808,
+        "updates": 80,
+        "save_every": 40,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.0,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "aafeb2877cedc4eac0c3fd983da2540bb0c95c6d30ceda6cdfbba4a3bcca84d8"
+      },
+      "seed": 808,
+      "training_tokens": 16756,
+      "trainable_parameters": 327680,
+      "anchor_count": null,
+      "anchor_domain_counts": null,
+      "checkpoints": {
+        "step-000040.safetensors": "99858fe89aa3f0b109f91692fb2df3600bf070303432cea2a8b845ff695e599f",
+        "step-000040.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000080.safetensors": "461e3fc75fdc3abf16a9d776093b0a7e66e36df7728276b23a94c7470ed7f68f",
+        "step-000080.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000040.optimizer.safetensors": "4f72a22234a354c8e07daa74a777b44eab257e724f0d6cd85fc07a3bc7c0ef67",
+        "step-000080.optimizer.safetensors": "0c9c7a7552b20d731fc7eba4a91c741c6bbf8ddd848dea097ec996eddaec62b2"
+      },
+      "resources": {
+        "peak_mlx_bytes": 3228625528,
+        "wall_seconds": 77.68399262499952,
+        "resources_initial": {
+          "rss_bytes": 255901696,
+          "host_available_bytes": 14669217792,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2774597632,
+          "host_available_bytes": 10749804544,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2771369984,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 10266591232
+      },
+      "weight_delta_l2": 0.6548411631971114,
+      "induced_weight_delta_frobenius": 1.7228388094886815,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 2.8494020588776134,
+      "status": "completed",
+      "error": null,
+      "evaluation": [
+        {
+          "report": "reports/v08/no-kl-808-000040-development.json",
+          "sha256": "a923e8af1961262046dfd88b83d88f7b53f92986e3d02712430beac3d8f5a841",
+          "optimizer_step": 40,
+          "training_seconds_at_checkpoint": 32.591070041999046,
+          "training_sequence_tokens_at_checkpoint": 8379,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 15,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 16
+        },
+        {
+          "report": "reports/v08/no-kl-808-000080-development.json",
+          "sha256": "10f33213a6ac4d2b76a9489fdec3de800d50e320e98ee4ebbd8cc80e5b185e68",
+          "optimizer_step": 80,
+          "training_seconds_at_checkpoint": 61.87372966699877,
+          "training_sequence_tokens_at_checkpoint": 16756,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 6,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 15
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-resume-check-through-4",
+      "hypothesis": "Balanced verified SFT with base-distribution anchors may improve strict instruction following while preserving skills.",
+      "report": "runtime/adapters/v08-resume-check/experiment-through-000004.json",
+      "report_sha256": "1baff48668ebff496b57cf3ebaf3b75707460ae9f4b7110e39bc6fea0bd64f48",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "bf5a5f198d93deb98099d177c99cf54da5b5feaf1876c0e94b1ef049f916ce44",
+      "git_commit": "c310c6e6c8c2b5abffd61b2eb2656f16a42e9887",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v2",
+        "mode": "sft",
+        "seed": 808,
+        "updates": 8,
+        "save_every": 4,
+        "accumulate": 1,
+        "layers": 2,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "bf5a5f198d93deb98099d177c99cf54da5b5feaf1876c0e94b1ef049f916ce44",
+        "validation_sha256": "ccb0b79abfa081bdb20db634d315ffb1f65b3117ff0a370341093b145695421c",
+        "source_sha256": "aafeb2877cedc4eac0c3fd983da2540bb0c95c6d30ceda6cdfbba4a3bcca84d8"
+      },
+      "seed": 808,
+      "training_tokens": 375,
+      "trainable_parameters": 163840,
+      "anchor_count": null,
+      "anchor_domain_counts": null,
+      "checkpoints": {
+        "step-000004.safetensors": "3e8d6a0b9e02753a28269d65e9c88ca754aa84daa31691c671f8f08a70aa3428",
+        "step-000004.random.safetensors": "65a1da6d107615deac1c689ed3f3e9416888234d1e1458c2a6655373a247f6cb",
+        "step-000004.optimizer.safetensors": "316fb38bcb54879eed89bdd57afc4da74a94560a68e8cc690ee61a2e698482ec"
+      },
+      "resources": {
+        "peak_mlx_bytes": 2726023020,
+        "wall_seconds": 29.26079262500025,
+        "resources_initial": {
+          "rss_bytes": 254427136,
+          "host_available_bytes": 10573840384,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2774974464,
+          "host_available_bytes": 9331965952,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2773237760,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9574498304
+      },
+      "weight_delta_l2": 0.03341136991429798,
+      "induced_weight_delta_frobenius": 0.12493859026861576,
+      "validation_nll_before": 4.35289626378997,
+      "validation_nll_after": 4.328102976596161,
+      "status": "checkpointed",
+      "error": null,
+      "evaluation": [],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-resume-check-through-8",
+      "hypothesis": "Balanced verified SFT with base-distribution anchors may improve strict instruction following while preserving skills.",
+      "report": "runtime/adapters/v08-resume-check/experiment-through-000008.json",
+      "report_sha256": "dae6c4d28c949344d1bb6429d635500932809959205999bb86e97359d792f3f1",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "bf5a5f198d93deb98099d177c99cf54da5b5feaf1876c0e94b1ef049f916ce44",
+      "git_commit": "a5676d6663d3898da0e822f0d14e6d2a91590c37",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v2",
+        "mode": "sft",
+        "seed": 808,
+        "updates": 8,
+        "save_every": 4,
+        "accumulate": 1,
+        "layers": 2,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "bf5a5f198d93deb98099d177c99cf54da5b5feaf1876c0e94b1ef049f916ce44",
+        "validation_sha256": "ccb0b79abfa081bdb20db634d315ffb1f65b3117ff0a370341093b145695421c",
+        "source_sha256": "aafeb2877cedc4eac0c3fd983da2540bb0c95c6d30ceda6cdfbba4a3bcca84d8"
+      },
+      "seed": 808,
+      "training_tokens": 803,
+      "trainable_parameters": 163840,
+      "anchor_count": null,
+      "anchor_domain_counts": null,
+      "checkpoints": {
+        "step-000004.safetensors": "3e8d6a0b9e02753a28269d65e9c88ca754aa84daa31691c671f8f08a70aa3428",
+        "step-000008.safetensors": "616352cd5c285b4aceb70968a7276a28c2549f9d44455d7d2c85e8f09830048b",
+        "step-000008.random.safetensors": "65a1da6d107615deac1c689ed3f3e9416888234d1e1458c2a6655373a247f6cb",
+        "step-000004.random.safetensors": "65a1da6d107615deac1c689ed3f3e9416888234d1e1458c2a6655373a247f6cb",
+        "step-000008.optimizer.safetensors": "5b9cd341be7cfa21d63fcfd564210254f811fc6a6ea357a5532075f0d907a412",
+        "step-000004.optimizer.safetensors": "316fb38bcb54879eed89bdd57afc4da74a94560a68e8cc690ee61a2e698482ec"
+      },
+      "resources": {
+        "peak_mlx_bytes": 2762384386,
+        "wall_seconds": 29.30276691600011,
+        "resources_initial": {
+          "rss_bytes": 256835584,
+          "host_available_bytes": 11772723200,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2773565440,
+          "host_available_bytes": 9641525248,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2773549056,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9709568000
+      },
+      "weight_delta_l2": 0.048501764927341,
+      "induced_weight_delta_frobenius": 0.1692336837949735,
+      "validation_nll_before": 4.35289626378997,
+      "validation_nll_after": 4.309008324922915,
+      "status": "completed",
+      "error": null,
+      "evaluation": [],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-sft-808-through-80",
+      "hypothesis": "Balanced verified SFT with base-distribution anchors may improve strict instruction following while preserving skills.",
+      "report": "runtime/adapters/v08-sft-808/experiment-through-000080.json",
+      "report_sha256": "e0ad326267c583efb15551dda7a6e082be77212f9f53840aaead186bdce3da40",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+      "git_commit": "e8cccdeccff842f20be01bae79311ce74b630d40",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v3",
+        "mode": "sft",
+        "seed": 808,
+        "updates": 80,
+        "save_every": 40,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "aafeb2877cedc4eac0c3fd983da2540bb0c95c6d30ceda6cdfbba4a3bcca84d8"
+      },
+      "seed": 808,
+      "training_tokens": 16756,
+      "trainable_parameters": 327680,
+      "anchor_count": null,
+      "anchor_domain_counts": null,
+      "checkpoints": {
+        "step-000040.safetensors": "3d59f8234529bf19b53b0f9a7fe33dd4940c41d792a2868231c4bdcd1da816eb",
+        "step-000040.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000080.safetensors": "350530fee1061b8a9194c3fef19faa446563102f254abbd5e996399ce972acf2",
+        "step-000080.random.safetensors": "ee1d095f7fbaddbcc69dc6f16fe1c79421e35eaed905f11deee62301070dedc9",
+        "step-000040.optimizer.safetensors": "0264b265c8837743a44ef3ae20b7503d1689de90bdb7ee5b8da12fd299bdbf11",
+        "step-000080.optimizer.safetensors": "3441a8568dd95f5421c1aaf39a3b4f128da22ae7a1a5d67bff7ec27df4cc5493"
+      },
+      "resources": {
+        "peak_mlx_bytes": 3203785764,
+        "wall_seconds": 110.57432920799874,
+        "resources_initial": {
+          "rss_bytes": 256458752,
+          "host_available_bytes": 10799775744,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2774630400,
+          "host_available_bytes": 9753853952,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2772107264,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9421701120
+      },
+      "weight_delta_l2": 0.6505188772545251,
+      "induced_weight_delta_frobenius": 1.7110866107152527,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 2.865368897106007,
+      "status": "completed",
+      "error": null,
+      "evaluation": [
+        {
+          "report": "reports/v08/sft-808-000040-development.json",
+          "sha256": "cc94b6534366691c7eee1fa787f80ffcae507000df80d064dcb27806b23bedd2",
+          "optimizer_step": 40,
+          "training_seconds_at_checkpoint": 49.323074166999504,
+          "training_sequence_tokens_at_checkpoint": 8379,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 15
+        },
+        {
+          "report": "reports/v08/sft-808-000080-development.json",
+          "sha256": "5e243e6f030bbb80b7fb64f3fe5c7e4bf0f0c10ec31b72d615c24737da6ad890",
+          "optimizer_step": 80,
+          "training_seconds_at_checkpoint": 95.25175504199979,
+          "training_sequence_tokens_at_checkpoint": 16756,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 6,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 15
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-sft-809-through-80",
+      "hypothesis": "Balanced verified SFT with base-distribution anchors may improve strict instruction following while preserving skills.",
+      "report": "runtime/adapters/v08-sft-809/experiment-through-000080.json",
+      "report_sha256": "e383c4ba96d97a6ec41c74eff8e60053eb19ad5c182e747c0bc3f80a8fc66684",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+      "git_commit": "f99b3f3fd0f61b86b5fa6debac5ff3f467e55f8a",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v3",
+        "mode": "sft",
+        "seed": 809,
+        "updates": 80,
+        "save_every": 40,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "aafeb2877cedc4eac0c3fd983da2540bb0c95c6d30ceda6cdfbba4a3bcca84d8"
+      },
+      "seed": 809,
+      "training_tokens": 16965,
+      "trainable_parameters": 327680,
+      "anchor_count": null,
+      "anchor_domain_counts": null,
+      "checkpoints": {
+        "step-000040.safetensors": "686b7b40dc3c9927ddfaff887e2378869dd3f91eb35852f543184ba6bca5302e",
+        "step-000040.random.safetensors": "8c1d4a4b6dbdc7a48f2dc0d0b5e992b251f912d54066b7f44f8cb4ecaacf3b12",
+        "step-000080.safetensors": "9def3d4e74573df10e0b7577bef55139074051398fc0a6a8a7690ce0664cdae3",
+        "step-000080.random.safetensors": "8c1d4a4b6dbdc7a48f2dc0d0b5e992b251f912d54066b7f44f8cb4ecaacf3b12",
+        "step-000040.optimizer.safetensors": "79c3612a8b13c95dd06c298c505289d728e595e6c3d78c12417c5e40520c7ecb",
+        "step-000080.optimizer.safetensors": "d27053ce00e3a301a42d2f8be6960c2d9729e0837c94b0adb700a664fa82ad4c"
+      },
+      "resources": {
+        "peak_mlx_bytes": 3245823346,
+        "wall_seconds": 115.4655080829998,
+        "resources_initial": {
+          "rss_bytes": 257884160,
+          "host_available_bytes": 11379490816,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2775973888,
+          "host_available_bytes": 9787719680,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2773581824,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9288859648
+      },
+      "weight_delta_l2": 0.6525352180622327,
+      "induced_weight_delta_frobenius": 1.716744097700204,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 2.8841193581131743,
+      "status": "completed",
+      "error": null,
+      "evaluation": [
+        {
+          "report": "reports/v08/sft-809-000040-development.json",
+          "sha256": "282287d8b10177a9ef62265fe3ce7f4ab538fcfbfece263212073aa7424baa5a",
+          "optimizer_step": 40,
+          "training_seconds_at_checkpoint": 51.69865016699987,
+          "training_sequence_tokens_at_checkpoint": 8561,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 15
+        },
+        {
+          "report": "reports/v08/sft-809-000080-development.json",
+          "sha256": "c0e70e12837600edd777ef505a2e8e502487b00478e43c43d82dda8fe1bfe258",
+          "optimizer_step": 80,
+          "training_seconds_at_checkpoint": 99.60855774999982,
+          "training_sequence_tokens_at_checkpoint": 16965,
+          "domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "budget_exhausted": 14
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-targets-smoke-through-2",
+      "hypothesis": "Expanding the same four layers from Q/V to all supported linear targets may improve instruction learning without regressions.",
+      "report": "runtime/adapters/v08-targets-smoke/experiment-through-000002.json",
+      "report_sha256": "f60bff9159207c7f4aa1a5aad9f80773f5aea666843538bf8d090c4bc9fec0fa",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+      "git_commit": "e50f23003223f2319083ace33e96939aee9bfe64",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v3",
+        "mode": "sft",
+        "targets": "all",
+        "anchor_mode": "prompt",
+        "seed": 808,
+        "updates": 2,
+        "save_every": 2,
+        "accumulate": 1,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "6b5f1595bf0dfc3d041b27fcecb7134b6b9737d8678b7514794f45656e3b2a14",
+        "validation_sha256": "027aec740b39eb3d32f0e450cfcf2238b6b279c9959feab3f61c46db66399a85",
+        "source_sha256": "ae08825ac70c312e6bda06fdfd17dd7460241fb773a1cc6d1575dc3799dd5f97"
+      },
+      "seed": 808,
+      "training_tokens": 161,
+      "trainable_parameters": 1835008,
+      "anchor_count": 18,
+      "anchor_domain_counts": {
+        "arabic-instruction": 2,
+        "arabic-math": 2,
+        "calc": 2,
+        "code-trace": 2,
+        "direct": 2,
+        "iraqi-comprehension": 2,
+        "logic": 2,
+        "math-en": 2,
+        "python-code": 2
+      },
+      "checkpoints": {
+        "step-000002.safetensors": "0667a1fcb1827c821054e6aa0353a2f1536f0bef875ace12ed88395ec84a7710",
+        "step-000002.optimizer.safetensors": "2087df45e7de704f2670418a6857393e96a8f822cc26dbf4c868287e9b72b91d",
+        "step-000002.random.safetensors": "1f41299a61d127e33d3227cd50397e74de8c7f52eca00d7d61ee587f44372545"
+      },
+      "resources": {
+        "peak_mlx_bytes": 2756190272,
+        "wall_seconds": 27.921409667000262,
+        "resources_initial": {
+          "rss_bytes": 257245184,
+          "host_available_bytes": 13780140032,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2801336320,
+          "host_available_bytes": 9581985792,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2773549056,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9784786944
+      },
+      "weight_delta_l2": 0.04600665064286997,
+      "induced_weight_delta_frobenius": 0.20318515481755275,
+      "validation_nll_before": 4.453281586871341,
+      "validation_nll_after": 4.435920631907209,
+      "status": "completed",
+      "error": null,
+      "evaluation": [],
+      "promoted": false
+    },
+    {
+      "experiment_id": "v08-uninterrupted-check-through-8",
+      "hypothesis": "Balanced verified SFT with base-distribution anchors may improve strict instruction following while preserving skills.",
+      "report": "runtime/adapters/v08-uninterrupted-check/experiment-through-000008.json",
+      "report_sha256": "8dc1abcede87690910f1a94a2206e14bf52d3e3fec42fba6ede8382e0aac7020",
+      "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "dataset_sha256": "bf5a5f198d93deb98099d177c99cf54da5b5feaf1876c0e94b1ef049f916ce44",
+      "git_commit": "a5676d6663d3898da0e822f0d14e6d2a91590c37",
+      "training_configuration": {
+        "model": "<local>/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v08/data-v2",
+        "mode": "sft",
+        "seed": 808,
+        "updates": 8,
+        "save_every": 4,
+        "accumulate": 1,
+        "layers": 2,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "bf5a5f198d93deb98099d177c99cf54da5b5feaf1876c0e94b1ef049f916ce44",
+        "validation_sha256": "ccb0b79abfa081bdb20db634d315ffb1f65b3117ff0a370341093b145695421c",
+        "source_sha256": "aafeb2877cedc4eac0c3fd983da2540bb0c95c6d30ceda6cdfbba4a3bcca84d8"
+      },
+      "seed": 808,
+      "training_tokens": 803,
+      "trainable_parameters": 163840,
+      "anchor_count": null,
+      "anchor_domain_counts": null,
+      "checkpoints": {
+        "step-000004.safetensors": "3e8d6a0b9e02753a28269d65e9c88ca754aa84daa31691c671f8f08a70aa3428",
+        "step-000008.safetensors": "616352cd5c285b4aceb70968a7276a28c2549f9d44455d7d2c85e8f09830048b",
+        "step-000008.random.safetensors": "65a1da6d107615deac1c689ed3f3e9416888234d1e1458c2a6655373a247f6cb",
+        "step-000004.random.safetensors": "65a1da6d107615deac1c689ed3f3e9416888234d1e1458c2a6655373a247f6cb",
+        "step-000008.optimizer.safetensors": "ca5461f42e1b93c55a975de6b10457cf11c5ba70524f83e01a0f864ec54e7651",
+        "step-000004.optimizer.safetensors": "316fb38bcb54879eed89bdd57afc4da74a94560a68e8cc690ee61a2e698482ec"
+      },
+      "resources": {
+        "peak_mlx_bytes": 2763683666,
+        "wall_seconds": 39.34094916699905,
+        "resources_initial": {
+          "rss_bytes": 257196032,
+          "host_available_bytes": 11898667008,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resources_final": {
+          "rss_bytes": 2774581248,
+          "host_available_bytes": 9832923136,
+          "host_swap_used_bytes": 0,
+          "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate"
+        },
+        "resource_peaks": {
+          "rss_bytes": 2774679552,
+          "host_swap_used_bytes": 0
+        },
+        "min_host_available_bytes": 9209724928
+      },
+      "weight_delta_l2": 0.048501764927341,
+      "induced_weight_delta_frobenius": 0.1692336837949735,
+      "validation_nll_before": 4.35289626378997,
+      "validation_nll_after": 4.309008324922915,
+      "status": "completed",
+      "error": null,
+      "evaluation": [],
+      "promoted": false
+    }
+  ],
+  "derived_artifacts": [
+    {
+      "experiment_id": "v08-scaled-all808-025",
+      "kind": "additive-adapter-scaling",
+      "report": "runtime/adapters/v08-scaled-all808-025/derivation.json",
+      "report_sha256": "2c610027b9dedc0e908d077bc98640e210b719e43b8e52f2e56ac5ddb1a5581b",
+      "training_tokens": 0,
+      "source_sha256": "aee78e0f2b29b545792688b5452bb8055edddc3dd095e639419d0879c101e5e8",
+      "factor": 0.25,
+      "checkpoint_sha256": "f54160cf7b73d918c75c47c59191f7f01df46432df4dfbe0aaeffe21a09c62ba",
+      "configuration_sha256": "cf015cec5b4fcecc3e4a193e6dd70a973e61d452bf5e189209235ea1cfc7f070",
+      "transformed_tensors": [
+        "model.layers.35.self_attn.v_proj.lora_b",
+        "model.layers.35.mlp.up_proj.lora_b",
+        "model.layers.35.mlp.gate_proj.lora_b",
+        "model.layers.34.self_attn.v_proj.lora_b",
+        "model.layers.32.self_attn.k_proj.lora_b",
+        "model.layers.35.self_attn.o_proj.lora_b",
+        "model.layers.34.self_attn.o_proj.lora_b",
+        "model.layers.35.self_attn.q_proj.lora_b",
+        "model.layers.32.self_attn.v_proj.lora_b",
+        "model.layers.34.self_attn.k_proj.lora_b",
+        "model.layers.34.mlp.up_proj.lora_b",
+        "model.layers.34.mlp.down_proj.lora_b",
+        "model.layers.33.self_attn.q_proj.lora_b",
+        "model.layers.33.self_attn.o_proj.lora_b",
+        "model.layers.33.mlp.up_proj.lora_b",
+        "model.layers.34.self_attn.q_proj.lora_b",
+        "model.layers.33.self_attn.v_proj.lora_b",
+        "model.layers.35.self_attn.k_proj.lora_b",
+        "model.layers.33.mlp.gate_proj.lora_b",
+        "model.layers.34.mlp.gate_proj.lora_b",
+        "model.layers.32.self_attn.q_proj.lora_b",
+        "model.layers.32.mlp.up_proj.lora_b",
+        "model.layers.32.self_attn.o_proj.lora_b",
+        "model.layers.33.mlp.down_proj.lora_b",
+        "model.layers.33.self_attn.k_proj.lora_b",
+        "model.layers.32.mlp.gate_proj.lora_b",
+        "model.layers.35.mlp.down_proj.lora_b",
+        "model.layers.32.mlp.down_proj.lora_b"
+      ]
+    },
+    {
+      "experiment_id": "v08-scaled-all808-05",
+      "kind": "additive-adapter-scaling",
+      "report": "runtime/adapters/v08-scaled-all808-05/derivation.json",
+      "report_sha256": "4201d818f705555ccacaa95b65269e4fdad82c73ea7655b23f57af53068d4e4c",
+      "training_tokens": 0,
+      "source_sha256": "aee78e0f2b29b545792688b5452bb8055edddc3dd095e639419d0879c101e5e8",
+      "factor": 0.5,
+      "checkpoint_sha256": "b177cf6c7fb08df922cd9dc9f96cd8fe1e9685dd7228deb938e8fa70e582c13d",
+      "configuration_sha256": "cf015cec5b4fcecc3e4a193e6dd70a973e61d452bf5e189209235ea1cfc7f070",
+      "transformed_tensors": [
+        "model.layers.35.self_attn.v_proj.lora_b",
+        "model.layers.35.mlp.up_proj.lora_b",
+        "model.layers.35.mlp.gate_proj.lora_b",
+        "model.layers.34.self_attn.v_proj.lora_b",
+        "model.layers.32.self_attn.k_proj.lora_b",
+        "model.layers.35.self_attn.o_proj.lora_b",
+        "model.layers.34.self_attn.o_proj.lora_b",
+        "model.layers.35.self_attn.q_proj.lora_b",
+        "model.layers.32.self_attn.v_proj.lora_b",
+        "model.layers.34.self_attn.k_proj.lora_b",
+        "model.layers.34.mlp.up_proj.lora_b",
+        "model.layers.34.mlp.down_proj.lora_b",
+        "model.layers.33.self_attn.q_proj.lora_b",
+        "model.layers.33.self_attn.o_proj.lora_b",
+        "model.layers.33.mlp.up_proj.lora_b",
+        "model.layers.34.self_attn.q_proj.lora_b",
+        "model.layers.33.self_attn.v_proj.lora_b",
+        "model.layers.35.self_attn.k_proj.lora_b",
+        "model.layers.33.mlp.gate_proj.lora_b",
+        "model.layers.34.mlp.gate_proj.lora_b",
+        "model.layers.32.self_attn.q_proj.lora_b",
+        "model.layers.32.mlp.up_proj.lora_b",
+        "model.layers.32.self_attn.o_proj.lora_b",
+        "model.layers.33.mlp.down_proj.lora_b",
+        "model.layers.33.self_attn.k_proj.lora_b",
+        "model.layers.32.mlp.gate_proj.lora_b",
+        "model.layers.35.mlp.down_proj.lora_b",
+        "model.layers.32.mlp.down_proj.lora_b"
+      ]
+    },
+    {
+      "experiment_id": "v08-scaled-lr808-025",
+      "kind": "additive-adapter-scaling",
+      "report": "runtime/adapters/v08-scaled-lr808-025/derivation.json",
+      "report_sha256": "aacea34127e92a8fe927ea339005b131936871e80aeb9c73f84200f74b1970e4",
+      "training_tokens": 0,
+      "source_sha256": "ec6ac80252c079b0d9c6f1bd2052de4c99e19a06c4e1fecf63c20b59478eeb68",
+      "factor": 0.25,
+      "checkpoint_sha256": "60f53a061f457bb17a8fc78dd41d69026b0782e72005bc830903fb8a164581e0",
+      "configuration_sha256": "824895299d7690993be6d6f55bf2d0dba6b46d045a02ef17e94e04a5a1b12489",
+      "transformed_tensors": [
+        "model.layers.35.self_attn.v_proj.lora_b",
+        "model.layers.35.self_attn.q_proj.lora_b",
+        "model.layers.33.self_attn.v_proj.lora_b",
+        "model.layers.34.self_attn.q_proj.lora_b",
+        "model.layers.34.self_attn.v_proj.lora_b",
+        "model.layers.33.self_attn.q_proj.lora_b",
+        "model.layers.32.self_attn.v_proj.lora_b",
+        "model.layers.32.self_attn.q_proj.lora_b"
+      ]
+    },
+    {
+      "experiment_id": "v08-scaled-lr808-05",
+      "kind": "additive-adapter-scaling",
+      "report": "runtime/adapters/v08-scaled-lr808-05/derivation.json",
+      "report_sha256": "a6e9368f3d40cb43774b8c3121c768a8889fae1fd9de975f186b83af406c4733",
+      "training_tokens": 0,
+      "source_sha256": "ec6ac80252c079b0d9c6f1bd2052de4c99e19a06c4e1fecf63c20b59478eeb68",
+      "factor": 0.5,
+      "checkpoint_sha256": "2c0028d97f978f347dfa3aa29627b52f59598ca0f7e6b76f8ec00a7b0d7731b1",
+      "configuration_sha256": "824895299d7690993be6d6f55bf2d0dba6b46d045a02ef17e94e04a5a1b12489",
+      "transformed_tensors": [
+        "model.layers.35.self_attn.v_proj.lora_b",
+        "model.layers.35.self_attn.q_proj.lora_b",
+        "model.layers.33.self_attn.v_proj.lora_b",
+        "model.layers.34.self_attn.q_proj.lora_b",
+        "model.layers.34.self_attn.v_proj.lora_b",
+        "model.layers.33.self_attn.q_proj.lora_b",
+        "model.layers.32.self_attn.v_proj.lora_b",
+        "model.layers.32.self_attn.q_proj.lora_b"
+      ]
+    }
+  ],
+  "measurements": {
+    "all-targets-808-000040-development.json": {
+      "sha256": "a1434a5dbc88c958e5101ff6fb4429bd685c79fa4ce0dc19855bc8ba9687ff37",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 16,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 6,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 4,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 14,
+      "peak_mlx_bytes": 2943297108,
+      "this_session_seconds": 100.73735500000112
+    },
+    "all-targets-808-000080-development.json": {
+      "sha256": "cd797789d685393ed57e77876d243f1689aa3d20a0e557f0b54b9291ea78dd6f",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 16,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 4,
+          "n": 16
+        },
+        "calc": {
+          "correct": 6,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 4,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 12,
+      "peak_mlx_bytes": 2943297108,
+      "this_session_seconds": 99.50371325000015
+    },
+    "api-language-review.json": {
+      "sha256": "653ae99c4dba435c79437c2eb8f57ec3e0eeceb85423fe72b1fe51c710f81569"
+    },
+    "architecture-lab.json": {
+      "sha256": "cc7343ee107809e14353d03077dd6be606f7b91f2161850baa3c95eb8577f26d"
+    },
+    "base-development.json": {
+      "sha256": "3847e1878c0139a73e856a6506533caaf48c958492e414deeb3be1dabc7a62fe",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 15,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 0,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2869658592,
+      "this_session_seconds": 96.69034108400047
+    },
+    "cache-diagnosis.json": {
+      "sha256": "19469d29bb42d18a1ee6ff389c8fc425aeb9ff5b365b06f4014057fb2ec5e132",
+      "n": 120,
+      "groups": [
+        {
+          "prefix_tokens": 294,
+          "setup_seconds": 0.4832688330006931,
+          "cache_bytes": 75497472,
+          "n": 40,
+          "exact_match": 36,
+          "full_correct": 26,
+          "cached_correct": 26,
+          "full_first_median": 0.5042943125008605,
+          "cached_first_median": 0.0727288124999177,
+          "max_abs_logit_difference": 0.765625
+        },
+        {
+          "prefix_tokens": 666,
+          "setup_seconds": 1.0098267089997535,
+          "cache_bytes": 113246208,
+          "n": 40,
+          "exact_match": 40,
+          "full_correct": 24,
+          "cached_correct": 24,
+          "full_first_median": 1.0456586250011242,
+          "cached_first_median": 0.07374529100070504,
+          "max_abs_logit_difference": 0.65625
+        },
+        {
+          "prefix_tokens": 1271,
+          "setup_seconds": 1.9101427080004214,
+          "cache_bytes": 188743680,
+          "n": 40,
+          "exact_match": 37,
+          "full_correct": 23,
+          "cached_correct": 23,
+          "full_first_median": 1.9698186039995562,
+          "cached_first_median": 0.0793288125005347,
+          "max_abs_logit_difference": 0.75
+        }
+      ]
+    },
+    "cache-first-attempt-error.json": {
+      "sha256": "56d889705506fb1ba6c9a7aad6417f5387399fb6aed21257f1bf133f6097b6dd"
+    },
+    "cache-independent-acceptance.json": {
+      "sha256": "1d46c5cfa857172a9b9de925cb59448ae1e4bfa7e353b4a6042d078b8488e19d",
+      "n": 240,
+      "groups": [
+        {
+          "prefix_tokens": 154,
+          "n": 60,
+          "setup_seconds": 0.2656659579988627,
+          "cache_bytes": 75497472,
+          "token_matches": 60,
+          "full_correct": 29,
+          "cached_correct": 29,
+          "full_first_median": 0.32125825000002806,
+          "cached_first_median": 0.07583391700063657,
+          "full_total_median": 0.5089381870002399,
+          "cached_total_median": 0.264203187000021,
+          "full_decode_tps_median": 89.46501648207482,
+          "cached_decode_tps_median": 89.39089033342367
+        },
+        {
+          "prefix_tokens": 404,
+          "n": 60,
+          "setup_seconds": 0.6503469999988738,
+          "cache_bytes": 150994944,
+          "token_matches": 60,
+          "full_correct": 21,
+          "cached_correct": 21,
+          "full_first_median": 0.7377705834987864,
+          "cached_first_median": 0.08217210450129642,
+          "full_total_median": 0.9380552920010814,
+          "cached_total_median": 0.27739629199822957,
+          "full_decode_tps_median": 85.6487081583716,
+          "cached_decode_tps_median": 85.70728544197927
+        },
+        {
+          "prefix_tokens": 888,
+          "n": 60,
+          "setup_seconds": 1.6735664580010052,
+          "cache_bytes": 301989888,
+          "token_matches": 60,
+          "full_correct": 16,
+          "cached_correct": 16,
+          "full_first_median": 1.7322100835008314,
+          "cached_first_median": 0.09171352100020158,
+          "full_total_median": 1.9422760835004738,
+          "cached_total_median": 0.303239228498569,
+          "full_decode_tps_median": 79.24934882715695,
+          "cached_decode_tps_median": 79.83760548450336
+        },
+        {
+          "prefix_tokens": 1773,
+          "n": 60,
+          "setup_seconds": 3.4281951669981936,
+          "cache_bytes": 528482304,
+          "token_matches": 60,
+          "full_correct": 15,
+          "cached_correct": 15,
+          "full_first_median": 3.4671168544991815,
+          "cached_first_median": 0.10670918749929115,
+          "full_total_median": 3.740927188000569,
+          "cached_total_median": 0.3485315214984439,
+          "full_decode_tps_median": 70.99564524863715,
+          "cached_decode_tps_median": 72.00185627383982
+        }
+      ],
+      "peak_mlx_bytes": 5940942908
+    },
+    "cache-precision.json": {
+      "sha256": "cf1e7fa841b66b5bd13045b36b8ea5323cdb51dbde76417d635d02e3bbf7d7df",
+      "peak_mlx_bytes": 5522364520
+    },
+    "cache-second-attempt-error.json": {
+      "sha256": "bd15bfd08954cc05eac4481ebab3434c78d407a0ac95310099aae4ee434784c4"
+    },
+    "cache-smoke.json": {
+      "sha256": "4c5ab3491ca7339dc21d5d6e82044672ba31b3b14c273a432faf4782126b7d33",
+      "n": 6,
+      "groups": [
+        {
+          "prefix_tokens": 294,
+          "setup_seconds": 0.4548511660013901,
+          "cache_bytes": 75497472,
+          "n": 2,
+          "exact_match": 2,
+          "full_correct": 2,
+          "cached_correct": 2,
+          "full_first_median": 0.4826963119994616,
+          "cached_first_median": 0.06978143800006364,
+          "max_abs_logit_difference": 0.4375
+        },
+        {
+          "prefix_tokens": 666,
+          "setup_seconds": 0.9264869159997033,
+          "cache_bytes": 113246208,
+          "n": 2,
+          "exact_match": 2,
+          "full_correct": 2,
+          "cached_correct": 2,
+          "full_first_median": 0.9986300419996041,
+          "cached_first_median": 0.07254733250101708,
+          "max_abs_logit_difference": 0.390625
+        },
+        {
+          "prefix_tokens": 1271,
+          "setup_seconds": 1.7985914170003525,
+          "cache_bytes": 188743680,
+          "n": 2,
+          "exact_match": 2,
+          "full_correct": 2,
+          "cached_correct": 2,
+          "full_first_median": 1.8937074374998701,
+          "cached_first_median": 0.07808568750078848,
+          "max_abs_logit_difference": 0.375
+        }
+      ]
+    },
+    "correct-anchors-808-000040-development.json": {
+      "sha256": "f75a01e6f9d1295a720b5585317949377591fbdb827a917fcdc186b73b255831",
+      "domains": {
+        "arabic-math": {
+          "correct": 15,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 14,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 3,
+          "n": 16
+        },
+        "calc": {
+          "correct": 6,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 4,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 18,
+      "peak_mlx_bytes": 2870142108,
+      "this_session_seconds": 116.10382733299957
+    },
+    "correct-anchors-808-000080-development.json": {
+      "sha256": "08914747542b6c46f60634faf3faf758ac45230adb53f70e82799ec8b24b366f",
+      "domains": {
+        "arabic-math": {
+          "correct": 8,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 13,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 6,
+          "n": 6
+        },
+        "logic": {
+          "correct": 14,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 4,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 0,
+      "peak_mlx_bytes": 2870142108,
+      "this_session_seconds": 42.91874920900045
+    },
+    "curriculum-808-000040-development.json": {
+      "sha256": "34519f8d24c3c0503371af418f6b57d36453ab92c32f8d622546924787e43a7f",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 14,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 6,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 17,
+      "peak_mlx_bytes": 2870140060,
+      "this_session_seconds": 117.95390941699952
+    },
+    "curriculum-808-000080-development.json": {
+      "sha256": "395becffed1a783456a69e0e227121ea14cce338a391e6c559ddebf436cfe86e",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 15,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 16,
+      "peak_mlx_bytes": 2870140060,
+      "this_session_seconds": 113.16372395800136
+    },
+    "distilled-808-000040-development.json": {
+      "sha256": "92b4c587b2cd8e8b447cfc653317d12abde3c207f66e978395cfe6afe2ab3d63",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 14,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 16,
+      "peak_mlx_bytes": 2870142108,
+      "this_session_seconds": 107.96380645799945
+    },
+    "dpo-808-000010-development.json": {
+      "sha256": "6375b928bfea2bc154707facc38fae604ef3570d77f35032489dd422a3a4ebfa",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 14,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 0,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2870142108,
+      "this_session_seconds": 99.96967083299933
+    },
+    "dpo-808-000020-development.json": {
+      "sha256": "8ecb833bf15896a9e64a5fa9ee993f93f11f617b76b8cce2bae3b4c577f29616",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 15,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 0,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2870140060,
+      "this_session_seconds": 98.93315949999851
+    },
+    "early-808-000020-development.json": {
+      "sha256": "e8be7a6f895ed00e40b4fef80404003119deab577c7121b0d771d2f05eabebb5",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 16,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2870142108,
+      "this_session_seconds": 112.22348866699758
+    },
+    "early-checkpoint-decision.json": {
+      "sha256": "54fbc3d6e754ddfd48c4485b8f8e50752ded39891e679a9b12b6ff26b7301f16"
+    },
+    "inference-code-search.json": {
+      "sha256": "e80fc2f2d78b7724e34173f9eb414c2d522518f342d291e7c57939668a327287",
+      "n": 24,
+      "greedy_hidden": 15,
+      "selected_hidden": 16,
+      "first_sample_hidden": 16
+    },
+    "lr3e5-808-000040-development.json": {
+      "sha256": "a7a8eaac586edde9c0fbcedde961ab247d4ae7f9e1d379c26339106de0ee3e1a",
+      "domains": {
+        "arabic-math": {
+          "correct": 15,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 12,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 5,
+          "n": 16
+        },
+        "calc": {
+          "correct": 6,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 4,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 19,
+      "peak_mlx_bytes": 2870142108,
+      "this_session_seconds": 122.71308395800042
+    },
+    "lr3e5-808-000080-development.json": {
+      "sha256": "68e1023596ec136a97cbf4a170c3855a318090886233a1a3a49c921a2a472adc",
+      "domains": {
+        "arabic-math": {
+          "correct": 7,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 14,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 5,
+          "n": 16
+        },
+        "calc": {
+          "correct": 6,
+          "n": 6
+        },
+        "logic": {
+          "correct": 14,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 4,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 1,
+      "peak_mlx_bytes": 2870140060,
+      "this_session_seconds": 63.590417625000555
+    },
+    "metal-tests.json": {
+      "sha256": "635338ae49e19d035fd796cba25fede4936f3c062ef4810234573f1b1188033b"
+    },
+    "model-discovery.json": {
+      "sha256": "2259e31fbf6624b341dbbfe7ae59c2e8d06d81cde3462a84792a75441027f831"
+    },
+    "nine-development.json": {
+      "sha256": "b518424ef5840c02e87d1ac3d366fb2c3c10557966e06dd8e5bc748916debddb",
+      "domains": {
+        "arabic-math": {
+          "correct": 13,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 7,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 4,
+          "n": 16
+        },
+        "calc": {
+          "correct": 3,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 0,
+      "peak_mlx_bytes": 5689406258,
+      "this_session_seconds": 63.95399895799892
+    },
+    "no-kl-808-000040-development.json": {
+      "sha256": "a923e8af1961262046dfd88b83d88f7b53f92986e3d02712430beac3d8f5a841",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 15,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 16,
+      "peak_mlx_bytes": 2870140060,
+      "this_session_seconds": 110.16196108300028
+    },
+    "no-kl-808-000080-development.json": {
+      "sha256": "10f33213a6ac4d2b76a9489fdec3de800d50e320e98ee4ebbd8cc80e5b185e68",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 16,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 6,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2870140060,
+      "this_session_seconds": 111.39369083400015
+    },
+    "phase-decision.json": {
+      "sha256": "5b9ecc3aafb2eeb7de3c0390a6f03c05bacd9101ef2976f85a3c039689c4e365"
+    },
+    "preservation-refinement-decision.json": {
+      "sha256": "d71aa9158f3114ee29818de61204b49f73e02d0cd082d858a801630b79e59a04"
+    },
+    "preservation-verification-final.json": {
+      "sha256": "8800b0af098064e5d88cfc29a82cf15ebecc3860b4d82d1932f50a239028b0cf"
+    },
+    "public-base-rescore.json": {
+      "sha256": "7d93605536c67234219c5a3076298e096779b591126497ed1ef8d46a1330954b",
+      "domains": {
+        "gsm8k": {
+          "correct": 42,
+          "n": 48
+        },
+        "bbh-explained": {
+          "correct": 28,
+          "n": 32
+        },
+        "mmmlu-ar": {
+          "correct": 20,
+          "n": 32
+        },
+        "mbpp-pure": {
+          "correct": 10,
+          "n": 24
+        },
+        "ifeval-slice": {
+          "correct": 19,
+          "n": 20
+        }
+      },
+      "budget_exhausted": 4,
+      "peak_mlx_bytes": 3193688104,
+      "this_session_seconds": 304.6927607910002
+    },
+    "public-base.json": {
+      "sha256": "b78fa97cc4a54419def545ba5f4acb9010c9227cddc8fc144529a4386db1fd59",
+      "domains": {
+        "gsm8k": {
+          "correct": 42,
+          "n": 48
+        },
+        "bbh-explained": {
+          "correct": 28,
+          "n": 32
+        },
+        "mmmlu-ar": {
+          "correct": 20,
+          "n": 32
+        },
+        "mbpp-pure": {
+          "correct": 10,
+          "n": 24
+        },
+        "ifeval-slice": {
+          "correct": 19,
+          "n": 20
+        }
+      },
+      "budget_exhausted": 4,
+      "peak_mlx_bytes": 3193688104,
+      "this_session_seconds": 304.6927607910002
+    },
+    "public-four-rescore.json": {
+      "sha256": "f69ed641589273077fce7509fa80add3da304272c07dbf848e07dc9c49603195",
+      "domains": {
+        "gsm8k": {
+          "correct": 42,
+          "n": 48
+        },
+        "bbh-explained": {
+          "correct": 4,
+          "n": 32
+        },
+        "mmmlu-ar": {
+          "correct": 22,
+          "n": 32
+        },
+        "mbpp-pure": {
+          "correct": 5,
+          "n": 24
+        },
+        "ifeval-slice": {
+          "correct": 18,
+          "n": 20
+        }
+      },
+      "budget_exhausted": 2,
+      "peak_mlx_bytes": 3576804652,
+      "this_session_seconds": 308.0623309999992
+    },
+    "public-four.json": {
+      "sha256": "4fe06bc238b54c53897dfc693920d61ff8c50ba524f803223721b28f9f4db060",
+      "domains": {
+        "gsm8k": {
+          "correct": 42,
+          "n": 48
+        },
+        "bbh-explained": {
+          "correct": 4,
+          "n": 32
+        },
+        "mmmlu-ar": {
+          "correct": 22,
+          "n": 32
+        },
+        "mbpp-pure": {
+          "correct": 5,
+          "n": 24
+        },
+        "ifeval-slice": {
+          "correct": 18,
+          "n": 20
+        }
+      },
+      "budget_exhausted": 2,
+      "peak_mlx_bytes": 3576804652,
+      "this_session_seconds": 308.0623309999992
+    },
+    "public-nine-rescore.json": {
+      "sha256": "7206d4620d3fca9e52a84b82076f549ffb0081e71f8cdb2f4d69e9595f0bb833",
+      "domains": {
+        "gsm8k": {
+          "correct": 43,
+          "n": 48
+        },
+        "bbh-explained": {
+          "correct": 25,
+          "n": 32
+        },
+        "mmmlu-ar": {
+          "correct": 24,
+          "n": 32
+        },
+        "mbpp-pure": {
+          "correct": 11,
+          "n": 24
+        },
+        "ifeval-slice": {
+          "correct": 20,
+          "n": 20
+        }
+      },
+      "budget_exhausted": 1,
+      "peak_mlx_bytes": 6109610116,
+      "this_session_seconds": 574.4773132499995
+    },
+    "public-nine.json": {
+      "sha256": "6979994d347695efc1312a90d91a2845f0f808df4be2518f44f67c2be8ac536e",
+      "domains": {
+        "gsm8k": {
+          "correct": 43,
+          "n": 48
+        },
+        "bbh-explained": {
+          "correct": 25,
+          "n": 32
+        },
+        "mmmlu-ar": {
+          "correct": 24,
+          "n": 32
+        },
+        "mbpp-pure": {
+          "correct": 11,
+          "n": 24
+        },
+        "ifeval-slice": {
+          "correct": 20,
+          "n": 20
+        }
+      },
+      "budget_exhausted": 1,
+      "peak_mlx_bytes": 6109610116,
+      "this_session_seconds": 574.4773132499995
+    },
+    "refinement-decision.json": {
+      "sha256": "c9a6f7f3bb56d2b57003da2fba7399d58a5c4188b71770ad8f1386ddbf5ef4db"
+    },
+    "resume-verification.json": {
+      "sha256": "b7f7bc32726d978df641375119ceded32e8e31b71031a4002ac47eecf5343b0a"
+    },
+    "scaled-all808-0.25-development.json": {
+      "sha256": "6c75faa1e840d5bb696e2246fc5f5c23d3d6e54b5bbfa134f01d711d879d9606",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 14,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 6,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2943297108,
+      "this_session_seconds": 110.22322766699654
+    },
+    "scaled-all808-0.5-development.json": {
+      "sha256": "c53d4108a763b727c7e046d77427e9be30ef26eaf817d74c4daf6972b9f15d3d",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 15,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 5,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2943297108,
+      "this_session_seconds": 111.5320537080006
+    },
+    "scaled-lr808-0.25-development.json": {
+      "sha256": "b769c538ad57157df8ae35aa24980fda3963e322e12e7d16377ccf3a8a24e61e",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 14,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 6,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 17,
+      "peak_mlx_bytes": 2870142108,
+      "this_session_seconds": 121.61734937499932
+    },
+    "scaled-lr808-0.5-development.json": {
+      "sha256": "7624520b0f9e91e11e4f8260f1393f77bb74220678eeef1176da7c9d96bd7b6c",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 15,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 6,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2870140060,
+      "this_session_seconds": 108.24509804100126
+    },
+    "scratch-capability.json": {
+      "sha256": "0099528bb780b16af83b545e542c1ea39199379ca45b446a891287bb7eebfe62"
+    },
+    "selection.json": {
+      "sha256": "c08bcf3968ad4d6612d1745e33429e9c12acd2dfdbb7e89041e3a7bbe08055ae"
+    },
+    "sft-808-000040-development.json": {
+      "sha256": "cc94b6534366691c7eee1fa787f80ffcae507000df80d064dcb27806b23bedd2",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 16,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2870142108,
+      "this_session_seconds": 107.56223341700024
+    },
+    "sft-808-000080-development.json": {
+      "sha256": "5e243e6f030bbb80b7fb64f3fe5c7e4bf0f0c10ec31b72d615c24737da6ad890",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 16,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 6,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2870140060,
+      "this_session_seconds": 108.6022942920008
+    },
+    "sft-809-000040-development.json": {
+      "sha256": "282287d8b10177a9ef62265fe3ce7f4ab538fcfbfece263212073aa7424baa5a",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 16,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 15,
+      "peak_mlx_bytes": 2870140060,
+      "this_session_seconds": 109.90673795899966
+    },
+    "sft-809-000080-development.json": {
+      "sha256": "c0e70e12837600edd777ef505a2e8e502487b00478e43c43d82dda8fe1bfe258",
+      "domains": {
+        "arabic-math": {
+          "correct": 16,
+          "n": 16
+        },
+        "code-trace": {
+          "correct": 16,
+          "n": 16
+        },
+        "arabic-instruction": {
+          "correct": 1,
+          "n": 16
+        },
+        "calc": {
+          "correct": 0,
+          "n": 6
+        },
+        "logic": {
+          "correct": 0,
+          "n": 15
+        },
+        "direct": {
+          "correct": 7,
+          "n": 7
+        },
+        "iraqi-comprehension": {
+          "correct": 7,
+          "n": 8
+        },
+        "python-code": {
+          "correct": 3,
+          "n": 4
+        }
+      },
+      "budget_exhausted": 14,
+      "peak_mlx_bytes": 2870142108,
+      "this_session_seconds": 116.763644749999
+    },
+    "target-ablation-decision.json": {
+      "sha256": "05bb396647b6166e0f36262c30a36291880e775bf2835cb72f74dce24edfc905"
+    },
+    "tokenizers.json": {
+      "sha256": "9d6c4715ad9742478394ac6f60a65d6ed5b7dc04bd3a21149fb0121363e2df1f",
+      "n": 89
+    },
+    "training-data-verification.json": {
+      "sha256": "0ac0d99d948a8cc2628a237270caba85735f02f81a9287d54bf3bb86285f3f9f",
+      "domains": {
+        "arabic-math": {
+          "n": 30,
+          "passed": 30,
+          "method": "Independent Fraction parser over displayed arithmetic equations"
+        },
+        "code-trace": {
+          "n": 30,
+          "passed": 30,
+          "method": "authored deterministic target; human semantic review pending"
+        },
+        "arabic-instruction": {
+          "n": 30,
+          "passed": 30,
+          "method": "authored deterministic target; human semantic review pending"
+        },
+        "calc": {
+          "n": 14,
+          "passed": 14,
+          "method": "authored deterministic target; human semantic review pending"
+        },
+        "logic": {
+          "n": 30,
+          "passed": 30,
+          "method": "authored deterministic target; human semantic review pending"
+        },
+        "direct": {
+          "n": 14,
+          "passed": 14,
+          "method": "authored deterministic target; human semantic review pending"
+        },
+        "iraqi-comprehension": {
+          "n": 8,
+          "passed": 8,
+          "method": "authored deterministic target; human semantic review pending"
+        },
+        "math-en": {
+          "n": 850,
+          "passed": 850,
+          "method": "Fraction arithmetic over all GSM8K annotations and final result"
+        },
+        "python-code": {
+          "n": 38,
+          "passed": 38,
+          "method": "Isolated restricted Python assertions"
+        }
+      }
+    },
+    "training-entry-integration.json": {
+      "sha256": "8ee5aa5ec4baaf2271480009a2e6edc35affd4248c33d913affffb3bb086b517"
+    },
+    "training-tokenization-audit.json": {
+      "sha256": "8cb57a78379f306e41a34803d13d1ef0ab974a4019993495d3cf8ff79e63b816"
+    },
+    "wheel-http-final.json": {
+      "sha256": "b4abc53e2cdb7fb4e73f68877dc3acd1300c222776062a331753dd051713352e"
+    },
+    "wheel-http.json": {
+      "sha256": "a1be714c472309aef21b48f27bd460c9264158709490dd7e2bead99052b261bb"
+    },
+    "wheel-real-model-http.json": {
+      "sha256": "0aebd761aaf5c5283e00e9a69b5af85e836bbdd5f3f648d023ea03b972750a21",
+      "peak_mlx_bytes": 2604007008
+    },
+    "wheel-review-atomic.json": {
+      "sha256": "7718458b42985f53ddc58a54cdac2e494afc24e3f520c5518032a2382a96aa6e"
+    },
+    "wheel-review-final.json": {
+      "sha256": "80abdf176700ad376791cd91fb924196ccf1dddcd2f913139d82834b5286fc4f"
+    },
+    "wheel-review-first-attempt.json": {
+      "sha256": "91f8494886d255f81d8f97e701af28f7a2cd62e8d91c7cef3e6143963584be60"
+    },
+    "wheel-review.json": {
+      "sha256": "4201747966b50f1a16e136e7d73b408ef3ddcc076975752e4721b3b64369f9dd"
+    }
+  },
+  "rollback": "safety/pre-v08-8dbc90c",
+  "operational_foundation": "Qwen3-4B-Instruct-2507-4bit",
+  "publication_status": "local review artifacts; external release not authorized",
+  "limitations": [
+    "Strict format-sensitive local slices.",
+    "Iraqi human review pending.",
+    "Full Linux/CUDA acceptance deferred.",
+    "Energy and temperature unavailable."
+  ]
+}
