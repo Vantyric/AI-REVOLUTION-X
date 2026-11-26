@@ -96,6 +96,7 @@ def confirm():
     selected_model=next(path for path in paths.values() if Path(path).resolve().name==selection['chosen']['model_revision'])
     if selection['checkpoint_sha256']:
         checkpoints=list(Path('runtime/adapters').glob('v08-*/step-*.safetensors'))
+        checkpoints+=list(Path('runtime/adapters').glob('v08-*/adapters.safetensors'))
         checkpoints=[path for path in checkpoints if '.optimizer.' not in path.name and '.random.' not in path.name]
         checkpoint=next(path for path in checkpoints if file_sha256(path)==selection['checkpoint_sha256'])
     for name,model,weights in [('base',base,None),('selected',selected_model,checkpoint)]:

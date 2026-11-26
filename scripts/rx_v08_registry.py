@@ -52,6 +52,11 @@ def main(output):
             'induced_weight_delta_frobenius':report['induced_weight_delta_frobenius'],
             'validation_nll_before':report['base_validation_nll'],'validation_nll_after':report['final_validation_nll'],
             'status':report['status'],'error':report['error'],'evaluation':evaluations,'promoted':False})
+    derived=[]
+    for path in sorted(Path('runtime/adapters').glob('v08-*/derivation.json')):
+        record=json.loads(path.read_text())
+        derived.append({'experiment_id':path.parent.name,'kind':'additive-adapter-scaling',
+            'report':str(path),'report_sha256':file_sha256(path),'training_tokens':0,**record})
     measured={}
     for path in sorted(Path('reports/v08').glob('*.json')):
         if path.name.endswith('.config.json') or path.name.startswith(('registry','posthoc')):continue
@@ -65,7 +70,7 @@ def main(output):
     output.mkdir(parents=True,exist_ok=True)
     registry={'schema':1,'git_commit_at_collection':git_commit(),'hardware':hardware,
         'versions':{name:importlib.metadata.version(name) for name in ('mlx','mlx-lm','torch','transformers','numpy','tokenizers','sentencepiece','matplotlib')},
-        'dataset':data_manifest,'experiments':experiments,'measurements':measured,
+        'dataset':data_manifest,'experiments':experiments,'derived_artifacts':derived,'measurements':measured,
         'rollback':'safety/pre-v08-8dbc90c','operational_foundation':'Qwen3-4B-Instruct-2507-4bit',
         'publication_status':'local review artifacts; external release not authorized',
         'limitations':['Strict format-sensitive local slices.','Iraqi human review pending.','Full Linux/CUDA acceptance deferred.','Energy and temperature unavailable.']}

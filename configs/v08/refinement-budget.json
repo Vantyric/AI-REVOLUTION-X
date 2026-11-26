@@ -1,0 +1,14 @@
+{
+  "phase": "development-only refinement",
+  "reason": "The first seed gained two development cases at step 40 and failed the five-point gate. Step 80 lost one Iraqi-comprehension case.",
+  "condition": "Run only if no completed phase-one candidate passes the development gate.",
+  "single_change": "Increase learning rate from 1e-5 to 3e-5 with the same seed, data, layers, rank, scale, sampling plan and 80 optimizer updates.",
+  "first_seed": 808,
+  "replication_seed": 809,
+  "replicate_condition": "The high-rate pilot passes the fixed development gate.",
+  "scale_condition": "The high-rate pilot gains at least five percentage points but fails a protected domain.",
+  "scale_factors": [0.25, 0.5],
+  "max_extra_optimizer_updates": 160,
+  "confirmation_access": false,
+  "auto_promote": false
+}
