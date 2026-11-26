@@ -108,6 +108,7 @@ def main():
     p.add_argument('--seed', type=int, default=505)
     p.add_argument('--accumulate', type=int, default=1)
     p.add_argument('--schedule', choices=('constant', 'cosine'), default='constant')
+    p.add_argument('--native-template', action='store_true')
     a = p.parse_args()
     if not a.model.is_dir():
         raise ValueError('An existing LOCAL model snapshot is required')
@@ -129,8 +130,10 @@ def main():
     model, tok = load(str(a.model))
     def read(name):
         return [json.loads(s) for s in (a.data/(name+'.jsonl')).read_text().splitlines() if s]
-    train_data = EncodedDataset(read('train'), tok)
-    valid_data = EncodedDataset(read('valid'), tok)
+    train_data = EncodedDataset(read('train'), tok, native_template=a.native_template)
+    valid_data = EncodedDataset(read('valid'), tok, native_template=a.native_template)
+    template = tok.chat_template if a.native_template else INSTRUCT_TEMPLATE
+    template_bytes = json.dumps(template,sort_keys=True).encode() if not isinstance(template,str) else template.encode()
     if len(valid_data) % a.batch:
         raise ValueError('Validation rows must be divisible by batch size; no rows may be dropped')
     # Deliberately do not open test.jsonl during training or model selection.
@@ -149,7 +152,8 @@ def main():
         'optimizer_updates':a.iters // a.accumulate,
         'max_seq_length':512, 'mask_prompt':True, 'grad_checkpoint':True,
         'loss_implementation':'revolution_x.sft.assistant_loss: offset <= token_index < length',
-        'chat_template':INSTRUCT_TEMPLATE, 'chat_template_sha256':hashlib.sha256(INSTRUCT_TEMPLATE.encode()).hexdigest(),
+        'chat_template':template, 'chat_template_sha256':hashlib.sha256(template_bytes).hexdigest(),
+        'native_template':a.native_template,
         'full_validation':True, 'promoted':False}
     (a.output/'adapter_config.json').write_text(json.dumps(config, indent=2)+'\n')
     (a.output/'initial_adapter_sha256.json').write_text(json.dumps(

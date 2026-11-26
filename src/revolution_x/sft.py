@@ -21,13 +21,18 @@ def target_positions(offset: int, length: int, padded_length: int) -> list[int]:
     return list(range(offset, length))
 
 
-def encode_chat(tokenizer, messages: list[dict], max_length: int = 512):
+def encode_chat(tokenizer, messages: list[dict], max_length: int = 512, *, native_template=False):
     if [m.get('role') for m in messages] != ['system', 'user', 'assistant']:
         raise ValueError('Only single-turn system/user/assistant records supported')
     if not all(isinstance(m.get('content'), str) and m['content'].strip() for m in messages):
         raise ValueError('Empty or malformed messages')
-    tokens = render_chat(tokenizer, messages)
-    prefix = render_chat(tokenizer, messages[:-1], add_generation_prompt=True)
+    if native_template:
+        options = dict(tokenize=True, return_dict=False, enable_thinking=False)
+        tokens = tokenizer.apply_chat_template(messages, add_generation_prompt=False, **options)
+        prefix = tokenizer.apply_chat_template(messages[:-1], add_generation_prompt=True, **options)
+    else:
+        tokens = render_chat(tokenizer, messages)
+        prefix = render_chat(tokenizer, messages[:-1], add_generation_prompt=True)
     if tokens[:len(prefix)] != prefix:
         raise ValueError('Training template is not prefixed by inference template')
     if len(tokens) > max_length:
@@ -50,8 +55,9 @@ def assistant_loss(model, batch, lengths):
 
 
 class EncodedDataset:
-    def __init__(self, rows, tokenizer, max_length=512):
-        self.items = [encode_chat(tokenizer, r['messages'], max_length) for r in rows]
+    def __init__(self, rows, tokenizer, max_length=512, *, native_template=False):
+        self.items = [encode_chat(tokenizer, row['messages'], max_length,
+                                  native_template=native_template) for row in rows]
 
     def __len__(self):
         return len(self.items)
