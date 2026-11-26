@@ -19,3 +19,6 @@ adapters/
 .env.*
 # Explicitly retain only the tiny measured CPU smoke checkpoint.
 !artifacts/revolution_x_scratch_cpu_demo_v0.1.pt
+
+# Python package build output
+/build/

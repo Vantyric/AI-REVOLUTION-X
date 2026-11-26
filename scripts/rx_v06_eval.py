@@ -78,18 +78,24 @@ def run(args):
     for item in args.suite:
         name, raw_path = item.split('=', 1)
         path = Path(raw_path)
+        if name not in {'intent', 'final', 'python', 'retention', 'smoke', 'general'}:
+            raise ValueError(f'Unknown suite: {name}')
         target = args.output / f'{name}.json'
-        rows = json.loads(path.read_text())
-        if not rows or len({r['id'] for r in rows}) != len(rows):
-            raise ValueError(f'Empty or duplicate case IDs: {name}')
+        if target.exists():
+            raise FileExistsError(target)
         if name == 'final':
             if not args.selection:
                 raise ValueError('Final comparison requires a frozen selection')
             selection = json.loads(args.selection.read_text())
+            if not selection.get('chosen') or not selection.get('checkpoint_sha256'):
+                raise ValueError('Final split is reserved for a selected candidate comparison')
             if selection['final_sha256'] != fingerprint(path):
                 raise ValueError('Final dataset changed after selection')
             if args.checkpoint and selection['checkpoint_sha256'] != fingerprint(args.checkpoint):
                 raise ValueError('Checkpoint differs from frozen selection')
+        rows = json.loads(path.read_text())
+        if not rows or len({row['id'] for row in rows}) != len(rows):
+            raise ValueError(f'Empty or duplicate case IDs: {name}')
         prompts = []
         for row in rows:
             messages = row.get('messages') or [
