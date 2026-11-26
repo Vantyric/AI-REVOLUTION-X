@@ -14,8 +14,11 @@ def release(tmp_path):
         (base/name).write_bytes(name.encode())
     config = b'{"fine_tune_type":"lora"}'
     weights = b'fixture'
+    proof = json.dumps({'passes_confirm':True,'scope':'chat',
+                        'checkpoint_sha256':sha256(weights).hexdigest()}).encode()
+    (tmp_path/'approval-report.json').write_bytes(proof)
     record = {'schema':1, 'approval':'chat','backend':'mlx','base_sha256':model_fingerprint(base),
-              'evaluation':{'passed':True,'report_sha256':'a'*64},
+              'evaluation':{'passed':True,'report_sha256':sha256(proof).hexdigest()},
               'files':{'adapter_config.json':sha256(config).hexdigest(),
                        'adapters.safetensors':sha256(weights).hexdigest()}}
     (tmp_path/'adapter_config.json').write_bytes(config)

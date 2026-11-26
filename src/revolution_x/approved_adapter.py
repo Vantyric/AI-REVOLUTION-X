@@ -46,6 +46,16 @@ def verified_adapter(manifest_path, model_dir):
         raise ValueError('An accepted evaluation is required')
     if not SHA256.fullmatch(str(evidence.get('report_sha256',''))):
         raise ValueError('Missing evaluation fingerprint')
+    proof = manifest.parent / 'approval-report.json'
+    if proof.is_symlink() or not proof.is_file() or proof.stat().st_size > 2**20:
+        raise ValueError('Missing or invalid evaluation report')
+    proof_bytes = proof.read_bytes()
+    if sha256(proof_bytes).hexdigest() != evidence['report_sha256']:
+        raise ValueError('Evaluation report fingerprint mismatch')
+    result = json.loads(proof_bytes)
+    if (result.get('passes_confirm') is not True or result.get('scope') != 'chat'
+            or result.get('checkpoint_sha256') != recorded_files['adapters.safetensors']):
+        raise ValueError('Evaluation did not approve these chat weights')
     if record.get('base_sha256') != model_fingerprint(model_dir):
         raise ValueError('Adapter manifest does not match model snapshot')
     with TemporaryDirectory(prefix='rx-approved-adapter-') as staged:
