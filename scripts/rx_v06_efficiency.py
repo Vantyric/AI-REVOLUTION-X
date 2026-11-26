@@ -5,6 +5,7 @@ import json
 import statistics
 import time
 from pathlib import Path
+from jinja2 import TemplateError
 import mlx.core as mx
 from mlx_lm import load, stream_generate
 from mlx_lm.models.cache import make_prompt_cache
@@ -29,11 +30,19 @@ def main():
                    ('Compute 407 + 269', '676'), ('Calculate 773 - 328', '445'),
                    ('Compute 198 * 37', '7326'), ('احسب ١٣٩ × ٢٤', '3336')]
         prompts = [tok.apply_chat_template([{'role':'system','content':system},
-                   {'role':'user','content':q}],add_generation_prompt=True,tokenize=True)
+                   {'role':'user','content':q}],add_generation_prompt=True,tokenize=True,enable_thinking=False)
                    for q,_ in queries]
-        prefix = tok.apply_chat_template([{'role':'system','content':system}],
-                                         tokenize=True,add_generation_prompt=False)
-        assert all(p[:len(prefix)] == prefix and len(p)>len(prefix) for p in prompts)
+        try:
+            prefix = tok.apply_chat_template([{'role':'system','content':system}],
+                                             tokenize=True,add_generation_prompt=False)
+        except TemplateError:
+            # For user-required templates, use the longest shared prefix on the fixed benchmark.
+            prefix = []
+            for tokens in zip(*prompts):
+                if len(set(tokens)) != 1:
+                    break
+                prefix.append(tokens[0])
+        assert prefix and all(p[:len(prefix)] == prefix and len(p)>len(prefix) for p in prompts)
         shared = make_prompt_cache(model)
         begin=time.perf_counter()
         model(mx.array(prefix)[None,:],cache=shared)

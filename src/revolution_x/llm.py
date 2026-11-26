@@ -50,11 +50,16 @@ class LocalModel:
     def _prime_system_prefix(self):
         import mlx.core as mx
         from mlx_lm.models.cache import make_prompt_cache
+        from jinja2 import TemplateError
 
-        prefix = self.tokenizer.apply_chat_template(
-            [{'role': 'system', 'content': self.system_prompt}],
-            tokenize=True, return_dict=False, add_generation_prompt=False,
-        )
+        try:
+            prefix = self.tokenizer.apply_chat_template(
+                [{'role': 'system', 'content': self.system_prompt}],
+                tokenize=True, return_dict=False, add_generation_prompt=False,
+            )
+        except TemplateError:
+            # Some model templates require a user turn even when no generation is requested.
+            return
         # Bound the prefilled cache and skip short prompts where reuse has little benefit.
         if not 128 <= len(prefix) <= 2048:
             return
