@@ -10,6 +10,7 @@ from pathlib import Path
 from time import perf_counter
 from wsgiref.simple_server import make_server
 
+from .approved_adapter import verified_adapter
 from .llm import DEFAULT_SYSTEM, LocalModel
 from .power import arithmetic_answer
 
@@ -25,10 +26,13 @@ class TransformersBackend:
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.torch = torch
+        if os.getenv("RX_REQUIRE_CUDA") == "1" and not torch.cuda.is_available():
+            raise RuntimeError("CUDA is required for this deployment")
+        self.device_name = "cuda" if torch.cuda.is_available() else "cpu"
         self.tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True, trust_remote_code=False)
         self.model = AutoModelForCausalLM.from_pretrained(
             path, local_files_only=True, trust_remote_code=False, use_safetensors=True, dtype="auto"
-        ).to("cuda" if torch.cuda.is_available() else "cpu").eval()
+        ).to(self.device_name).eval()
         self.output_tokens = output_tokens
 
     def __call__(self, prompt):
@@ -45,7 +49,9 @@ class TransformersBackend:
         return self.tokenizer.decode(result[0, ids.shape[1]:], skip_special_tokens=True).strip()
 
 
-def load_backend(name, path, output_tokens):
+def load_backend(name, path, output_tokens, adapter_manifest=None):
+    if adapter_manifest and name != 'mlx':
+        raise ValueError('Approved adapter loading requires the MLX backend')
     if name == "tools":
         return None
     if not path or not Path(path).is_dir():
@@ -54,7 +60,11 @@ def load_backend(name, path, output_tokens):
         return TransformersBackend(path, output_tokens)
     if name != "mlx":
         raise ValueError("Unknown inference backend")
-    model = LocalModel(model_id=path, max_tokens=output_tokens)
+    if adapter_manifest:
+        with verified_adapter(adapter_manifest, path) as directory:
+            model = LocalModel(model_id=path, max_tokens=output_tokens, adapter_path=directory)
+    else:
+        model = LocalModel(model_id=path, max_tokens=output_tokens)
 
     def answer(prompt):
         turns = [{"role": "system", "content": model.system_prompt}, {"role": "user", "content": prompt}]
@@ -139,7 +149,8 @@ def from_environment():
     output_tokens = int(os.getenv("RX_OUTPUT_TOKENS", "160"))
     if not 1 <= output_tokens <= 512:
         raise ValueError("RX_OUTPUT_TOKENS must be 1 to 512")
-    inference = load_backend(backend, os.getenv("RX_MODEL"), output_tokens)
+    manifest = os.getenv("RX_APPROVED_ADAPTER_MANIFEST")
+    inference = load_backend(backend, os.getenv("RX_MODEL"), output_tokens, manifest)
     return application(backend, inference, os.getenv("RX_API_TOKEN"))
 
 
