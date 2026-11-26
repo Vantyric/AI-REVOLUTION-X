@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import shutil
 from transformers import AutoTokenizer
-from revolution_x.research import file_sha256,write_json
+from revolution_x.research import file_sha256,write_json,read_jsonl
 from revolution_x.sft import encode_chat
 
 SCENARIOS=[
@@ -19,13 +19,12 @@ SCENARIOS=[
 
 
 def main():
-    source=Path('runtime/v09/data-v2');output=Path('runtime/v09/context-data')
+    source=Path('runtime/v09/data-v2');output=Path('runtime/v09/context-data-v2')
     output.mkdir(exist_ok=False)
     model=json.loads(Path('runtime/v08/paths.json').read_text())['base']
     tokenizer=AutoTokenizer.from_pretrained(model,local_files_only=True,trust_remote_code=False)
     rows=[];changed=0
-    for line in (source/'train.jsonl').read_text().splitlines():
-        item=json.loads(line)
+    for item in read_jsonl(source/'train.jsonl'):
         if item['domain']=='iraqi-comprehension':
             index=int(item['id'].rsplit('-',1)[-1])
             item['messages'][1]['content']=SCENARIOS[index%len(SCENARIOS)]+'\n'+item['messages'][1]['content']

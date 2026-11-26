@@ -11,7 +11,7 @@ from revolution_x.research import file_sha256, paired_comparison, write_json
 REPORTS=Path('reports/v09')
 ROOT=Path('runtime/v09')
 DATA=ROOT/'data-v2'
-TRAINING=ROOT/'context-data'
+TRAINING=ROOT/'context-data-v2'
 
 
 def call(args):subprocess.run([sys.executable,'-u',*map(str,args)],check=True)
@@ -54,7 +54,7 @@ def trials():
     for seed in (909,910):
         output=Path(f'runtime/adapters/v09-sft-{seed}')
         if not (output/'experiment-through-000160.json').exists():
-            call(['scripts/rx_v08_train.py','--model',model,'--data',TRAINING,'--output',output,
+            call(['scripts/rx_v09_train.py','--model',model,'--data',TRAINING,'--output',output,
                 '--seed',seed,'--updates',160,'--save-every',80,'--targets','all'])
         for step in (80,160):
             checkpoint=output/f'step-{step:06}.safetensors'

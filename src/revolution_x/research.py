@@ -41,6 +41,12 @@ def git_commit():
     return subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
 
 
+def read_jsonl(path):
+    """JSON Lines uses LF records; Unicode line separators remain string data."""
+    with Path(path).open(encoding='utf-8') as file:
+        return [json.loads(line) for line in file if line.strip()]
+
+
 def paired_comparison(base, candidate, seed=808, resamples=10000):
     if base['dataset_sha256'] != candidate['dataset_sha256']:
         raise ValueError('Different datasets cannot form a paired comparison')
