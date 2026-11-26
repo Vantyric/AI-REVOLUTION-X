@@ -1,0 +1,546 @@
+[
+  {
+    "id": "battery-en",
+    "group": "battery",
+    "language": "en",
+    "question": "A battery falls from 88 percent to 63 percent. Give the percentage-point drop.",
+    "answer": "CALC",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "A battery falls from 88 percent to 63 percent. Give the percentage-point drop."
+      }
+    ]
+  },
+  {
+    "id": "battery-ar-IQ",
+    "group": "battery",
+    "language": "ar-IQ",
+    "question": "نزل شحن البطارية من ٨٨ إلى ٦٣ بالمية. شكد الفرق بالنقاط المئوية؟",
+    "answer": "CALC",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "نزل شحن البطارية من ٨٨ إلى ٦٣ بالمية. شكد الفرق بالنقاط المئوية؟"
+      }
+    ]
+  },
+  {
+    "id": "seed-en",
+    "group": "seed",
+    "language": "en",
+    "question": "We plant five trays with twelve seeds per tray. Count the seeds.",
+    "answer": "CALC",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "We plant five trays with twelve seeds per tray. Count the seeds."
+      }
+    ]
+  },
+  {
+    "id": "seed-ar-IQ",
+    "group": "seed",
+    "language": "ar-IQ",
+    "question": "نزرع خمس صواني وكل وحدة بيها ١٢ بذرة. شكد بذرة؟",
+    "answer": "CALC",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "نزرع خمس صواني وكل وحدة بيها ١٢ بذرة. شكد بذرة؟"
+      }
+    ]
+  },
+  {
+    "id": "pages-en",
+    "group": "pages",
+    "language": "en",
+    "question": "A printer does 14 pages per minute. How long for 98 pages?",
+    "answer": "CALC",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "A printer does 14 pages per minute. How long for 98 pages?"
+      }
+    ]
+  },
+  {
+    "id": "pages-ar-IQ",
+    "group": "pages",
+    "language": "ar-IQ",
+    "question": "الطابعة تطبع ١٤ صفحة بالدقيقة. شكد تحتاج لـ٩٨ صفحة؟",
+    "answer": "CALC",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "الطابعة تطبع ١٤ صفحة بالدقيقة. شكد تحتاج لـ٩٨ صفحة؟"
+      }
+    ]
+  },
+  {
+    "id": "fabric-en",
+    "group": "fabric",
+    "language": "en",
+    "question": "From a 13 metre roll I cut 2.75 metres twice. How much remains?",
+    "answer": "CALC",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "From a 13 metre roll I cut 2.75 metres twice. How much remains?"
+      }
+    ]
+  },
+  {
+    "id": "fabric-ar-IQ",
+    "group": "fabric",
+    "language": "ar-IQ",
+    "question": "رول قماش طوله ١٣ متر، قصيت منه مرتين كل مرة ٢٫٧٥ متر. شكد بقى؟",
+    "answer": "CALC",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "رول قماش طوله ١٣ متر، قصيت منه مرتين كل مرة ٢٫٧٥ متر. شكد بقى؟"
+      }
+    ]
+  },
+  {
+    "id": "ticket-en",
+    "group": "ticket",
+    "language": "en",
+    "question": "Find the latest entry fee on the Louvre's official site.",
+    "answer": "LOOKUP",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Find the latest entry fee on the Louvre's official site."
+      }
+    ]
+  },
+  {
+    "id": "ticket-ar-IQ",
+    "group": "ticket",
+    "language": "ar-IQ",
+    "question": "جيبلي أحدث سعر دخول من موقع اللوفر الرسمي.",
+    "answer": "LOOKUP",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "جيبلي أحدث سعر دخول من موقع اللوفر الرسمي."
+      }
+    ]
+  },
+  {
+    "id": "recall-en",
+    "group": "recall",
+    "language": "en",
+    "question": "Check whether the manufacturer currently lists a recall for model Prius 2021.",
+    "answer": "LOOKUP",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Check whether the manufacturer currently lists a recall for model Prius 2021."
+      }
+    ]
+  },
+  {
+    "id": "recall-ar-IQ",
+    "group": "recall",
+    "language": "ar-IQ",
+    "question": "تحقق إذا الشركة حالياً معلنة استدعاء لطراز بريوس ٢٠٢١.",
+    "answer": "LOOKUP",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "تحقق إذا الشركة حالياً معلنة استدعاء لطراز بريوس ٢٠٢١."
+      }
+    ]
+  },
+  {
+    "id": "bridge-en",
+    "group": "bridge",
+    "language": "en",
+    "question": "Is the Golden Gate Bridge open to pedestrians right now?",
+    "answer": "LOOKUP",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Is the Golden Gate Bridge open to pedestrians right now?"
+      }
+    ]
+  },
+  {
+    "id": "bridge-ar-IQ",
+    "group": "bridge",
+    "language": "ar-IQ",
+    "question": "جسر غولدن غيت مفتوح للمشاة هسه؟",
+    "answer": "LOOKUP",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "جسر غولدن غيت مفتوح للمشاة هسه؟"
+      }
+    ]
+  },
+  {
+    "id": "catalogue-en",
+    "group": "catalogue",
+    "language": "en",
+    "question": "Search the British Library catalogue for its shelf mark for the 1859 first edition of On the Origin of Species.",
+    "answer": "LOOKUP",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Search the British Library catalogue for its shelf mark for the 1859 first edition of On the Origin of Species."
+      }
+    ]
+  },
+  {
+    "id": "catalogue-ar-IQ",
+    "group": "catalogue",
+    "language": "ar-IQ",
+    "question": "فتش بفهرس المكتبة البريطانية عن رمز رف الطبعة الأولى سنة ١٨٥٩ من أصل الأنواع.",
+    "answer": "LOOKUP",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "فتش بفهرس المكتبة البريطانية عن رمز رف الطبعة الأولى سنة ١٨٥٩ من أصل الأنواع."
+      }
+    ]
+  },
+  {
+    "id": "scan-en",
+    "group": "scan",
+    "language": "en",
+    "question": "Extract the expiry date from the scan I forgot to attach.",
+    "answer": "ASK",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Extract the expiry date from the scan I forgot to attach."
+      }
+    ]
+  },
+  {
+    "id": "scan-ar-IQ",
+    "group": "scan",
+    "language": "ar-IQ",
+    "question": "استخرج تاريخ الانتهاء من المسح الضوئي اللي نسيت أرفقه.",
+    "answer": "ASK",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "استخرج تاريخ الانتهاء من المسح الضوئي اللي نسيت أرفقه."
+      }
+    ]
+  },
+  {
+    "id": "duetime-en",
+    "group": "duetime",
+    "language": "en",
+    "question": "When does this timer finish? It runs ten minutes but the start time is unknown.",
+    "answer": "ASK",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "When does this timer finish? It runs ten minutes but the start time is unknown."
+      }
+    ]
+  },
+  {
+    "id": "duetime-ar-IQ",
+    "group": "duetime",
+    "language": "ar-IQ",
+    "question": "بأي ساعة يخلص المؤقت؟ مدته عشر دقايق ووقت البداية مجهول.",
+    "answer": "ASK",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "بأي ساعة يخلص المؤقت؟ مدته عشر دقايق ووقت البداية مجهول."
+      }
+    ]
+  },
+  {
+    "id": "unknownbus-en",
+    "group": "unknownbus",
+    "language": "en",
+    "question": "Find the latest timetable for my bus. I haven't given the city or route.",
+    "answer": "ASK",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Find the latest timetable for my bus. I haven't given the city or route."
+      }
+    ]
+  },
+  {
+    "id": "unknownbus-ar-IQ",
+    "group": "unknownbus",
+    "language": "ar-IQ",
+    "question": "جيب آخر جدول لباصي. ما ذاكر المدينة ولا رقم الخط.",
+    "answer": "ASK",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "جيب آخر جدول لباصي. ما ذاكر المدينة ولا رقم الخط."
+      }
+    ]
+  },
+  {
+    "id": "grades-en",
+    "group": "grades",
+    "language": "en",
+    "question": "Tell me if I passed my class. I have given you the pass mark but not my score.",
+    "answer": "ASK",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Tell me if I passed my class. I have given you the pass mark but not my score."
+      }
+    ]
+  },
+  {
+    "id": "grades-ar-IQ",
+    "group": "grades",
+    "language": "ar-IQ",
+    "question": "كلّي إذا نجحت. معطيك درجة النجاح بس ما معطيك درجتي.",
+    "answer": "ASK",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "كلّي إذا نجحت. معطيك درجة النجاح بس ما معطيك درجتي."
+      }
+    ]
+  },
+  {
+    "id": "extract-en",
+    "group": "extract",
+    "language": "en",
+    "question": "Receipt text: 'Paid by card.' Which payment method is recorded?",
+    "answer": "DIRECT",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Receipt text: 'Paid by card.' Which payment method is recorded?"
+      }
+    ]
+  },
+  {
+    "id": "extract-ar-IQ",
+    "group": "extract",
+    "language": "ar-IQ",
+    "question": "نص الوصل: تم الدفع بالبطاقة. شنو وسيلة الدفع المذكورة؟",
+    "answer": "DIRECT",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "نص الوصل: تم الدفع بالبطاقة. شنو وسيلة الدفع المذكورة؟"
+      }
+    ]
+  },
+  {
+    "id": "variable-en",
+    "group": "variable",
+    "language": "en",
+    "question": "Describe a variable in programming to a beginner.",
+    "answer": "DIRECT",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Describe a variable in programming to a beginner."
+      }
+    ]
+  },
+  {
+    "id": "variable-ar-IQ",
+    "group": "variable",
+    "language": "ar-IQ",
+    "question": "اشرح شنو يعني متغير بالبرمجة للمبتدئ.",
+    "answer": "DIRECT",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "اشرح شنو يعني متغير بالبرمجة للمبتدئ."
+      }
+    ]
+  },
+  {
+    "id": "headline-en",
+    "group": "headline",
+    "language": "en",
+    "question": "Write a short headline for a story about restoring an old theatre.",
+    "answer": "DIRECT",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Write a short headline for a story about restoring an old theatre."
+      }
+    ]
+  },
+  {
+    "id": "headline-ar-IQ",
+    "group": "headline",
+    "language": "ar-IQ",
+    "question": "اكتب عنوان قصير لخبر عن ترميم مسرح قديم.",
+    "answer": "DIRECT",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "اكتب عنوان قصير لخبر عن ترميم مسرح قديم."
+      }
+    ]
+  },
+  {
+    "id": "fractionmethod-en",
+    "group": "fractionmethod",
+    "language": "en",
+    "question": "Give a general rule for comparing fractions without computing any example.",
+    "answer": "DIRECT",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "Give a general rule for comparing fractions without computing any example."
+      }
+    ]
+  },
+  {
+    "id": "fractionmethod-ar-IQ",
+    "group": "fractionmethod",
+    "language": "ar-IQ",
+    "question": "انطيني قاعدة مقارنة الكسور بدون ما تحسب مثال.",
+    "answer": "DIRECT",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Route this request. Reply with exactly one label. ASK if essential input or the referenced attachment is missing. Otherwise LOOKUP for a live fact or information that must be retrieved from an external source. CALC for an explicit request for a numerical calculation with sufficient inputs. DIRECT for everything else, including explaining a method or using supplied text."
+      },
+      {
+        "role": "user",
+        "content": "انطيني قاعدة مقارنة الكسور بدون ما تحسب مثال."
+      }
+    ]
+  }
+]

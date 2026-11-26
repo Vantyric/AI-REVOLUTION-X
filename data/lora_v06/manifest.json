@@ -1,0 +1,19 @@
+{
+  "license": "MIT",
+  "origin": "Locally authored paired English and Iraqi scenarios and v0.2 train replay",
+  "scenarios": {
+    "train": 40,
+    "valid": 16,
+    "test": 24
+  },
+  "intent_train": 80,
+  "replay_train": 80,
+  "sampling_seed": 606,
+  "replay_source_sha256": "ab74a70f0f263364c33d0186117828cf10db825a1380c313e269860a0daedd6d",
+  "sha256": {
+    "train.jsonl": "14d479382a90b9aa6e20f8842e673f53ae44581206f98c6dd3bc4c16534413b2",
+    "valid.jsonl": "f73ec63a55a82c4a702a2b8d85ae838f49aff4eee033283d87c21204f0ff18c4",
+    "valid_qa.json": "63b3fb57bb6b022426732ef2c921cb129d49f100f87cd907ce8a0ca0d3b23656",
+    "test_qa.json": "1f435b1c0b35460e7d15f67fa916ffa977c52ad5c84089c5ee0b28d540b56735"
+  }
+}
