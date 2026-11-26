@@ -18,6 +18,7 @@ The public sets are separate from checkpoint selection.
 | [GSM8K](https://github.com/openai/grade-school-math) | MIT | Official train for SFT, 48 separate test questions |
 | [MBPP](https://huggingface.co/datasets/google-research-datasets/mbpp) | CC BY 4.0 | Sanitized original train IDs for SFT, 24 pure-code test IDs with passing reference assertions |
 | [BIG-Bench Hard](https://github.com/suzgunmirac/BIG-Bench-Hard) | MIT | 32 three-object logical deduction tasks for evaluation |
+| [IFEval](https://huggingface.co/datasets/google/IFEval/tree/9381f5d15347ba8854ffa2a480984ce7e554ef56) | Apache-2.0 | 20 cases scored with six deterministic local constraints |
 | [MMMLU](https://huggingface.co/datasets/openai/MMMLU/tree/325a01dc3e173cac1578df94120499aaca2e2504) | MIT | 32 Arabic items for evaluation |
 
 The public comparison can be affected by upstream pretraining contamination.
@@ -32,6 +33,7 @@ otherwise pass on unrestricted Python.
 export PYTHONPATH=src
 python scripts/rx_v07_data.py --corpora runtime/v07-corpora --output runtime/v07-data
 python scripts/rx_v07_code.py runtime/v07-corpora/mbpp.json runtime/v07-data/mbpp_qa.json
+python scripts/rx_v07_ifeval.py runtime/v07-corpora/ifeval.jsonl runtime/v07-data/ifeval_qa.json
 python scripts/rx_v07_localize.py runtime/v07-data runtime/v07-localized-data
 python scripts/rx_v05_train.py --model "$MODEL" --data runtime/v07-data \
   --output runtime/adapters/v07-mixed-708 --iters 80 --save-every 40 \

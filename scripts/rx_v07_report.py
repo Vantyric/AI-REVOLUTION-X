@@ -36,8 +36,8 @@ for path in sorted((repo/'runtime/adapters').glob('v07-*/experiment.json')):
     if r['final_validation_nll'] is not None:
         lines.append(f"| {path.parent.name} | {r['base_validation_nll']:.3f} → {r['final_validation_nll']:.3f} | {r['adapter_delta_l2']:.5f} | {r['peak_mlx_bytes']/1e9:.2f} GB | {r['wall_seconds']:.1f} s |")
 lines += ['', '## المجموعات العامة ومقارنة الأساسات', '',
-          '| النموذج | GSM8K | MMMLU عربي | BBH استدلال | MBPP دوال مقيدة | زمن مجموعة 112 | ذروة MLX لمجموعة 112 |',
-          '|---|---:|---:|---:|---:|---:|---:|']
+          '| النموذج | GSM8K | MMMLU عربي | BBH استدلال | MBPP دوال مقيدة | IFEval | زمن مجموعة 112 | ذروة MLX لمجموعة 112 |',
+          '|---|---:|---:|---:|---:|---:|---:|---:|']
 variants= {}
 for variant in ('base','tuned','Qwen3.5-4B','Qwen3.5-9B'):
     public=reports/f'{variant}-public.json'
@@ -49,7 +49,7 @@ for variant in ('base','tuned','Qwen3.5-4B','Qwen3.5-9B'):
     stats['time']=report['seconds']
     stats['peak_mlx_bytes']=report['peak_mlx_bytes']
     values=cells(report,('gsm8k','mmmlu-ar'))
-    for name,domain in (('bbh-reasoning','bbh-explained'),('mbpp','mbpp-pure')):
+    for name,domain in (('bbh-reasoning','bbh-explained'),('mbpp','mbpp-pure'),('ifeval','ifeval-slice')):
         f=reports/f'{variant}-{name}.json'
         if f.is_file():
             r=load(f)

@@ -18,3 +18,4 @@ fetch gsm8k-LICENSE "$gsm/LICENSE"
 fetch mbpp.json https://raw.githubusercontent.com/google-research/google-research/master/mbpp/sanitized-mbpp.json
 fetch bbh-logic.json https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/main/bbh/logical_deduction_three_objects.json
 fetch mmmlu-ar.csv https://huggingface.co/datasets/openai/MMMLU/resolve/325a01dc3e173cac1578df94120499aaca2e2504/test/mmlu_AR-XY.csv
+fetch ifeval.jsonl https://huggingface.co/datasets/google/IFEval/resolve/9381f5d15347ba8854ffa2a480984ce7e554ef56/ifeval_input_data.jsonl
