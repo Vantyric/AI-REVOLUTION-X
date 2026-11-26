@@ -48,6 +48,10 @@ def benchmark(model_path, output, cases_per_context):
     mx.set_cache_limit(2*2**30)
     model,tok=load(str(model_path))
     initial=snapshot()
+    if output.exists():
+        raise FileExistsError(output)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    progress = output.with_suffix('.progress.jsonl')
     groups=[]
     for lines in (12,27,55,105):
         content='Use the reference archive when relevant.\n'+'\n'.join(
@@ -104,6 +108,8 @@ def benchmark(model_path, output, cases_per_context):
                'kv4_identical':sum(r['full']['text']==r['kv4']['text'] for r in rows if 'kv4' in r),
                'metrics':stats,'rows':rows}
         groups.append(group)
+        with progress.open('a') as checkpoint:
+            checkpoint.write(json.dumps(group,ensure_ascii=False)+'\n')
         print(group['prefix_tokens'],group['identical'],stats,flush=True)
     with output.open('x') as file:
         json.dump({'model_revision':model_path.resolve().name,'initial':initial,'final':snapshot(),
