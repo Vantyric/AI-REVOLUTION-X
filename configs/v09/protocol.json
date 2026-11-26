@@ -1,0 +1,16 @@
+{
+  "starting_commit": "caf7fee83c1aad41c1535c3f3525df8300af9ff2",
+  "operational_foundation": "Qwen3-4B-Instruct-2507-4bit",
+  "hypothesis": "Verified contextual and compositional data can improve generation without the v0.8 Iraqi regression. Full-response replay is a conditional preservation intervention.",
+  "seeds": [909, 910],
+  "pilot": {"updates": 160, "checkpoints": [80, 160], "accumulation": 2, "learning_rate": 0.00001, "rank": 8, "scale": 8, "layers": 4, "targets": "all", "preservation": 0.2},
+  "development": "At most 16 deterministic cases per fresh domain, plus all 88 exposed v0.8 development cases as regression guards. Public scores are descriptive.",
+  "acceptance": "Retain >=5 percentage-point development gain, no domain accuracy loss, and zero individual DIRECT losses. Confirmation additionally requires a positive lower 95% paired group-bootstrap bound. No automatic operational promotion.",
+  "conditional": "If fresh SFT fails preservation, qualify base and 9B teacher on training-only problems, then test a matched 50% full-response replay arm. Replicate promising settings; do not repeat failed settings without a new hypothesis.",
+  "confirmation": "New v0.9 confirmation/final splits; v0.8 confirmation/final remain unused. No confirmation access without frozen selection.",
+  "resources": {"minimum_reclaimable_gib": 6, "stop_reclaimable_gib": 2, "stop_swap_increase_gib": 2, "mlx_limit_gib": 12, "cache_limit_gib": 2, "rss_stop_gib": 14, "gpu_concurrency": 1},
+  "cache": "Compare native full generation against Float32 full and cached generation on the same fresh requests. Native output changes are a separate gate from Float32 cache parity.",
+  "scratch": "Fix data/answer objective before scaling: two seeds, identical canonical addition-pair splits, train tokens and steps; compare full-token versus answer-only loss, then established RMSNorm/RoPE/GQA/SwiGLU components. No size escalation without task generalization.",
+  "publication": false,
+  "paid_resources": false
+}
