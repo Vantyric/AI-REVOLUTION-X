@@ -49,11 +49,11 @@ def main(registry_path,output):
         for axis,x in zip(axes,(report['this_session_seconds'],report['peak_mlx_bytes']/1e9)):
             axis.errorbar(x,accuracy,yerr=[[accuracy-100*low],[100*high-accuracy]],
                 fmt='o',markersize=8,color=colors[label],capsize=4,label=name)
-        axes[0].annotate(name,(report['this_session_seconds'],accuracy),xytext=(8,8),textcoords='offset points',fontsize=9)
     axes[0].set_xlabel('156-case suite wall time (seconds)')
     axes[1].set_xlabel('Peak MLX allocator memory (decimal GB)')
     axes[0].set_ylabel('GSM8K slice accuracy (%)')
     axes[0].set_ylim(65,103)
+    axes[0].legend(loc='lower left',frameon=False)
     axes[1].legend(loc='lower right',frameon=False)
     for axis in axes:axis.grid(alpha=.2)
     figure.suptitle('Observed quality / resource tradeoff on the local public suite')
@@ -70,7 +70,7 @@ def main(registry_path,output):
         x=[item['training_seconds_at_checkpoint'] for item in values]
         y=[100*sum(domain['correct'] for domain in item['domains'].values())/sum(domain['n'] for domain in item['domains'].values()) for item in values]
         axis.plot(x,y,'o-',label=experiment['experiment_id'].replace('-through-80','').replace('-through-40','').replace('-through-20',''))
-    axis.set_xlabel('Training run elapsed time to checkpoint (seconds)')
+    axis.set_xlabel('Run time to completed optimizer step (seconds)')
     axis.set_ylabel('Strict development pass rate (%)')
     axis.set_title('Development outcomes across training arms')
     axis.grid(alpha=.2);axis.legend(fontsize=8,frameon=False)

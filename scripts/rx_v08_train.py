@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 import importlib.metadata
 import json
@@ -146,20 +146,36 @@ def main(args):
     valid = [encode_chat(tokenizer,json.loads(line)['messages'])
              for line in (args.data / 'valid.jsonl').read_text().splitlines()]
     plan = make_plan(rows,args.updates,args.accumulate,args.seed,args.curriculum)
-    # Freeze a coarsened base next-token distribution at training-only anchors.
+    # Cache a coarsened frozen-base distribution using training data only.
     anchors = []
+    anchor_domains = []
     by_domain = defaultdict(list)
-    for index,row in enumerate(rows): by_domain[row['domain']].append(index)
-    for domain in sorted(by_domain):
-        for index in by_domain[domain][:2]:
-            tokens, offset = train[index]
-            prefix = mx.array([tokens[:offset]])
-            probabilities = mx.softmax(model(prefix)[0,-1].astype(mx.float32))
-            ids = mx.argsort(probabilities)[-32:]
-            mass = probabilities[ids]
-            reference = mx.concatenate([mass, mx.maximum(1-mass.sum(), 1e-8)[None]])
-            mx.eval(ids,reference)
-            anchors.append((prefix,ids,mx.stop_gradient(reference)))
+    for index,row in enumerate(rows):
+        by_domain[row['domain']].append(index)
+    if args.preserve:
+        for domain in sorted(by_domain):
+            count = 2 if args.anchor_mode == 'prompt' else 8
+            for index in by_domain[domain][:count]:
+                tokens, offset = train[index]
+                if args.anchor_mode == 'prompt':
+                    positions = [offset]
+                else:
+                    end = max(offset, len(tokens) - 3)
+                    positions = sorted({offset + round((end-offset)*fraction) for fraction in (0, 1/3, 2/3, 1)})
+                for position in positions:
+                    prefix = mx.array([tokens[:position]])
+                    logits = model(prefix)[0,-1].astype(mx.float32)
+                    if args.anchor_mode == 'correct-tokens' and int(mx.argmax(logits)) != tokens[position]:
+                        continue
+                    probabilities = mx.softmax(logits)
+                    ids = mx.argsort(probabilities)[-32:]
+                    mass = probabilities[ids]
+                    reference = mx.concatenate([mass, mx.maximum(1-mass.sum(), 1e-8)[None]])
+                    mx.eval(ids,reference)
+                    anchors.append((prefix,ids,mx.stop_gradient(reference)))
+                    anchor_domains.append(domain)
+        if not anchors:
+            raise ValueError('No preservation anchors qualified')
     preferences = []
     if args.mode == 'dpo':
         for pair in json.loads((args.data / 'preferences.json').read_text()):
@@ -172,7 +188,9 @@ def main(args):
     base_nll = validation_nll(model,valid)
     model.freeze()
     lora = {'rank': args.rank, 'scale': args.scale, 'dropout': 0.0,
-            'keys': ['self_attn.q_proj', 'self_attn.v_proj']}
+            }
+    if args.targets == 'attention':
+        lora['keys'] = ['self_attn.q_proj', 'self_attn.v_proj']
     linear_to_lora_layers(model,args.layers,lora)
     initial = {key:mx.array(value) for key,value in tree_flatten(model.trainable_parameters())}
     mx.eval(initial)
@@ -202,8 +220,8 @@ def main(args):
             count = mx.array(len(chosen[0])+len(rejected[0]))
         else:
             supervised,count = assistant_loss(current,tokens,lengths)
-        prefix,ids,reference = anchors[anchor_index]
         if args.preserve:
+            prefix,ids,reference = anchors[anchor_index]
             probabilities=mx.softmax(current(prefix)[0,-1].astype(mx.float32))
             mass=probabilities[ids]
             distribution=mx.concatenate([mass,mx.maximum(1-mass.sum(),1e-8)[None]])
@@ -220,7 +238,7 @@ def main(args):
             for micro in range(args.accumulate):
                 index = update*args.accumulate+micro
                 item = train[plan[index]]
-                (loss,count),gradient = loss_and_grad(model,*batch(item),index%len(anchors),index%max(1,len(preferences)))
+                (loss,count),gradient = loss_and_grad(model,*batch(item),index%max(1,len(anchors)),index%max(1,len(preferences)))
                 mx.eval(loss,gradient)
                 value = float(loss)
                 if not math.isfinite(value): raise RuntimeError('Nonfinite training loss')
@@ -269,7 +287,9 @@ def main(args):
         'min_host_available_bytes':min((row['host_available_bytes'] for row in resources),default=None),
         'versions':{key:importlib.metadata.version(key) for key in ('mlx','mlx-lm','numpy','transformers')},
         'checkpoint_sha256':{p.name:file_sha256(p) for p in args.output.glob('step-*.safetensors')},
-        'resumed_from_step':start_step,'promoted':False,
+        'resumed_from_step':start_step,'preservation_anchor_count':len(anchors),
+        'preservation_anchor_domains':dict(Counter(anchor_domains)),
+        'preservation_reference_positions':args.anchor_mode,'promoted':False,
     }
     write_json(args.output/f'experiment-through-{last_step:06}.json',report)
     print({key:report[key] for key in ('status','error','adapter_delta_l2','trainable_parameters','wall_seconds','peak_mlx_bytes')},flush=True)
@@ -280,6 +300,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     for flag in ('model','data','output'): p.add_argument('--'+flag,type=Path,required=True)
     p.add_argument('--mode',choices=('sft','dpo'),default='sft')
+    p.add_argument('--targets',choices=('attention','all'),default='attention')
+    p.add_argument('--anchor-mode',choices=('prompt','correct-tokens'),default='prompt')
     p.add_argument('--seed',type=int,default=808)
     p.add_argument('--updates',type=int,default=80)
     p.add_argument('--save-every',type=int,default=40)

@@ -1,0 +1,13 @@
+{
+  "phase": "conditional preservation-anchor refinement",
+  "condition": "Only after the higher-learning-rate pilot and its scaled variants fail development.",
+  "evidence": "The high-rate pilot learned CALC and ordering but lost Arabic math and Iraqi comprehension despite lower validation NLL.",
+  "hypothesis": "Preserving next-token probabilities at known-correct training tokens across each skill can protect useful base behavior more directly than preserving the first prompt continuation on two rows per skill.",
+  "single_change": "Anchor coverage and eligibility. Keep the high-rate pilot's seed, rank, target modules, learning rate 3e-5, 80 optimizer updates, data and preservation coefficient 0.2.",
+  "anchor_eligibility": "Up to four assistant positions on the first eight training rows per domain, admitted only when the untouched base argmax matches the verified reference token. Compute the reference on the exact prefix used in the penalty.",
+  "seeds": [808, 809],
+  "replicate_condition": "The first seed passes development.",
+  "max_extra_optimizer_updates": 160,
+  "confirmation_access": false,
+  "auto_promote": false
+}
