@@ -7,11 +7,8 @@ import random
 import re
 import unicodedata
 
-POLICY = ("Route this request. Reply with exactly one label. ASK if essential input or "
-          "the referenced attachment is missing. Otherwise LOOKUP for a live fact or "
-          "information that must be retrieved from an external source. CALC for an "
-          "explicit request for a numerical calculation with sufficient inputs. "
-          "DIRECT for everything else, including explaining a method or using supplied text.")
+from revolution_x.routing import POLICY
+
 GENERAL = "Follow the user's instructions and return only the requested answer."
 # Each line is an independently authored semantic scenario; its two translations
 # always remain together. Family taxonomy is the prediction target, not a split key.

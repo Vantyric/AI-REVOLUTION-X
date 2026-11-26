@@ -21,6 +21,7 @@ test = ["pytest>=8,<10"]
 [project.scripts]
 revolution-x = "revolution_x.cli:main"
 revolution-x-serve = "revolution_x.serving:main"
+revolution-x-route = "revolution_x.routing:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
