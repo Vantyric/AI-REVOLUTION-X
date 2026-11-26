@@ -1,11 +1,15 @@
 """Explicit, local user notes; neither online retrieval nor automatic weight updates."""
 import re
 import sqlite3
+import unicodedata
 from pathlib import Path
 
 
 def _tokens(text: str) -> set[str]:
-    return set(re.findall(r"[\w\u0600-\u06ff]{2,}", text.casefold(), flags=re.UNICODE))
+    text = unicodedata.normalize('NFKC', text).casefold()
+    text = ''.join(ch for ch in text if not unicodedata.combining(ch) and ch != 'ـ')
+    text = text.translate(str.maketrans({'أ':'ا', 'إ':'ا', 'آ':'ا', 'ک':'ك', 'ی':'ي'}))
+    return set(re.findall(r"[\w\u0600-\u06ff]{2,}", text, flags=re.UNICODE))
 
 
 class MemoryStore:

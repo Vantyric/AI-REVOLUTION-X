@@ -12,7 +12,7 @@ from wsgiref.simple_server import make_server
 
 from .approved_adapter import verified_adapter
 from .llm import DEFAULT_SYSTEM, LocalModel
-from .power import arithmetic_answer
+from .tool_schema import arithmetic_call, execute as execute_tool
 
 MAX_BODY = 16384
 MAX_PROMPT = 4000
@@ -122,7 +122,13 @@ def application(backend, inference, token=None):
         except UnicodeError:
             return respond("400 Bad Request", {"error": "Invalid Unicode text"})
         start_time = perf_counter()
-        text = arithmetic_answer(prompt) if use_tools else None
+        call = arithmetic_call(prompt) if use_tools else None
+        text = None
+        if call is not None:
+            try:
+                text = execute_tool(call)['result']
+            except ValueError:
+                text = None
         source = "verified-arithmetic-tool"
         if text is None:
             if inference is None:
@@ -131,6 +137,13 @@ def application(backend, inference, token=None):
                 return respond("503 Service Unavailable", {"error": "Model busy"})
             try:
                 text = inference(prompt)
+                if not isinstance(text, str):
+                    raise TypeError('Model output must be text')
+                if any(tag in text for tag in ('<tool_call', '<|tool_call|>', '<tool_response')):
+                    text = inference('Reply in plain text without tool tags. Answer this request.\n' + prompt)
+                    if not isinstance(text, str) or any(tag in text for tag in ('<tool_call', '<|tool_call|>', '<tool_response')):
+                        return respond('502 Bad Gateway', {'error': 'Invalid model output format'})
+                    source = 'model-format-retry'
             except ValueError:
                 return respond("400 Bad Request", {"error": "Invalid model input"})
             except Exception as error:
@@ -138,7 +151,8 @@ def application(backend, inference, token=None):
                 return respond("500 Internal Server Error", {"error": "Inference failed"})
             finally:
                 lock.release()
-            source = "model"
+            if source != "model-format-retry":
+                source = "model"
         return respond("200 OK", {"answer": text, "source": source, "backend": backend,
                                   "seconds": round(perf_counter()-start_time, 6)})
     return app
