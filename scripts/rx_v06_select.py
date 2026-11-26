@@ -18,11 +18,14 @@ GATE = {
 
 
 def compare(baseline, candidate, suites):
-    return {
-        suite: paired(json.loads((baseline / f'{suite}.json').read_text()),
-                      json.loads((candidate / f'{suite}.json').read_text()))
-        for suite in suites
-    }
+    comparisons = {}
+    for suite in suites:
+        base_report = json.loads((baseline / f'{suite}.json').read_text())
+        tuned_report = json.loads((candidate / f'{suite}.json').read_text())
+        if base_report['checkpoint_sha256'] is not None or not tuned_report['checkpoint_sha256']:
+            raise ValueError(f'Expected one base and one checkpoint report for {suite}')
+        comparisons[suite] = paired(base_report, tuned_report)
+    return comparisons
 
 
 def screen(stats):
