@@ -1,4 +1,12 @@
-# AI REVOLUTION X — local research v0.5
+# AI REVOLUTION X — local research v0.6
+
+## v0.6
+
+`revolution-x-serve` serves the bundled chat UI and a text API. The portable
+backend loads a local Transformers model on CPU or CUDA. The MLX backend uses
+Apple Silicon. See [reproduction and deployment](docs/v06_reproduction.md) and
+[التشغيل بالعربي](docs/v06_start_ar.md). The [model card](docs/v06_model_card.md)
+identifies the bounded routing task and base model.
 
 See the [v0.5 protocol](docs/v05_protocol.md) before training: the new audited path
 corrects chat supervision and excludes padding targets. The base remains active;
