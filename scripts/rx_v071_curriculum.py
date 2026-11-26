@@ -72,7 +72,7 @@ def math_rows(split):
             why,result=solve(a,b,c)
             key=f'v071-{split}-arithmetic-{group}-{index}'
             output=f'{why}\nFinal: {result}' if split=='train' else str(result)
-            yield case(key,f'v071-{split}-arithmetic-{group}-{index}','arabic-math-explained',SYSTEM,
+            yield case(key,f'v071-{split}-arithmetic-family-{group}','arabic-math-explained',SYSTEM,
                        query.format(a=a,b=b,c=c),output)
 
 
