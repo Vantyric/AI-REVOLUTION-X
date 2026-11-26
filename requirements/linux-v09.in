@@ -1,0 +1,5 @@
+# Prepared external CUDA acceptance constraints; not executed on a Linux/GPU host.
+torch==2.15.0
+transformers==5.24.0
+peft==0.22.0
+# Exact transitive resolution must be frozen and tested on the target host.
