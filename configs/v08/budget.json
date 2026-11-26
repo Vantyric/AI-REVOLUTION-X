@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "base_commit": "8dbc90c",
+  "seeds": [808, 809],
+  "lora_rank": 8,
+  "lora_scale": 8.0,
+  "layers": 4,
+  "learning_rate": 0.00001,
+  "optimizer_updates": 80,
+  "gradient_accumulation": 2,
+  "clip_gradient_norm": 1.0,
+  "max_sequence_length": 512,
+  "preservation_coefficient": 0.2,
+  "development_min_gain": 0.05,
+  "confirmation_min_gain": 0.05,
+  "confirmation_domain_loss_allowed": 0,
+  "public_max_new_tokens": 1024,
+  "public_batch_size": 2,
+  "auto_promote": false
+}
