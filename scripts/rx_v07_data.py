@@ -142,6 +142,14 @@ def generate(corpora, destination):
         payload[f'{name}.jsonl']=''.join(json.dumps({'messages':r['messages']+[dict(role='assistant',content=r['answer'])]},ensure_ascii=False)+'\n' for r in rows)
     for name,rows in [('valid',valid),('test',test),('public',public)]:
         payload[f'{name}_qa.json']=json.dumps(rows,ensure_ascii=False,indent=2)+'\n'
+    logic_reasoning = []
+    for row in public:
+        if row['domain']=='bbh-logic':
+            revised={**row,'domain':'bbh-explained'}
+            revised['messages']=[dict(role='system',content='Solve the ordering problem. Give the final option letter after Final: on a separate line.'),row['messages'][1]]
+            logic_reasoning.append(revised)
+    if logic_reasoning:
+        payload['bbh_reasoning_qa.json']=json.dumps(logic_reasoning,ensure_ascii=False,indent=2)+'\n'
     manifest={'seed':707,'rows':{k:len(v) for k,v in [('train',train),('valid',valid),('test',test),('public',public)]},
         'domains':{k:dict(Counter(r['domain'] for r in v)) for k,v in [('train',train),('valid',valid),('test',test),('public',public)]},
         'local_source_sha256':{p.name:sha256(p.read_bytes()).hexdigest() for p in corpora.iterdir() if p.is_file()},

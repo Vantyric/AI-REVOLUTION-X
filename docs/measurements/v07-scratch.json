@@ -1,0 +1,42 @@
+[
+  {
+    "name": "transformer",
+    "seed": 707,
+    "n_parameters": 43728,
+    "train_tokens": 92160,
+    "seconds": 0.42903829099668656,
+    "initial_validation_nll": 5.566541820764542,
+    "validation_nll": 2.6325884759426117,
+    "test_nll": 2.633231282234192
+  },
+  {
+    "name": "gru",
+    "seed": 707,
+    "n_parameters": 41472,
+    "train_tokens": 92160,
+    "seconds": 0.6707824589975644,
+    "initial_validation_nll": 5.6568045020103455,
+    "validation_nll": 2.5497676134109497,
+    "test_nll": 2.5488108694553375
+  },
+  {
+    "name": "transformer",
+    "seed": 708,
+    "n_parameters": 43728,
+    "train_tokens": 92160,
+    "seconds": 0.42733800000860356,
+    "initial_validation_nll": 5.514898985624313,
+    "validation_nll": 2.622482031583786,
+    "test_nll": 2.6349009424448013
+  },
+  {
+    "name": "gru",
+    "seed": 708,
+    "n_parameters": 41472,
+    "train_tokens": 92160,
+    "seconds": 0.6367815409903415,
+    "initial_validation_nll": 5.526495724916458,
+    "validation_nll": 2.5340300500392914,
+    "test_nll": 2.548709824681282
+  }
+]

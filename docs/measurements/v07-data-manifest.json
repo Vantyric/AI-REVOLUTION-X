@@ -1,0 +1,53 @@
+{
+  "seed": 707,
+  "rows": {
+    "train": 409,
+    "valid": 40,
+    "test": 120,
+    "public": 112
+  },
+  "domains": {
+    "train": {
+      "mbpp": 119,
+      "direct": 16,
+      "gsm8k": 160,
+      "calc": 16,
+      "routing-replay": 80,
+      "authored-arabic": 18
+    },
+    "valid": {
+      "direct": 8,
+      "calc": 8,
+      "arabic-math": 8,
+      "arabic-instruction": 8,
+      "code-trace": 8
+    },
+    "test": {
+      "direct": 24,
+      "calc": 24,
+      "arabic-math": 24,
+      "arabic-instruction": 24,
+      "code-trace": 24
+    },
+    "public": {
+      "gsm8k": 48,
+      "bbh-logic": 32,
+      "mmmlu-ar": 32
+    }
+  },
+  "local_source_sha256": {
+    "bbh-logic.json": "e590fae72e3a6041fbd23bd8ff6b74baf44ca563f6ba40a041c55e7b867c1681",
+    "gsm8k-test.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "gsm8k-LICENSE": "86bbb73e855821d7c401912fd4bf82e34313e6e3b6fd6f909f2b6cc9e209a53b",
+    "mbpp.json": "ca95deaa9a01ef0a6f439f88bcf0dd3db3563d22f22aad6cae04ebb9a8d8c8e9",
+    "mmmlu-ar.csv": "3c60bb57926cc33dc58d57f70884c8199142944b971659753edfab54b90e51d4",
+    "gsm8k-train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+  },
+  "files": {
+    "train.jsonl": "19f372559a7a4fd940d43aab474ed855f3548f4eb112c981650356549405b262",
+    "valid.jsonl": "7232601d2bb6ff405177816959e0d00a48849d7ac28313391b78779b07231578",
+    "valid_qa.json": "527edd50164d1992f19f7bdcac9c0e68e6f96ad8f2e816f2ffaa30003b412ddb",
+    "test_qa.json": "f599520eafdd63a9040c08928539f4128a4f632c37cd64398dba215a144339e4",
+    "public_qa.json": "5a6749e00c8f8a3d799ad1d62d93d38d2e6f1d9af809545d5ece5f4c71f14f3a"
+  }
+}
