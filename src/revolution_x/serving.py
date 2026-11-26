@@ -1,0 +1,152 @@
+"""Local-first inference and a small WSGI chat API with an optional arithmetic tool."""
+import argparse
+import hmac
+import json
+import logging
+import os
+import threading
+from importlib.resources import files
+from pathlib import Path
+from time import perf_counter
+from wsgiref.simple_server import make_server
+
+from .llm import DEFAULT_SYSTEM, LocalModel
+from .power import arithmetic_answer
+
+MAX_BODY = 16384
+MAX_PROMPT = 4000
+MAX_INPUT_TOKENS = 2048
+
+
+class TransformersBackend:
+    """Greedy generation from a provisioned local Transformers snapshot."""
+    def __init__(self, path, output_tokens):
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        self.torch = torch
+        self.tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True, trust_remote_code=False)
+        self.model = AutoModelForCausalLM.from_pretrained(
+            path, local_files_only=True, trust_remote_code=False, use_safetensors=True, dtype="auto"
+        ).to("cuda" if torch.cuda.is_available() else "cpu").eval()
+        self.output_tokens = output_tokens
+
+    def __call__(self, prompt):
+        messages = [{"role": "system", "content": DEFAULT_SYSTEM}, {"role": "user", "content": prompt}]
+        ids = self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=True,
+                                                  return_dict=False, return_tensors="pt").to(self.model.device)
+        limit = getattr(self.model.config, "max_position_embeddings", MAX_INPUT_TOKENS + self.output_tokens)
+        if ids.shape[1] > min(MAX_INPUT_TOKENS, limit - self.output_tokens):
+            raise ValueError("Prompt exceeds model context budget")
+        with self.torch.inference_mode():
+            result = self.model.generate(input_ids=ids, attention_mask=self.torch.ones_like(ids),
+                                         max_new_tokens=self.output_tokens, do_sample=False,
+                                         pad_token_id=self.tokenizer.eos_token_id)
+        return self.tokenizer.decode(result[0, ids.shape[1]:], skip_special_tokens=True).strip()
+
+
+def load_backend(name, path, output_tokens):
+    if name == "tools":
+        return None
+    if not path or not Path(path).is_dir():
+        raise ValueError("Supply a local model snapshot directory")
+    if name == "transformers":
+        return TransformersBackend(path, output_tokens)
+    if name != "mlx":
+        raise ValueError("Unknown inference backend")
+    model = LocalModel(model_id=path, max_tokens=output_tokens)
+
+    def answer(prompt):
+        turns = [{"role": "system", "content": model.system_prompt}, {"role": "user", "content": prompt}]
+        ids = model.tokenizer.apply_chat_template(turns, add_generation_prompt=True, tokenize=True, return_dict=False)
+        if len(ids) > MAX_INPUT_TOKENS:
+            raise ValueError("Prompt exceeds model context budget")
+        return model.answer(prompt).text
+    return answer
+
+
+def application(backend, inference, token=None):
+    lock = threading.Lock()
+
+    def app(env, start):
+        def respond(status, payload, mime="application/json; charset=utf-8"):
+            body = json.dumps(payload, ensure_ascii=False).encode() if isinstance(payload, dict) else payload
+            start(status, [("Content-Type", mime), ("Content-Length", str(len(body))),
+                           ("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff"),
+                           ("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; object-src 'none'")])
+            return [body]
+
+        path, method = env.get("PATH_INFO", "/"), env["REQUEST_METHOD"]
+        if method == "GET" and path == "/healthz":
+            return respond("200 OK", {"status": "ready", "backend": backend})
+        assets = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
+                  "/app.css": ("app.css", "text/css")}
+        if method == "GET" and path in assets:
+            name, mime = assets[path]
+            return respond("200 OK", files("revolution_x").joinpath("web", name).read_bytes(), mime+"; charset=utf-8")
+        if path != "/v1/answer":
+            return respond("404 Not Found", {"error": "Unknown endpoint"})
+        if method != "POST":
+            return respond("405 Method Not Allowed", {"error": "POST required"})
+        if token and not hmac.compare_digest(env.get("HTTP_AUTHORIZATION", "").encode(), ("Bearer "+token).encode()):
+            return respond("401 Unauthorized", {"error": "Bearer token required"})
+        if env.get("CONTENT_TYPE", "").split(";")[0].lower() != "application/json":
+            return respond("415 Unsupported Media Type", {"error": "application/json required"})
+        try:
+            size = int(env.get("CONTENT_LENGTH") or 0)
+        except ValueError:
+            size = 0
+        if not 0 < size <= MAX_BODY:
+            return respond("413 Payload Too Large", {"error": "Body must be 1 to 16384 bytes"})
+        try:
+            data = json.loads(env["wsgi.input"].read(size))
+        except (ValueError, RecursionError):
+            return respond("400 Bad Request", {"error": "Invalid JSON"})
+        if not isinstance(data, dict) or set(data) - {"prompt", "use_tools"}:
+            return respond("400 Bad Request", {"error": "Expected prompt and optional use_tools"})
+        prompt, use_tools = data.get("prompt"), data.get("use_tools", False)
+        if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > MAX_PROMPT or type(use_tools) is not bool:
+            return respond("400 Bad Request", {"error": "Expected 1–4000 characters and a boolean tool flag"})
+        try:
+            prompt.encode("utf-8")
+        except UnicodeError:
+            return respond("400 Bad Request", {"error": "Invalid Unicode text"})
+        start_time = perf_counter()
+        text = arithmetic_answer(prompt) if use_tools else None
+        source = "verified-arithmetic-tool"
+        if text is None:
+            if inference is None:
+                return respond("422 Unprocessable Entity", {"error": "No model configured for this request"})
+            if not lock.acquire(blocking=False):
+                return respond("503 Service Unavailable", {"error": "Model busy"})
+            try:
+                text = inference(prompt)
+            except ValueError:
+                return respond("400 Bad Request", {"error": "Invalid model input"})
+            except Exception as error:
+                logging.getLogger(__name__).error("Inference failed (%s)", type(error).__name__)
+                return respond("500 Internal Server Error", {"error": "Inference failed"})
+            finally:
+                lock.release()
+            source = "model"
+        return respond("200 OK", {"answer": text, "source": source, "backend": backend,
+                                  "seconds": round(perf_counter()-start_time, 6)})
+    return app
+
+
+def from_environment():
+    backend = os.getenv("RX_BACKEND", "tools")
+    output_tokens = int(os.getenv("RX_OUTPUT_TOKENS", "160"))
+    if not 1 <= output_tokens <= 512:
+        raise ValueError("RX_OUTPUT_TOKENS must be 1 to 512")
+    inference = load_backend(backend, os.getenv("RX_MODEL"), output_tokens)
+    return application(backend, inference, os.getenv("RX_API_TOKEN"))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Serve REVOLUTION-X on the loopback interface")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args(argv)
+    with make_server("127.0.0.1", args.port, from_environment()) as http:
+        print(f"REVOLUTION-X ready at http://127.0.0.1:{http.server_port}", flush=True)
+        http.serve_forever()

@@ -1,0 +1,6 @@
+:root{font:17px/1.55 system-ui,sans-serif;color:#e5e9ef;background:#12202b;color-scheme:dark}
+main{max-width:44rem;margin:8vh auto;padding:1.5rem}header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #546671}
+h1{letter-spacing:-.06em;font-size:clamp(2rem,7vw,3.8rem);margin:.25em 0}
+form,section{margin-top:1.8rem}form{display:grid;gap:.9rem}textarea,input[type=password],button{font:inherit;padding:.75em;border-radius:.3rem}
+textarea,input[type=password]{background:#172b38;color:inherit;border:1px solid #8397a3}button{background:#94e0cb;color:#12202b;justify-self:start;border:0;cursor:pointer}
+button:disabled{opacity:.6}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}h2{font-size:1rem;color:#94e0cb}summary{cursor:pointer}

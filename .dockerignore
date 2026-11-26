@@ -1,0 +1,13 @@
+**
+!deploy/
+!deploy/Dockerfile
+!LICENSE
+!README.md
+!pyproject.toml
+!src/
+!src/revolution_x/
+!src/revolution_x/*.py
+!src/revolution_x/web/
+!src/revolution_x/web/*.html
+!src/revolution_x/web/*.css
+!src/revolution_x/web/*.js
