@@ -20,6 +20,9 @@ def correct(row, prediction):
     expected = row['answer']
     text = prediction.strip()
     domain = row['domain']
+    if domain == 'mbpp-pure':
+        from rx_v07_code import score
+        return score(text, expected, row['tests'])
     if domain in NUMERIC:
         return parse_integer_answer(text) == int(expected)
     if domain == 'gsm8k':
@@ -79,7 +82,7 @@ def evaluate(model_path, dataset, output, checkpoint=None, native_template=False
         else:
             tokens = [render_chat(tokenizer,r['messages'],add_generation_prompt=True) for r in cases]
         prompts.extend(tokens)
-        limits = [256 if r['domain']=='gsm8k' else 24 if r['domain']=='arabic-instruction' else 8 for r in cases]
+        limits = [256 if r['domain'] in {'gsm8k','mbpp-pure'} else 24 if r['domain']=='arabic-instruction' else 8 for r in cases]
         responses=batch_generate(model,tokenizer,tokens,max_tokens=limits,
                                  completion_batch_size=batch,prefill_batch_size=batch)
         for row, text in zip(cases,responses.texts,strict=True):
