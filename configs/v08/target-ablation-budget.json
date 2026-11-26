@@ -1,0 +1,13 @@
+{
+  "phase": "conditional target-module ablation",
+  "condition": "Use only if the completed phase-one and learning-rate arms fail the fixed development gate.",
+  "hypothesis": "Q/V-only adaptation may constrain instruction-format learning. Adapting all supported linears in the same last four layers may improve it.",
+  "single_change": "LoRA target set only. Keep seed 808, rank 8, multiplier 8, learning rate 1e-5, 80 optimizer updates, accumulation 2, data v08.3 and preservation coefficient 0.2.",
+  "replication_seed": 809,
+  "replicate_condition": "The first seed passes development.",
+  "scaling_condition": "A five-point gain with a protected-domain loss permits two reduced-contribution diagnostics.",
+  "scale_factors": [0.25, 0.5],
+  "max_extra_optimizer_updates": 160,
+  "confirmation_access": false,
+  "auto_promote": false
+}

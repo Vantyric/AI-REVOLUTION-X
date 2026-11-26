@@ -4,6 +4,8 @@ from __future__ import annotations
 from collections import defaultdict
 from hashlib import sha256
 import json
+import os
+import tempfile
 from pathlib import Path
 import random
 import subprocess
@@ -20,9 +22,19 @@ def file_sha256(path):
 def write_json(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open('x', encoding='utf-8') as file:
-        json.dump(value, file, ensure_ascii=False, indent=2)
-        file.write('\n')
+    if path.exists():
+        raise FileExistsError(path)
+    descriptor, temporary = tempfile.mkstemp(prefix='.' + path.name + '.', suffix='.partial', dir=path.parent)
+    try:
+        with os.fdopen(descriptor, 'w', encoding='utf-8') as file:
+            json.dump(value, file, ensure_ascii=False, indent=2)
+            file.write('\n')
+            file.flush()
+            os.fsync(file.fileno())
+        # Linking creates the final path atomically and refuses concurrent overwrite.
+        os.link(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
 
 
 def git_commit():

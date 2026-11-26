@@ -103,3 +103,20 @@ def test_selection_uses_current_manifest_without_opening_confirmation(tmp_path,m
     assert selected['confirmation_sha256']=='fresh-confirm'
     assert selected['final_locked_sha256']=='fresh-final'
     assert selected['chosen']['checkpoint_sha256']=='weights'
+
+
+def test_json_artifact_failure_preserves_a_retryable_destination(tmp_path):
+    from revolution_x.research import write_json
+    destination=tmp_path/'result.json'
+    with pytest.raises(TypeError):write_json(destination,{'unsupported':object()})
+    assert not destination.exists()
+    write_json(destination,{'complete':True})
+    assert json.loads(destination.read_text())=={'complete':True}
+
+
+def test_json_artifact_never_replaces_existing_evidence(tmp_path):
+    from revolution_x.research import write_json
+    destination=tmp_path/'result.json'
+    write_json(destination,{'original':True})
+    with pytest.raises(FileExistsError):write_json(destination,{'replacement':True})
+    assert json.loads(destination.read_text())=={'original':True}
