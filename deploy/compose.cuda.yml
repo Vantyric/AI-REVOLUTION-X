@@ -1,0 +1,33 @@
+services:
+  revolution-x:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    gpus: all
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      RX_BACKEND: transformers
+      RX_MODEL: /model
+      RX_REQUIRE_CUDA: '1'
+      RX_API_TOKEN: ${RX_API_TOKEN:?Provide a deployment token}
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    volumes:
+      - type: bind
+        source: ${RX_MODEL_SNAPSHOT:?Provide the absolute model snapshot path}
+        target: /model
+        read_only: true
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=4)"]
+      start_period: 180s
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -82,3 +82,13 @@ full Transformers safetensors snapshot. It requires CUDA, records peak GPU
 memory, and fails instead of falling back to CPU. The application image can also
 use `RX_REQUIRE_CUDA=1`. Linux hardware and a supported container runtime are
 external prerequisites. Do not publish or activate an experimental checkpoint.
+
+The prepared CUDA Compose service points to the Dockerfile, mounts the local
+snapshot read-only, requires an API token, binds host port 8000 to loopback,
+and verifies health. Provision Linux, Docker with NVIDIA Container Toolkit,
+Compose with GPU support, and readable Transformers safetensors first. From
+the code checkout, with the required environment variables supplied by the
+operator, use `docker compose -f deploy/compose.cuda.yml up --build`. A TLS
+reverse proxy is needed for access from another host. The separate
+`Full model CUDA acceptance` workflow is manual and requires a trusted
+self-hosted runner labeled `rx-gpu`. Both files remain local until release.
