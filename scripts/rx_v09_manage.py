@@ -19,7 +19,8 @@ def call(args):subprocess.run([sys.executable,'-u',*map(str,args)],check=True)
 
 def evaluate(model,data,output,checkpoint=None,selection=None):
     if output.exists():return
-    args=['scripts/rx_v08_eval.py','--model',model,'--data',data,'--output',output,'--max-tokens',1024 if 'regression' in output.name else 512]
+    regression='regression' in output.name
+    args=['scripts/rx_v08_eval.py' if regression else 'scripts/rx_v09_eval.py','--model',model,'--data',data,'--output',output,'--max-tokens',1024 if regression else 512]
     if checkpoint:args+=['--checkpoint',checkpoint]
     if selection:args+=['--selection',selection]
     call(args)
@@ -50,7 +51,7 @@ def prepare():
 def trials():
     if not (ROOT/'development-pilot.json').exists():prepare()
     model=json.loads(Path('runtime/v08/paths.json').read_text())['base']
-    evaluate(model,ROOT/'development-pilot.json',REPORTS/'base-development.json')
+    evaluate(model,ROOT/'development-pilot.json',REPORTS/'base-development-scored.json')
     for seed in (909,910):
         output=Path(f'runtime/adapters/v09-sft-{seed}')
         if not (output/'experiment-through-000160.json').exists():
@@ -63,7 +64,7 @@ def trials():
 
 
 def compare(result,regression):
-    baseline=json.loads((REPORTS/'base-development.json').read_text())
+    baseline=json.loads((REPORTS/'base-development-scored.json').read_text())
     old=json.loads(Path('reports/v08/base-development.json').read_text())
     new=json.loads(result.read_text());retention=json.loads(regression.read_text())
     primary=paired_comparison(baseline,new,seed=909)
@@ -77,7 +78,7 @@ def compare(result,regression):
 def select():
     comparisons=[]
     for result in sorted(REPORTS.glob('*-development.json')):
-        if result.name=='base-development.json':continue
+        if result.name.startswith('base-development'):continue
         regression=result.with_name(result.name.replace('-development.json','-regression.json'))
         if regression.exists():comparisons.append(compare(result,regression))
     eligible=[r for r in comparisons if r['passes_development']]
