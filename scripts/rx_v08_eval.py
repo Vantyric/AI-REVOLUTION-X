@@ -18,6 +18,9 @@ DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '012345678901
 def grade(row, prediction):
     text = prediction.strip()
     kind = row.get('scorer')
+    if kind == 'code':
+        from rx_v07_code import score
+        return score(text, row['answer'], row['tests'])
     if kind == 'number':
         text = text.translate(DIGITS).replace(',', '')
         match = re.findall(r'(?im)^\s*(?:\*\*)?(?:Final(?: answer)?|Answer|الجواب|النتيجة)\s*[:：]\s*(?:\*\*)?([+-]?\d+(?:\.\d+)?)', text)
@@ -121,7 +124,7 @@ def evaluate(args):
                 item = {key: row[key] for key in ('id', 'group', 'domain', 'question', 'answer')}
                 item.update(prediction=text, correct=grade(row, text), emitted_tokens=len(ids),
                     token_budget=budget, budget_exhausted=len(ids) >= budget,
-                    strict_format=text.strip() == str(row['answer']), batch_seconds=elapsed,
+                    strict_format=text.strip() == str(row['answer']), batch_seconds=elapsed / len(cases),
                     tokens=ids, peak_mlx_bytes=mx.get_peak_memory())
                 file.write(json.dumps(item, ensure_ascii=False) + '\n')
                 completed.append(item)
@@ -135,7 +138,7 @@ def evaluate(args):
     hits = Counter(row['domain'] for row in completed if row['correct'])
     output = config | {
         'load_seconds': load_seconds, 'this_session_seconds': perf_counter() - start,
-        'generation_seconds': sum(row['batch_seconds'] for row in completed) / args.batch,
+        'generation_seconds': sum(row['batch_seconds'] for row in completed),
         'peak_mlx_bytes': max(row['peak_mlx_bytes'] for row in completed),
         'budget_exhausted': sum(row['budget_exhausted'] for row in completed),
         'domains': {name: {'correct': hits[name], 'n': count} for name, count in totals.items()},
