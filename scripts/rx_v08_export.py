@@ -17,7 +17,7 @@ SOURCE_PATHS=[
     'LICENSE','README.md','README_AR.md','THIRD_PARTY_NOTICES.md','CONTRIBUTING.md',
     'CODE_OF_CONDUCT.md','SECURITY.md','CHANGELOG.md','ROADMAP.md','MODEL_CARD.md',
     'DATASET_CARD.md','RESEARCH.md','BENCHMARKS.md','REPRODUCIBILITY.md','LIMITATIONS.md',
-    'INSTALLATION.md','CITATION.cff','pyproject.toml','.dockerignore','.github',
+    'INSTALLATION.md','CITATION.cff','pyproject.toml','.gitignore','.dockerignore','.github',
     'src','deploy','docs','configs','data','scripts','tests','requirements',
 ]
 
