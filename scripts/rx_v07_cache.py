@@ -7,10 +7,11 @@ from statistics import median
 from time import perf_counter
 
 from revolution_x.resources import snapshot
+from revolution_x.power import arithmetic_answer
 
 QUESTIONS = (
-    'Compute {a} + {b}. Answer with the number only.',
-    'اكتب فقط ناتج ضرب {a} في {b}.',
+    'Compute {a} + {b}',
+    'احسب {a} × {b}',
     'Read the archive. Which shelf is recorded on line {a}? Use the number only.',
     'شنو يطبع الكود؟ اكتب الرقم فقط. print(sum([{a}, {b}, 3]))',
     'Does {a} exceed {b}? Answer yes or no only.',
@@ -86,6 +87,12 @@ def benchmark(model_path, output, cases_per_context):
                     row[method]=measure(model,tok,ids)
             if i<8:
                 row['kv4']=measure(model,tok,ids,bits=4)
+            if i%len(QUESTIONS) in (0,1):
+                expected=str(a+b if i%len(QUESTIONS)==0 else a*b)
+                tool_start=perf_counter()
+                tool=arithmetic_answer(prompt)
+                row['arithmetic']={'expected':expected,'tool':tool,'seconds':perf_counter()-tool_start,
+                                    'model_exact':row['full']['text']==expected,'tool_exact':tool==expected}
             rows.append(row)
         stats={}
         for method in ('full','cached','kv4'):
