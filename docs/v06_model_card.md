@@ -12,3 +12,10 @@ results as limited to the specified datasets, prompt policy and package versions
 
 **Serving defaults:** the operator provisions a base model explicitly. Adapter
 weights are saved per experiment and the application does not activate them.
+
+See [measured findings](v06_measured_ar.md). The larger learning rate improved
+observed routing on the second confirmation split from 18/40 to 29/40.
+Its 95% paired grouped interval crossed zero and the adapter lost seven
+DIRECT cases which the base answered correctly. Training artifacts remain
+research candidates. The explicit MLX routing CLI requires a local base and
+adapter directory, and emits only the classification label.
