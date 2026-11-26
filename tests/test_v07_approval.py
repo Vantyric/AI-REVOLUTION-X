@@ -56,3 +56,18 @@ def test_refuses_cross_backend_rejected_or_wrong_base(tmp_path):
     with pytest.raises(ValueError,match='snapshot'):
         with verified_adapter(manifest,base):
             pytest.fail('Mismatched base accepted')
+
+
+def test_rejects_modified_or_route_only_evidence(tmp_path):
+    manifest, base, _ = release(tmp_path)
+    proof = tmp_path/'approval-report.json'
+    proof.write_text('{"passes_confirm":true,"scope":"route"}')
+    with pytest.raises(ValueError,match='Evaluation report fingerprint'):
+        with verified_adapter(manifest,base):
+            pytest.fail('Modified evaluation accepted')
+    record = json.loads(manifest.read_text())
+    record['evaluation']['report_sha256']=sha256(proof.read_bytes()).hexdigest()
+    manifest.write_text(json.dumps(record))
+    with pytest.raises(ValueError,match='did not approve'):
+        with verified_adapter(manifest,base):
+            pytest.fail('Route-only evidence accepted for chat')
