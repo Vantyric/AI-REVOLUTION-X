@@ -96,7 +96,12 @@ def run(args):
                 {'role': 'system', 'content': DEFAULT_SYSTEM},
                 {'role': 'user', 'content': row['question'] + '\nReply with only the final answer, no explanation.'},
             ]
-            prompts.append(render_chat(tokenizer, messages, add_generation_prompt=True))
+            if args.native_template:
+                prompt = tokenizer.apply_chat_template(messages, tokenize=True, return_dict=False,
+                    add_generation_prompt=True, enable_thinking=False)
+            else:
+                prompt = render_chat(tokenizer, messages, add_generation_prompt=True)
+            prompts.append(prompt)
         limit = 8 if name in {'intent', 'final'} else 160
         protocol = {'model_revision': args.model.resolve().name, 'dataset_sha256': fingerprint(path),
                     'prompt_ids_sha256': sha256(json.dumps(prompts).encode()).hexdigest(),
@@ -132,5 +137,6 @@ if __name__ == '__main__':
     parser.add_argument('--suite', action='append', required=True)
     parser.add_argument('--checkpoint', type=Path)
     parser.add_argument('--selection', type=Path)
+    parser.add_argument('--native-template', action='store_true')
     parser.add_argument('--batch', type=int, choices=range(1, 9), default=4)
     run(parser.parse_args())
