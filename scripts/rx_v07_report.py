@@ -68,6 +68,19 @@ for tag in ('base','tuned'):
     if f.is_file():
         lines.append(f"تشخيص الرياضيات العربية على أمثلة التطوير مع مساحة شرح أطول — {tag}: "
                      +cells(load(f),('arabic-math-explained',))[0]+'. لم يستخدم التشخيص لاختيار Checkpoint.')
+latency = {}
+for name in ('base','Qwen3.5-4B','Qwen3.5-9B'):
+    f=reports/f'{name}-latency.json'
+    if f.is_file():
+        latency[name]=load(f)
+if latency:
+    lines += ['', 'زمن الاستدلال الدافئ على نفس 12 مطالبة نصية، بسقف 24 رمزاً لكل جواب.',
+              '', '| الأساس | زمن أول رمز | الزمن الكامل | سرعة التوليد | ذروة MLX الوسيطة |',
+              '|---|---:|---:|---:|---:|']
+    for name,data in latency.items():
+        m=data['median']
+        lines.append(f"| {name} | {m['first_seconds']:.3f} s | {m['full_seconds']:.3f} s | "
+                     f"{m['decode_tps']:.1f} رمز/ثانية | {m['peak_mlx_bytes']/1e9:.2f} GB |")
 lines += ['','## كفاءة Metal والأدوات','',
           '| رموز المقدمة | أول رمز بلا كاش وبالكاش | زمن كامل بلا كاش وبالكاش | تطابق النص | تطابق KV 4-bit |',
           '|---:|---:|---:|---:|---:|']
@@ -131,7 +144,7 @@ if followup:
         lines += ['', 'لم تجتز الأوزان الكاملة بوابة التطوير. فحص المقادير المخفضة منفصل.']
 (repo/'docs/v07_measured_ar.md').write_text('\n'.join(lines)+'\n')
 (reports/'compact-summary.json').write_text(json.dumps({'confirmation':decision,'training':measured,
-    'public':variants,'followup':followup,'cache_groups':[{'prefix_tokens':g['prefix_tokens'],'metrics':g['metrics'],
+    'public':variants,'latency':{k:v['median'] for k,v in latency.items()},'followup':followup,'cache_groups':[{'prefix_tokens':g['prefix_tokens'],'metrics':g['metrics'],
     'identical':g['identical'],'kv4_identical':g['kv4_identical']} for g in cache.get('groups',[])],
     'paired_tool_exact':{'n':len(tool_rows),'base':sum(r['model_exact'] for r in tool_rows),
     'tool':sum(r['tool_exact'] for r in tool_rows),'base_numeric_suffix':sum(r['numeric_correct'] for r in tool_rows)}},ensure_ascii=False,indent=2)+'\n')
