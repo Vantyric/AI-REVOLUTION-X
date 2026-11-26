@@ -7,6 +7,7 @@ import sys
 from revolution_x.research import file_sha256,read_jsonl,write_json
 from revolution_x.sft import encode_chat
 from rx_v09_manage import REPORTS,ROOT,TRAINING,evaluate,compare
+TRAINING=ROOT/'reasoning-data'
 
 
 def call(args):subprocess.run([sys.executable,'-u',*map(str,args)],check=True)
@@ -20,6 +21,10 @@ def main():
     write_json(REPORTS/'first-sft-decision.json',{'comparisons':existing,'promoted':False})
     if any(item['passes_development'] for item in existing):
         write_json(REPORTS/'replay-decision.json',{'executed':False,'reason':'Initial SFT passed development; no preservation rescue required.'});return
+    for path in REPORTS.glob('reason-*-development.json'):
+        guard=path.with_name(path.name.replace('-development.json','-regression.json'))
+        if guard.exists() and compare(path,guard)['passes_development']:
+            write_json(REPORTS/'replay-decision.json',{'executed':False,'reason':'The corrected-data arm passed development.'});return
     paths=json.loads(Path('runtime/v08/paths.json').read_text())
     groups=defaultdict(list)
     for row in json.loads(Path('runtime/v08/data-v3/train.json').read_text()):groups[row['domain']].append(row)
@@ -67,7 +72,7 @@ def main():
             outcomes.append(compare(result,regression))
         if seed==909 and not any(row['passes_development'] for row in outcomes):break
     write_json(REPORTS/'replay-decision.json',{'executed':True,'outcomes':outcomes,'promoted':False,
-        'change':'Half of training sequences replaced by verified full-response replay at equal optimizer and microbatch count.'})
+        'change':'Half of corrected reasoning-data sequences replaced by verified full-response replay at equal optimizer and microbatch count. The matched no-replay control is v09-reason-909.'})
 
 
 if __name__=='__main__':main()
