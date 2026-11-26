@@ -1,0 +1,9 @@
+{
+  "observation": "Every generated v0.9 training trace contains a negative second list entry, whereas v0.8 retained traces use positive entries. Replay improved new traces but retained trace accuracy fell from 15/16 to 11/16.",
+  "hypothesis": "Balancing training signs can preserve previously supported positive-input computations while retaining improvements on negative inputs.",
+  "intervention": "Replace half of trace training inputs by positive-sign counterexamples, recomputing all intermediate values and final answers. No other training domain or evaluation payload changes.",
+  "control": "v09-replay-909; all-target LoRA, same hyperparameters, same verified replay pool",
+  "budget": "Up to 160 updates per seed, seed 909 first; replicate only a passing setting. Shares the remaining 640-update conditional budget with the existing replay/target arms.",
+  "early_stop": "Same generation-based continuation rule at step 80",
+  "acceptance": "Unchanged development and protected-domain gates; no automatic promotion."
+}
