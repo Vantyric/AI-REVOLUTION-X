@@ -1,4 +1,6 @@
-# AI REVOLUTION X — local research v0.6
+# AI REVOLUTION X — local research v0.7
+
+See [v0.7 reproduction and serving approval](docs/v07_protocol.md).
 
 ## v0.6
 
