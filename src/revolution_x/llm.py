@@ -1,4 +1,5 @@
 """Actual local MLX inference. Does not send prompts to a hosted API."""
+from copy import deepcopy
 from dataclasses import dataclass
 from time import perf_counter
 
@@ -22,7 +23,7 @@ class Response:
 class LocalModel:
     def __init__(self, model_id: str = DEFAULT_MODEL, adapter_path: str | None = None,
                  max_tokens: int = 160, temperature: float = 0.0,
-                 system_prompt: str = DEFAULT_SYSTEM):
+                 system_prompt: str = DEFAULT_SYSTEM, *, cache_system_prefix: bool = False):
         if not (1 <= max_tokens <= 2048):
             raise ValueError("max_tokens must be between 1 and 2048")
         if not (0.0 <= temperature <= 2.0):
@@ -41,6 +42,27 @@ class LocalModel:
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.system_prompt = system_prompt
+        self._prefix_ids = []
+        self._prefix_cache = None
+        if cache_system_prefix:
+            self._prime_system_prefix()
+
+    def _prime_system_prefix(self):
+        import mlx.core as mx
+        from mlx_lm.models.cache import make_prompt_cache
+
+        prefix = self.tokenizer.apply_chat_template(
+            [{'role': 'system', 'content': self.system_prompt}],
+            tokenize=True, return_dict=False, add_generation_prompt=False,
+        )
+        # Bound the prefilled cache and skip short prompts where reuse has little benefit.
+        if not 128 <= len(prefix) <= 2048:
+            return
+        cache = make_prompt_cache(self.model)
+        self.model(mx.array(prefix)[None, :], cache=cache)
+        mx.eval([layer.state for layer in cache])
+        self._prefix_ids = prefix
+        self._prefix_cache = cache
 
     def answer(self, prompt: str, history: list[dict] | None = None, memory: str | None = None) -> Response:
         if not prompt.strip():
@@ -57,7 +79,15 @@ class LocalModel:
         messages.append({"role": "user", "content": prompt})
         formatted = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         t0 = perf_counter()
+        options = {}
+        if self._prefix_cache is not None:
+            prompt_ids = self.tokenizer.encode(formatted, add_special_tokens=False)
+            length = len(self._prefix_ids)
+            if len(prompt_ids) > length and prompt_ids[:length] == self._prefix_ids:
+                formatted = prompt_ids[length:]
+                options['prompt_cache'] = deepcopy(self._prefix_cache)
         text = self._generate(self.model, self.tokenizer, prompt=formatted,
-                              max_tokens=self.max_tokens, sampler=self._sampler, verbose=False)
+                              max_tokens=self.max_tokens, sampler=self._sampler,
+                              verbose=False, **options)
         return Response(text=str(text).strip(), elapsed_seconds=perf_counter()-t0,
                         model_id=self.model_id, max_tokens=self.max_tokens)
