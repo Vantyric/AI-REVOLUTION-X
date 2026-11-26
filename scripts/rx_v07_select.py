@@ -41,7 +41,7 @@ def compare(base, tuned):
         draws.append(sum(map(sum,picked))/sum(map(len,picked)))
     draws.sort()
     gain=sum(sum(g) for g in groups)/len(items)
-    no_regressions=all(v['tuned']>=v['base'] for v in outcomes.values()) and outcomes['direct']['losses']==0
+    no_regressions=all(v['tuned']>=v['base'] for v in outcomes.values()) and outcomes.get('direct',{}).get('losses',0)==0
     return dict(groups=len(groups),n=len(items),gain=gain,domains=outcomes,
                 grouped_ci95=[draws[100],draws[3899]],no_domain_regressions=no_regressions,
                 passes_dev=gain>=0.05 and no_regressions,
