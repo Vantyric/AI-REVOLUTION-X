@@ -5,4 +5,4 @@ cd "$(dirname "$0")/.."
 [[ "$(uname -s)" == Darwin && "$(uname -m)" == arm64 ]] || { echo 'Apple Silicon macOS required.' >&2; exit 2; }
 [[ -x .venv/bin/python ]] || { echo 'Project Python environment required.' >&2; exit 2; }
 source .venv/bin/activate
-python scripts/rx_v08_compat_train.py
+python scripts/rx_v09_compat_train.py
