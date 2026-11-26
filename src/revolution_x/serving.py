@@ -1,5 +1,7 @@
 """Local-first inference and a small WSGI chat API with an optional arithmetic tool."""
 import argparse
+from collections import deque
+import math
 import hmac
 import json
 import logging
@@ -7,9 +9,10 @@ import os
 import threading
 from importlib.resources import files
 from pathlib import Path
-from time import perf_counter
+from time import monotonic, perf_counter
 from wsgiref.simple_server import make_server
 
+from . import __version__
 from .approved_adapter import verified_adapter
 from .llm import DEFAULT_SYSTEM, LocalModel
 from .tool_schema import arithmetic_call, execute as execute_tool
@@ -75,20 +78,24 @@ def load_backend(name, path, output_tokens, adapter_manifest=None):
     return answer
 
 
-def application(backend, inference, token=None):
+def application(backend, inference, token=None, *, max_requests_per_minute=60, clock=monotonic):
+    if type(max_requests_per_minute) is not int or not 1 <= max_requests_per_minute <= 600:
+        raise ValueError('Request limit must be between 1 and 600 per minute')
     lock = threading.Lock()
+    rate_lock = threading.Lock()
+    recent_requests = deque()
 
     def app(env, start):
-        def respond(status, payload, mime="application/json; charset=utf-8"):
+        def respond(status, payload, mime="application/json; charset=utf-8", extra_headers=()):
             body = json.dumps(payload, ensure_ascii=False).encode() if isinstance(payload, dict) else payload
             start(status, [("Content-Type", mime), ("Content-Length", str(len(body))),
                            ("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff"),
-                           ("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; object-src 'none'")])
+                           ("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; object-src 'none'")] + list(extra_headers))
             return [body]
 
         path, method = env.get("PATH_INFO", "/"), env["REQUEST_METHOD"]
         if method == "GET" and path == "/healthz":
-            return respond("200 OK", {"status": "ready", "backend": backend})
+            return respond("200 OK", {"status": "ready", "backend": backend, "version": __version__})
         assets = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                   "/app.css": ("app.css", "text/css")}
         if method == "GET" and path in assets:
@@ -121,6 +128,15 @@ def application(backend, inference, token=None):
             prompt.encode("utf-8")
         except UnicodeError:
             return respond("400 Bad Request", {"error": "Invalid Unicode text"})
+        with rate_lock:
+            now = clock()
+            while recent_requests and recent_requests[0] <= now - 60:
+                recent_requests.popleft()
+            if len(recent_requests) >= max_requests_per_minute:
+                retry_after = max(1, math.ceil(60 - (now - recent_requests[0])))
+                return respond('429 Too Many Requests', {'error': 'Request rate exceeded'},
+                               extra_headers=[('Retry-After', str(retry_after))])
+            recent_requests.append(now)
         start_time = perf_counter()
         call = arithmetic_call(prompt) if use_tools else None
         text = None
@@ -161,11 +177,12 @@ def application(backend, inference, token=None):
 def from_environment():
     backend = os.getenv("RX_BACKEND", "tools")
     output_tokens = int(os.getenv("RX_OUTPUT_TOKENS", "160"))
-    if not 1 <= output_tokens <= 512:
-        raise ValueError("RX_OUTPUT_TOKENS must be 1 to 512")
+    if not 1 <= output_tokens <= 2048:
+        raise ValueError("RX_OUTPUT_TOKENS must be 1 to 2048")
     manifest = os.getenv("RX_APPROVED_ADAPTER_MANIFEST")
     inference = load_backend(backend, os.getenv("RX_MODEL"), output_tokens, manifest)
-    return application(backend, inference, os.getenv("RX_API_TOKEN"))
+    request_limit = int(os.getenv("RX_MAX_REQUESTS_PER_MINUTE", "60"))
+    return application(backend, inference, os.getenv("RX_API_TOKEN"), max_requests_per_minute=request_limit)
 
 
 def main(argv=None):

@@ -19,10 +19,17 @@ from rx_v08_eval import grade
 
 def cache_hash(cache):
     checksum=hashlib.sha256()
+    from mlx.utils import tree_flatten
     for layer in cache:
         checksum.update(str(layer.offset).encode())
-        for value in layer.state:
-            checksum.update(np.asarray(value).tobytes())
+        for name,value in tree_flatten(layer.state):
+            checksum.update(name.encode())
+            if isinstance(value,mx.array):
+                checksum.update(str((value.shape,value.dtype)).encode())
+                numeric=value.astype(mx.float32) if value.dtype==mx.bfloat16 else value
+                checksum.update(np.asarray(numeric).tobytes())
+            else:
+                checksum.update(json.dumps(value,sort_keys=True).encode())
     return checksum.hexdigest()
 
 
@@ -40,8 +47,7 @@ def generate(model,tokenizer,prompt,cache=None,bits=None):
         'emitted_tokens':response.generation_tokens,'decode_tps':response.generation_tps}
 
 
-def main():
-    result=Path('reports/v08/cache-diagnosis.json')
+def main(result,cases_per_context):
     if result.exists():raise FileExistsError(result)
     mx.set_memory_limit(12*2**30);mx.set_cache_limit(2*2**30)
     model_path=json.loads(Path('runtime/v08/paths.json').read_text())['base']
@@ -56,7 +62,7 @@ def main():
         prefix_hash=cache_hash(cache)
         offsets=[layer.offset for layer in cache]
         part=[]
-        for index in range(40):
+        for index in range(cases_per_context):
             a,b=index+11,(index*3)%23+2
             kind=index%5
             if kind==0:q=f'What is {a}+{b}? Output the integer only.';expected=str(a+b);scorer='number'
@@ -105,6 +111,11 @@ def main():
 
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--output',type=Path,default=Path('reports/v08/cache-diagnosis.json'))
+    parser.add_argument('--cases-per-context',type=int,choices=range(1,41),default=40)
+    args=parser.parse_args()
     import fcntl
     with Path('runtime/v08/metal.lock').open('a') as file:
-        fcntl.flock(file,fcntl.LOCK_EX);main()
+        fcntl.flock(file,fcntl.LOCK_EX);main(args.output,args.cases_per_context)

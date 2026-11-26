@@ -43,3 +43,16 @@ def test_memory_arabic_normalization_and_explicit_deletion(tmp_path):
     assert store.recall('اجتماع المختبر')[0][0]==identifier
     assert store.forget(identifier)
     assert store.recall('اجتماع المختبر')==[]
+
+
+def test_api_request_limit_recovers_after_window_without_consuming_unauthenticated_quota():
+    now=[100.0]
+    app=application('tools',None,'test-token',max_requests_per_minute=2,clock=lambda:now[0])
+    data={'prompt':'2+3','use_tools':True}
+    assert request(app,'/v1/answer',data)[0].startswith('401')
+    assert request(app,'/v1/answer',data,'test-token')[0].startswith('200')
+    assert request(app,'/v1/answer',data,'test-token')[0].startswith('200')
+    status,headers,_=request(app,'/v1/answer',data,'test-token')
+    assert status.startswith('429') and headers['Retry-After']=='60'
+    now[0]+=60
+    assert request(app,'/v1/answer',data,'test-token')[0].startswith('200')

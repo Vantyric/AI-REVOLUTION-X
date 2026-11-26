@@ -64,3 +64,42 @@ def test_ambiguous_final_line_and_json_boolean_are_not_credited():
     from rx_v08_eval import grade
     assert not grade({'scorer':'number','answer':'23'},'Final: 23 or 24')
     assert not grade({'scorer':'json','answer':{'approved':True}},'{"approved":1}')
+
+
+def test_shared_decoder_is_causal_at_each_recurrent_depth():
+    torch=pytest.importorskip('torch')
+    from revolution_x.architecture_lab import build_shared_decoder
+    torch.manual_seed(808)
+    model=build_shared_decoder(width=32,depth=3,shared=True).eval()
+    original=torch.tensor([[1,2,3,4]])
+    changed=torch.tensor([[1,2,3,99]])
+    with torch.inference_mode():
+        left=model(original)
+        right=model(changed)
+    assert torch.allclose(left[:,:-1],right[:,:-1],atol=1e-6)
+
+
+def test_selection_uses_current_manifest_without_opening_confirmation(tmp_path,monkeypatch):
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+    import rx_v08_manage as manager
+    root=tmp_path/'runtime'
+    reports=tmp_path/'reports'
+    (root/'data-v3').mkdir(parents=True)
+    reports.mkdir()
+    (root/'data-v3/manifest.json').write_text(json.dumps({'files':{'confirmation.json':'fresh-confirm','final_locked.json':'fresh-final'}}))
+    baseline={'dataset_sha256':'dev','model_revision':'base','checkpoint_sha256':None,'items':[
+        {'id':'direct','domain':'direct','group':'a','correct':True},
+        {'id':'calc','domain':'calc','group':'b','correct':False}]}
+    candidate=copy.deepcopy(baseline)
+    candidate['checkpoint_sha256']='weights'
+    candidate['items'][1]['correct']=True
+    (reports/'base-development.json').write_text(json.dumps(baseline))
+    (reports/'candidate-development.json').write_text(json.dumps(candidate))
+    monkeypatch.setattr(manager,'ROOT',root)
+    monkeypatch.setattr(manager,'REPORTS',reports)
+    manager.select()
+    selected=json.loads((reports/'selection.json').read_text())
+    assert selected['confirmation_sha256']=='fresh-confirm'
+    assert selected['final_locked_sha256']=='fresh-final'
+    assert selected['chosen']['checkpoint_sha256']=='weights'

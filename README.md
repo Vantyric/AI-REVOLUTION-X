@@ -1,6 +1,14 @@
-# AI REVOLUTION X — local research v0.7
+# AI REVOLUTION X — local research v0.8
 
-See [v0.7 reproduction and serving approval](docs/v07_protocol.md).
+The local v0.8 program includes verified mixed-domain data, resumable LoRA,
+base-distribution preservation, a qualified local teacher, preference-learning
+feasibility, shared-depth Scratch and explicit cache diagnostics. Generation
+scores and operational adoption decisions are recorded separately.
+
+See the [v0.8 research protocol](docs/v08_protocol.md),
+[reproduction guide](docs/v08_reproduction.md),
+[research ledger](docs/v08_research_ledger.md), and [Arabic overview](README_AR.md).
+Previous [v0.7 reproduction and serving approval](docs/v07_protocol.md) is preserved.
 
 ## v0.6
 
@@ -128,7 +136,7 @@ AI-REVOLUTION-X/
 - Software stack `mlx-lm[train]==0.32.2`; non-Mac CPUs can run PyTorch Scratch tests using the optional `scratch` extra.
 - No API calls to GPT/Claude/Gemini; fair comparisons need fixed test samples, same data access/budgets, disclosed model versions, and measured uncertainty.
 
-**Status:** code can be tested on a CPU machine. Local 4B inference, LoRA update success, and GPU/RAM fit remain unverified until run on the Mac.
+Local 4B and 9B inference and real LoRA updates have been measured on Apple M4 Pro with 24 GiB unified memory. Full external Linux/CUDA acceptance is deferred. Exact per-run data, weights and resource fingerprints accompany the research reports.
 # v0.5 local research update
 
 The production model remains the unmodified Qwen base. No adapter is automatically

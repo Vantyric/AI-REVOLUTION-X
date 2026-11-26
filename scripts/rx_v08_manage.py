@@ -75,7 +75,7 @@ def select():
                             'model_revision':result['model_revision'],'passes_development':passed,**delta})
     eligible=[row for row in comparisons if row['passes_development']]
     chosen=max(eligible,key=lambda row:row['gain']) if eligible else None
-    manifest=json.loads((ROOT/'data-v2/manifest.json').read_text())
+    manifest=json.loads((ROOT/'data-v3/manifest.json').read_text())
     selection={'all_candidates':comparisons,'chosen':chosen,
                'confirmation_sha256':manifest['files']['confirmation.json'],
                'final_locked_sha256':manifest['files']['final_locked.json'],
@@ -99,7 +99,7 @@ def confirm():
         checkpoints=[path for path in checkpoints if '.optimizer.' not in path.name and '.random.' not in path.name]
         checkpoint=next(path for path in checkpoints if file_sha256(path)==selection['checkpoint_sha256'])
     for name,model,weights in [('base',base,None),('selected',selected_model,checkpoint)]:
-        evaluate(model,ROOT/'data-v2/confirmation.json',REPORTS/f'{name}-confirmation.json',weights,selection_path)
+        evaluate(model,ROOT/'data-v3/confirmation.json',REPORTS/f'{name}-confirmation.json',weights,selection_path)
     delta=paired_comparison(json.loads((REPORTS/'base-confirmation.json').read_text()),
                             json.loads((REPORTS/'selected-confirmation.json').read_text()))
     passed=(delta['gain']>=0.05 and delta['grouped_ci95'][0]>0
@@ -112,7 +112,7 @@ def confirm():
         final_path=REPORTS/'final-selection.json'
         write_json(final_path,final_selection)
         for name,model,weights in [('base',base,None),('selected',selected_model,checkpoint)]:
-            evaluate(model,ROOT/'data-v2/final_locked.json',REPORTS/f'{name}-final.json',weights,final_path)
+            evaluate(model,ROOT/'data-v3/final_locked.json',REPORTS/f'{name}-final.json',weights,final_path)
         final_delta=paired_comparison(json.loads((REPORTS/'base-final.json').read_text()),json.loads((REPORTS/'selected-final.json').read_text()))
         write_json(REPORTS/'final-decision.json',final_delta|{'promoted':False})
 

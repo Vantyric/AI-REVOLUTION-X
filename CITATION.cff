@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the exact source commit and experiment manifest when using these local research results."
+type: software
+title: "REVOLUTION-X local model adaptation and efficiency research"
+version: 0.8.0
+authors:
+  - name: "REVOLUTION-X Contributors"
+license: MIT
+abstract: "Reproducible local LoRA, verified data, model evaluation and small architecture experiments under unified-memory constraints."
