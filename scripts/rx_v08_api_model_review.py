@@ -39,7 +39,7 @@ def main():
     cases=[
         {'id':'math','question':'أجب بالعدد فقط: كان لدي 17 قلماً، اشتريت 8 ثم أعطيت 6. كم بقي؟','answer':'19','scorer':'number'},
         {'id':'arabic','question':'ما معنى العبارة العراقية «دزلي الملف»؟ أجب بجملة عربية قصيرة.','answer':'manual-review-required','scorer':'human'},
-        {'id':'code','question':'Write only a Python function triple(n) that returns n multiplied by three.','answer':'','scorer':'code',
+        {'id':'code','question':'Write only a Python function triple(n) that returns n multiplied by three.','answer':'triple','scorer':'code',
          'entry_point':'triple','tests':['assert triple(4) == 12','assert triple(-7) == -21','assert triple(0) == 0']},
     ]
     results=[]
