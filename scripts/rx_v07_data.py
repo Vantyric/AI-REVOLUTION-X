@@ -152,7 +152,7 @@ def generate(corpora, destination):
         payload['bbh_reasoning_qa.json']=json.dumps(logic_reasoning,ensure_ascii=False,indent=2)+'\n'
     manifest={'seed':707,'rows':{k:len(v) for k,v in [('train',train),('valid',valid),('test',test),('public',public)]},
         'domains':{k:dict(Counter(r['domain'] for r in v)) for k,v in [('train',train),('valid',valid),('test',test),('public',public)]},
-        'local_source_sha256':{p.name:sha256(p.read_bytes()).hexdigest() for p in corpora.iterdir() if p.is_file()},
+        'local_source_sha256':{p.name:sha256(p.read_bytes()).hexdigest() for p in (gsm_train,gsm_test,mbpp_file,logic,ar_csv,corpora/'gsm8k-LICENSE') if p.is_file()},
         'files':{n:sha256(text.encode()).hexdigest() for n,text in payload.items()}}
     payload['manifest.json']=json.dumps(manifest,ensure_ascii=False,indent=2)+'\n'
     destination.mkdir(parents=True,exist_ok=True)

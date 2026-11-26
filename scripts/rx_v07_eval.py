@@ -20,6 +20,9 @@ def correct(row, prediction):
     expected = row['answer']
     text = prediction.strip()
     domain = row['domain']
+    if domain == 'ifeval-slice':
+        from rx_v07_ifeval import score
+        return score(text, row['constraints'])
     if domain == 'mbpp-pure':
         from rx_v07_code import score
         return score(text, expected, row['tests'])
@@ -85,7 +88,7 @@ def evaluate(model_path, dataset, output, checkpoint=None, native_template=False
         else:
             tokens = [render_chat(tokenizer,r['messages'],add_generation_prompt=True) for r in cases]
         prompts.extend(tokens)
-        limits = [256 if r['domain'] in {'gsm8k','mbpp-pure','bbh-explained','arabic-math-explained'} else 24 if r['domain']=='arabic-instruction' else 8 for r in cases]
+        limits = [256 if r['domain'] in {'gsm8k','mbpp-pure','bbh-explained','arabic-math-explained','ifeval-slice'} else 24 if r['domain']=='arabic-instruction' else 8 for r in cases]
         responses=batch_generate(model,tokenizer,tokens,max_tokens=limits,
                                  completion_batch_size=batch,prefill_batch_size=batch)
         for row, text in zip(cases,responses.texts,strict=True):
