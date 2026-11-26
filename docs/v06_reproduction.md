@@ -81,7 +81,19 @@ and [pricing](https://huggingface.co/pricing).
 
 ## Release boundary
 
-The packaged wheel includes source and browser assets. Before public release,
+The packaged wheel includes source and browser assets. Python callers can opt in
+to `LocalModel(..., cache_system_prefix=True)` for repeated requests with a fixed
+128–2048-token system prefix. The cache holds only that system prefix. Reuse
+requires an exact token match, and each generation works on an independent cache
+copy. The benchmark measures cache setup and amortized reuse separately.
+
+The Scratch depth experiment used the same 600-example generator seed, 100
+training steps, 48-dimensional hidden state and CPU settings. One layer
+(43,728 parameters) measured validation NLL 3.078 and 0.236 s, and two layers
+(72,000 parameters) measured 3.095 and 0.379 s. This one-seed toy result does
+not establish a general architecture advantage.
+
+The release export omits model files and historical binary checkpoints. Before public release,
 review a clean source export and its notices, establish the exact GitHub and
 Hugging Face destinations, approve public visibility, and validate the selected
 model on the target host. Publish model and adapter files separately with a
