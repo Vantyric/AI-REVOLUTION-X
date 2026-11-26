@@ -111,3 +111,16 @@ with accumulation 2, 100 minibatches, and checkpoints at 50 and 100. The
 checkpoint gate assesses both skills on development before a final measurement.
 Development training NLL uses the short supervised math reference; it is a
 diagnostic, while the benchmark grades freely generated answers and code tests.
+
+### Reproduce the Qwen3.5 base comparison
+
+The separate [4B MLX snapshot](https://huggingface.co/mlx-community/Qwen3.5-4B-4bit/tree/0e7ffd5c629ef7719d4cbc04069232580bfa9d9c)
+and [9B MLX snapshot](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit/tree/8b2b98c00a6b4d291155e4890773ca8f769aee53)
+are based on Apache-2.0 Qwen weights. Provision the snapshots separately from
+the code archive and verify that all indexed safetensors shards are present.
+Use `RX_NATIVE_TEMPLATE=1 bash scripts/rx_v07_benchmark_snapshot.sh "$MODEL" Qwen3.5-9B`
+for the four public slices. Reports from the same label are preserved. The
+separate resource-bounded native 9B LoRA probe generates a train split of 16
+examples and a development split of 8 examples through `rx_v07_probe_data.py`.
+It runs 8 microsteps on 2 layers at batch size 1. This tests whether parameters
+can update within the local envelope. It is not a matched hyperparameter trial.
