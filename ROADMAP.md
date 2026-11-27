@@ -1,3 +1,18 @@
+# Next evidence-driven research after v0.9
+
+1. Expand independently verified programming and Arabic data, obtain native
+   Iraqi review, and implement semantic duplicate audits before increasing quotas.
+2. Test training-only replay with broader independent semantic coverage; keep
+   protected retention gates and a fresh confirmation for a qualifying recipe.
+3. Extend Scratch beyond finite two-digit addition before testing 5M+ scales;
+   compare alternative tokenizers and recurrent methods on a common useful task.
+4. Investigate native-safe cache/quantization improvements without assuming
+   Float32 output equality; retain end-to-end and cold/warm measurements.
+5. Add separately evaluated document retrieval/planning modules if useful;
+   label their gains as system-level. Full local RAG is not claimed by v0.9.
+6. Execute the prepared full-model Linux/CUDA kit on an owner-authorized host,
+   then validate private GitHub/Hugging Face delivery before any publication.
+
 # Research continuation gates
 
 Current measurements and acceptance decisions are in the v0.8 report and registry.

@@ -11,6 +11,22 @@ tags:
   - research
 pipeline_tag: text-generation
 ---
+# v0.9 research status
+
+Operational serving retains the unchanged Qwen3-4B-Instruct-2507-4bit reference.
+No local research adapter is automatically approved. The v0.9 report records
+all weight changes, protected-domain losses and fixed acceptance decisions.
+Principal updates target all linear modules of the last four layers (1,835,008
+trainable values); a Q/V-only control has 327,680 values. Rank is 8, direct MLX
+scale is 8. PEFT export therefore uses alpha=64, A/B transposes and exact target
+paths. The upstream Transformers base revision must be pinned before external
+loading. Quantized MLX and floating HF outputs are not proven equivalent.
+
+Research Scratch weights are separate MIT synthetic two-digit-addition models,
+with 117,504 or 942,336 parameters; the modern comparison has 115,008. They
+are not Arabic chat models or general reasoning systems. See
+[measured v0.9 outcomes](docs/v09_research_report_en.md).
+
 # REVOLUTION-X v0.8 research adapters
 
 The operational foundation is Qwen3-4B-Instruct-2507, provisioned through the

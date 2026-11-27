@@ -1,3 +1,31 @@
+# v0.9 data
+
+The selected snapshot contains 4,107 training rows, 79 validation cases, 267
+full development cases (96 fixed pilot cases), 534 sealed confirmation and
+529 sealed final cases. The original 1,044-row v0.8 snapshot is preserved.
+The 4,107 include 3,000 checked GSM8K English problems, 320 Arabic math, 320
+executable traces, 92 independently boundary-tested code references, 80 Arabic
+instruction examples, 80 ordering examples, 187 Iraqi contexts and 14 each
+CALC/DIRECT examples. A later reasoning fork corrects task contracts and trace
+intermediates; a sign fork alters 160 training traces only. Training-only
+replay has 17 qualified base responses and incomplete domain coverage.
+
+GSM8K is MIT; reused MBPP questions/references remain CC BY 4.0; authored
+synthetic examples are MIT. Canonical task fingerprints, protected-prompt
+checks and lexical deduplication are implemented. General semantic deduplication,
+complete explanation proof and native-speaker Arabic review remain incomplete.
+Raw labels are English 3,172 / Arabic 935; sampling is domain-balanced, not
+proven language-balanced. Some held-out expression families and dialect lexemes
+are shared across evaluation splits; scenario/parameter disjointness is narrower
+than semantic independence. Local conversations and notes are excluded.
+
+Public v0.9 diagnostics add 14 integer-answer MATH-500 cases from the MIT
+OpenAI PRM800K split and 12 bounded-subset HumanEval cases under MIT. Their
+licenses, source digests, admission rejections and modified prompts accompany
+the evidence. These are small supported slices, not official full scores.
+
+See [protocol](docs/v09_protocol.md) and [measured results](docs/v09_research_report_en.md).
+
 # REVOLUTION-X v0.8 data
 
 The selected training recipe is version v08.3. It contains 1,044 training rows,

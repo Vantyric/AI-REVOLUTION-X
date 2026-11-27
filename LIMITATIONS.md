@@ -1,3 +1,20 @@
+# v0.9 limits
+
+The v0.9 results do not establish a broad intelligence breakthrough. Fixed
+acceptance gates can reject an aggregate gain because of protected-domain loss.
+The verified data remains template-heavy and English-heavy, with only 92 code
+examples; native Iraqi review and general semantic deduplication are pending.
+Replay covers only six domains and only 17 sequences. Development reuse is
+adaptive; independent splits must remain sealed unless the gate passes.
+
+Modern Scratch components are established methods, not architectural novelty.
+Addition-task generalization does not imply language competence. Larger width
+uses more arithmetic at fixed tokens. Allocator peak is not total unified RAM.
+Float32 cache agreement does not prove equivalence to native precision. No
+energy/Celsius measurement, full Linux/CUDA run, public deployment or commercial
+model comparison has been performed. See the measured report for all failures
+and unexecuted research directions, including larger Scratch scales and new RAG.
+
 # Limitations
 
 All model benchmark numbers refer to the recorded local slices and decoding

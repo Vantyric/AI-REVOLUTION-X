@@ -1,3 +1,15 @@
+# v0.9 code verification
+
+The new public code diagnostic combines an AST allowlist, isolated Python flags,
+time/operation bounds and a macOS sandbox profile that denies network, writes,
+process forks and personal-path reads. Trusted probes demonstrated blocked
+project reads, temporary writes and loopback connections; a valid worker still
+runs. The initial deny-default profile failed to launch and is recorded.
+This is a restricted verifier, not a general arbitrary-code execution service
+or a complete security audit. Preserve the frozen primary/retention grader
+semantics when reproducing reported scores. Linux needs a separately reviewed
+OS/container sandbox before generated-code execution.
+
 # Security
 
 Report a reproducible issue privately through the repository's security advisory

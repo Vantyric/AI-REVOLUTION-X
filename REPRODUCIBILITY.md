@@ -1,3 +1,14 @@
+# v0.9 reproduction
+
+Start from `caf7fee83c1aad41c1535c3f3525df8300af9ff2`, preserved by
+`safety/pre-v09-caf7fee`. Source, training weights, optimizer/RNG state and
+evidence have separate local review archives with SHA-256 manifests.
+Use [v0.9 reproduction](docs/v09_reproduction.md),
+[fixed protocol](docs/v09_protocol.md) and the final delivery receipt.
+The independent Scratch run reproduces the recorded seed-909 tensors exactly
+on the measured CPU stack. A tiny CPU Qwen3 model loads the PEFT export and
+verifies projection equivalence; full Linux/CUDA execution is deferred.
+
 # Reproducibility
 
 The v0.8 starting point is Git commit 8dbc90c, protected by

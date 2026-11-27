@@ -1,3 +1,16 @@
+# v0.9.0 — local research, 2026-11-27
+
+- Expanded selected verified training snapshot to 4,107 rows; retained all earlier data.
+- Fixed Unicode JSONL record handling and bounded program-grading false negatives.
+- Ran actual mixed-domain LoRA, corrected-data, hard replay, Q/V, sign and soft-KL controls.
+- Added generation-based early stopping, immutable selection and independent split gates.
+- Compared Scratch objectives, modern decoder components and conditional near-1M scaling.
+- Compared native/Float32/cache behavior and added licensed MATH/HumanEval diagnostics.
+- Added bounded OS-isolated public code execution, PEFT export and tiny CPU loader validation.
+- Prepared external CUDA admission; tested installed v0.9 wheel locally.
+
+Consult the measured reports for acceptance status; software changes do not approve weights.
+
 # Change history
 
 ## 0.8.0 local research

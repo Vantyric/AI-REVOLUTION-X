@@ -1,14 +1,22 @@
-# AI REVOLUTION X — local research v0.8
+# AI REVOLUTION X — local research v0.9
 
-The local v0.8 program includes verified mixed-domain data, resumable LoRA,
-base-distribution preservation, a qualified local teacher, preference-learning
-feasibility, shared-depth Scratch and explicit cache diagnostics. Generation
-scores and operational adoption decisions are recorded separately.
+A local model engineering lab with actual LoRA weight updates, an independent
+Scratch decoder, measured inference experiments and a guarded chat/API product.
+The operational foundation remains Qwen3-4B-Instruct-2507-4bit. Research adapters
+require independent evidence before adoption. No public deployment is claimed.
 
-See the [v0.8 research protocol](docs/v08_protocol.md),
-[reproduction guide](docs/v08_reproduction.md),
-[research ledger](docs/v08_research_ledger.md), and [Arabic overview](README_AR.md).
-Previous [v0.7 reproduction and serving approval](docs/v07_protocol.md) is preserved.
+v0.9 expands verified mixed-domain data, repairs Unicode JSONL ingestion and
+bounded code grading, tests generation-based retention controls, measures
+Scratch objectives and scale, and prepares lossless MLX-to-PEFT research export.
+See the [measured report](docs/v09_research_report_en.md),
+[Arabic report](docs/v09_measured_ar.md), [protocol](docs/v09_protocol.md),
+[reproduction guide](docs/v09_reproduction.md), [architecture](ARCHITECTURE.md),
+and [research evidence registry](docs/measurements/v09/registry.json).
+
+The [v0.8 protocol](docs/v08_protocol.md),
+[reproduction guide](docs/v08_reproduction.md) and
+[research ledger](docs/v08_research_ledger.md) remain available.
+Previous [v0.7 serving approval](docs/v07_protocol.md) is preserved.
 
 ## v0.6
 
@@ -57,7 +65,7 @@ revolution-x bench --output reports/qa_base.json
 
 ## 2. Fine-tune actual adapter weights on the Mac
 
-The script uses `mlx_lm.lora` in QLoRA mode (LoRA training on a 4-bit quantized model). It trains adapter weights, **not the frozen 4B base weights**. Full fine-tuning is a separate high-memory engineering task. Default run: synthetic English arithmetic, 60 iterations, batch 1, 4 LoRA-modified layers, context 256. The demo is to validate machinery, not to claim higher intelligence.
+The launcher uses the audited assistant-only MLX trainer with LoRA on a 4-bit quantized model. It trains adapter weights, **not the frozen 4B base weights**. Full fine-tuning is a separate high-memory engineering task. Default demonstration: synthetic English arithmetic, 60 updates, one sequence per update, 4 Q/V LoRA-modified layers, maximum sequence length 512. The demo is to validate machinery, not to claim higher intelligence.
 
 ```bash
 source .venv/bin/activate
@@ -66,7 +74,7 @@ bash scripts/train_adapter.sh
 bash scripts/eval_adapter.sh runtime/adapters/qwen3-4b-YYYYMMDDTHHMMSSZ
 ```
 
-The training script blocks below 16 GiB unified RAM, and below 24 GiB unless you explicitly set `RX_ALLOW_LOW_MEMORY_LORA=1`. These are conservative admission guards, **not** a claim that 24 GiB always succeeds. It also requires >=12 GiB free disk. Monitor Memory Pressure and swap on macOS during training.
+The audited trainer requires at least 6 GiB reclaimable memory before loading, caps the MLX allocator at 12 GiB and stops for low reclaimable memory, excessive swap growth, process RSS, nonfinite loss or repeated validation regression. These are resource guards, not a guarantee that every 24 GiB machine can run every workload. Independent generation gates determine weight acceptance.
 
 To train on the *separate archived Arabic demo* (not merged into English train data):
 
