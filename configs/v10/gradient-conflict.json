@@ -1,0 +1,18 @@
+{
+  "question": "Does protecting the rehearsal gradient from conflict improve held-out generation at identical examples and compute budget?",
+  "arms": ["mean", "project"],
+  "seed": 1010,
+  "updates": 48,
+  "microbatches_per_update": 2,
+  "learning_rate": 0.00001,
+  "trainable": "All supported linear projections in last four Qwen layers, rank 8, scale 8",
+  "new_task_domains": ["debug", "trace", "math", "logic", "iraqi", "instructions"],
+  "rehearsal_domains": ["arabic-math", "code-trace", "iraqi-comprehension", "logic", "arabic-instruction", "direct", "python-code", "calc", "math-en"],
+  "objective": "Assistant-only CE. One v1.0 example and one v0.9 supervised reference per update. No teacher-response substitution.",
+  "projection": "One-sided priority projection onto the orthogonal complement of the rehearsal gradient when negative cosine. Different from symmetric PCGrad. Both arms measure conflict.",
+  "primary": "Fresh v1.0 development, greedy, no tools, up to 384 tokens, OS-isolated executed code scoring.",
+  "retention": "Repeat unchanged v0.8 88 and v0.9 96 measurements on each candidate. No aggregate gain can compensate for a domain loss or lost DIRECT case.",
+  "selection": "At least +5 percentage points on fresh development, no fresh or retained domain loss and zero individual DIRECT losses. At least +5 points, positive grouped bootstrap lower bound and no domain loss on fresh confirmation and final. Replicate a qualifying treatment on a different seed before confirmation; do not use v0.9 locked results for this experiment.",
+  "conditional_budget": "96 total initial optimizer updates, one checkpoint per arm; expand only for a qualifying result.",
+  "max_memory_limits": "Reuse v0.9 reclaimable memory, RSS and swap guards."
+}
