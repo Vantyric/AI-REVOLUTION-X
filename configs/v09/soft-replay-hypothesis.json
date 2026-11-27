@@ -1,0 +1,10 @@
+{
+  "control": "v09-sign-909, hard full-response replay on 17 verified base responses",
+  "hypothesis": "Hard replay can overconcentrate a few sampled responses. Matching the frozen base distribution at every supervised rehearsal position may retain more of its behavior than cross-entropy replay or first-token-only KL.",
+  "single_change": "Replace cross-entropy on the replay half by teacher-to-student KL with the base's top 32 bins plus residual mass, at every assistant token. Primary SFT, data, sign balance, ratio, optimizer and prompt-anchor KL remain unchanged.",
+  "memory": "Reference distributions are computed one sequence at a time before LoRA; only 33-bin distributions and token IDs are retained, avoiding a second model copy.",
+  "budget": "Planned 160-step cosine trajectory, stop at 80 for generation/retention checks, same continuation rule. Seed 909 first, seed 910 only after a passing setting. Shares the existing 640-update conditional budget.",
+  "limits": "A coarsened distribution does not constrain relative probabilities inside its residual bin and cannot guarantee absence of forgetting.",
+  "confirmation_access": false,
+  "auto_promotion": false
+}
