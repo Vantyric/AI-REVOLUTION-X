@@ -91,6 +91,40 @@ def select():
     print('Development selection:',chosen['report'] if chosen else None,flush=True)
 
 
+def confirm():
+    """Consume fresh confirmation only for the frozen eligible checkpoint."""
+    selection_path=REPORTS/'selection.json'
+    selection=json.loads(selection_path.read_text())
+    if not selection.get('chosen'):
+        print('No eligible candidate. Both independent splits remain unconsumed.',flush=True)
+        return
+    if not selection['chosen']['passes_development']:
+        raise ValueError('Development gate did not pass')
+    candidates=[p for p in Path('runtime/adapters').glob('v09-*/step-*.safetensors')
+                if '.optimizer.' not in p.name and '.random.' not in p.name]
+    checkpoint=next(p for p in candidates if file_sha256(p)==selection['checkpoint_sha256'])
+    model=json.loads(Path('runtime/v08/paths.json').read_text())['base']
+    for label,weights in [('base',None),('selected',checkpoint)]:
+        evaluate(model,DATA/'confirmation.json',REPORTS/f'{label}-confirmation.json',weights,selection_path)
+    delta=paired_comparison(json.loads((REPORTS/'base-confirmation.json').read_text()),
+        json.loads((REPORTS/'selected-confirmation.json').read_text()),seed=909)
+    passed=(delta['gain']>=.05 and delta['grouped_ci95'][0]>0
+        and all(row['candidate']>=row['base'] for row in delta['domains'].values()))
+    write_json(REPORTS/'confirmation-decision.json',delta|{'passes_confirmation':passed,
+        'checkpoint_sha256':selection['checkpoint_sha256'],'promoted':False})
+    if not passed:return
+    final_path=REPORTS/'final-selection.json'
+    write_json(final_path,selection|{'passes_confirmation':True})
+    for label,weights in [('base',None),('selected',checkpoint)]:
+        evaluate(model,DATA/'final_locked.json',REPORTS/f'{label}-final.json',weights,final_path)
+    final=paired_comparison(json.loads((REPORTS/'base-final.json').read_text()),
+        json.loads((REPORTS/'selected-final.json').read_text()),seed=909)
+    acceptable=(final['gain']>=.05 and final['grouped_ci95'][0]>0
+        and all(row['candidate']>=row['base'] for row in final['domains'].values()))
+    write_json(REPORTS/'final-decision.json',final|{'passes_final':acceptable,
+        'checkpoint_sha256':selection['checkpoint_sha256'],'promoted':False})
+
+
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('operation',choices=('prepare','trials','select'))
-    {'prepare':prepare,'trials':trials,'select':select}[parser.parse_args().operation]()
+    parser=argparse.ArgumentParser();parser.add_argument('operation',choices=('prepare','trials','select','confirm'))
+    {'prepare':prepare,'trials':trials,'select':select,'confirm':confirm}[parser.parse_args().operation]()

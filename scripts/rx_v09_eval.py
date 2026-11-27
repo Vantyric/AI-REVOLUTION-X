@@ -64,6 +64,8 @@ def evaluate(args):
         if not args.selection:
             raise ValueError('A frozen development selection is required')
         selection = json.loads(args.selection.read_text())
+        if not selection.get('chosen'):
+            raise ValueError('An eligible development checkpoint is required')
         if selection[args.data.stem + '_sha256'] != data_sha:
             raise ValueError('Sealed dataset mismatch')
         if checkpoint_sha and selection['checkpoint_sha256'] != checkpoint_sha:
