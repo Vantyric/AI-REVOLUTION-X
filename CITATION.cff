@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite the exact source commit and experiment manifest when using these local research results."
 type: software
 title: "REVOLUTION-X local model adaptation and efficiency research"
-version: 0.9.0
+version: 1.0.0rc1
 authors:
   - name: "REVOLUTION-X Contributors"
 license: MIT

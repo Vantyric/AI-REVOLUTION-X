@@ -11,6 +11,11 @@ tags:
   - research
 pipeline_tag: text-generation
 ---
+
+# 1.0 Research Preview selection
+
+The pinned Qwen3-4B-Instruct-2507-4bit remains operational. Both v1.0 experimental LoRA adapters failed the fixed selection rules. The independent learned symbol-copy models address a restricted task and ship as research weights.
+
 # v0.9 research status
 
 Operational serving retains the unchanged Qwen3-4B-Instruct-2507-4bit reference.

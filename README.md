@@ -1,4 +1,16 @@
-# AI REVOLUTION X — local research v0.9
+# AI REVOLUTION X
+
+A local-first AI research project for reproducible model training, Arabic
+evaluation and resource-aware inference. The 1.0 Research Preview uses the
+pinned Qwen3-4B-Instruct-2507 4-bit foundation, includes optional document
+retrieval, and keeps research adapters and independent Scratch experiments
+under separate acceptance rules.
+
+[Quick start](QUICKSTART.md) · [العربية](README.ar.md) · [Installation](INSTALLATION.md) ·
+[API](API_REFERENCE.md) · [Measured research](docs/v10_research_report_en.md) ·
+[Restoration](RESTORATION.md)
+
+## v0.9 research history
 
 A local model engineering lab with actual LoRA weight updates, an independent
 Scratch decoder, measured inference experiments and a guarded chat/API product.

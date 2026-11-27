@@ -1,3 +1,7 @@
+# 1.0 Research Preview sampled data
+
+The selected v1.0 run uses 4,392 rows including 285 newly authored verified examples. It reserves 144 confirmation and 144 final cases. See the measured report for domain counts, debugging verification and synthetic-label limits.
+
 # v0.9 data
 
 The selected snapshot contains 4,107 training rows, 79 validation cases, 267

@@ -1,3 +1,7 @@
+# 1.0 Research Preview limitations
+
+LoRA score gains did not meet the fixed gates and content diagnostics showed no gain. Scratch improvements concern controlled symbol transformation. The document benchmark is an authored lookup diagnostic. New Arabic batch confirmation failed exact equality. Full external Linux/CUDA and Windows tests are pending.
+
 # v0.9 limits
 
 The v0.9 results do not establish a broad intelligence breakthrough. Fixed

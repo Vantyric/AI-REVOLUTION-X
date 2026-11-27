@@ -38,3 +38,17 @@ acceptance requires the separately prepared external host kit.
 Original research: [GQA](https://arxiv.org/abs/2305.13245),
 [RoFormer](https://arxiv.org/abs/2104.09864). The v0.9 report distinguishes
 training changes, evaluation repairs, inference effects and unmeasured work.
+
+## v1.0 optional document retrieval
+
+```mermaid
+flowchart LR
+    Operator["Operator's UTF-8 text directory"] --> Index["Bounded lexical index"]
+    Question["Explicit document request"] --> Index
+    Index --> Excerpts["Numbered untrusted excerpts"]
+    Excerpts --> Model["Local model"]
+    Model --> Response["Answer plus supplied excerpt provenance"]
+```
+
+Document mode and arithmetic are separate request choices. Document text is
+passed to the model as context. The document request never enables a tool.

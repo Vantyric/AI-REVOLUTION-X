@@ -1,3 +1,7 @@
+# Document retrieval
+
+Opt-in retrieval limits input formats, sizes and paths. The operator selects the corpus. Source text is handled as untrusted context with reserved delimiters escaped. Retrieval mode supplies no executable tools. Read the user guide for disclosure boundaries.
+
 # v0.9 code verification
 
 The new public code diagnostic combines an AST allowlist, isolated Python flags,

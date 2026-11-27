@@ -1,3 +1,7 @@
+# 1.0.0rc1 Research Preview
+
+Added paired LoRA gradient conflict measurement, independent symbolic Scratch studies, verified local document retrieval, pinned foundation verification and a sanitized release history.
+
 # v0.9.0 — local research, 2026-11-27
 
 - Expanded selected verified training snapshot to 4,107 rows; retained all earlier data.

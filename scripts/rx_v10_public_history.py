@@ -7,6 +7,7 @@ import subprocess
 
 EXCLUDE = ("reports", "artifacts", "runtime", "data/lora_v061_confirmation.json",
            "docs/v08_directive_ar.md", "docs/v09_directive_ar.md", "docs/v10_directive_ar.md")
+HELDOUT_GLOBS = ("data/**/test*", "data/**/heldout*")
 LOCAL_PATH = re.compile(rb"/(?:Users|home)/[A-Za-z0-9._-]+/")
 DENY = re.compile(rb"/(?:Users|home)/[A-Za-z0-9._-]+/|gh[pousr]_[A-Za-z0-9]{30,}|"
                   rb"github_pat_[A-Za-z0-9_]{25,}|sk-[A-Za-z0-9_-]{32,}|"
@@ -34,7 +35,7 @@ def audit(root):
             if header[1] in (b"blob", b"commit", b"tag") and DENY.search(payload):
                 raise ValueError(f"Sensitive pattern present in public object {digest}")
             if header[1] == b"blob":
-                if name.startswith(("reports/", "runtime/", "artifacts/")) or re.search(r"confirmation|final_locked", name, re.I):
+                if name.startswith(("reports/", "runtime/", "artifacts/")) or re.search(r"confirmation|final_locked", name, re.I) or re.match(r"data/.*/(?:test|heldout)", name):
                     raise ValueError(f"Private path in public history: {name}")
                 checked += 1
     finally:
@@ -58,7 +59,8 @@ def main():
     refs = [branch]
     exporter = subprocess.Popen(
         ["git", "fast-export", "--use-done-feature", "--show-original-ids", *refs, "--", ".",
-         *(f":(exclude){name}" for name in EXCLUDE)], stdout=subprocess.PIPE)
+         *(f":(exclude){name}" for name in EXCLUDE),
+         *(f":(glob,exclude){pattern}" for pattern in HELDOUT_GLOBS)], stdout=subprocess.PIPE)
     importer = subprocess.Popen(["git", "fast-import", "--quiet", f"--export-marks={marks_file}"],
                                 cwd=bare, stdin=subprocess.PIPE)
     marks = {}
