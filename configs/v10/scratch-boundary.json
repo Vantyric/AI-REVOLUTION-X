@@ -1,0 +1,8 @@
+{
+  "hypothesis": "Explicit interactions between generic transition geometry and destination boundaries make learned soft position maps more length-stable.",
+  "control": "Frozen 144-parameter CopyMaps, which scored 228/384 on the previous exposed long-input slice",
+  "treatment": "120 learned parameters predicting per-operation positional alignment, with wrap, mirror, identity and destination-edge priors",
+  "seeds": [1010, 1011],
+  "updates_per_seed": 1800,
+  "acceptance": "Compare exact outputs with the frozen control on 384 new length-7–10 tasks, paired 95% bootstrap by operation program. Report the restricted architecture interface and all seed scores."
+}

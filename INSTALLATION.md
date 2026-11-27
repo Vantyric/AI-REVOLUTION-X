@@ -27,3 +27,18 @@ execution have not been measured in this local release.
 
 Code and model repositories store artifacts. Persistent inference requires a
 running process and allocated hardware. No hosting subscription is active.
+
+## Verified Apple Silicon foundation
+
+From a source checkout with the MLX dependencies installed:
+
+```sh
+python -m pip install '.[mac]'
+PYTHONPATH=src python scripts/rx_v10_provision.py --download-to models/qwen3-4b
+RX_BACKEND=mlx RX_MODEL=models/qwen3-4b revolution-x-serve --port 8000
+```
+
+For an existing snapshot use `--verify-local` in place of `--download-to`.
+After provisioning, set `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1` for offline
+operation. Set `RX_DOCUMENT_DIR` as described in [User guide](USER_GUIDE.md)
+to enable local document retrieval.

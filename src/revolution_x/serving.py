@@ -16,6 +16,7 @@ from . import __version__
 from .approved_adapter import verified_adapter
 from .llm import DEFAULT_SYSTEM, LocalModel
 from .tool_schema import arithmetic_call, execute as execute_tool
+from .retrieval import DocumentIndex, retrieval_prompt
 
 MAX_BODY = 16384
 MAX_PROMPT = 4000
@@ -78,7 +79,7 @@ def load_backend(name, path, output_tokens, adapter_manifest=None):
     return answer
 
 
-def application(backend, inference, token=None, *, max_requests_per_minute=60, clock=monotonic):
+def application(backend, inference, token=None, *, max_requests_per_minute=60, clock=monotonic, documents=None):
     if type(max_requests_per_minute) is not int or not 1 <= max_requests_per_minute <= 600:
         raise ValueError('Request limit must be between 1 and 600 per minute')
     lock = threading.Lock()
@@ -95,7 +96,10 @@ def application(backend, inference, token=None, *, max_requests_per_minute=60, c
 
         path, method = env.get("PATH_INFO", "/"), env["REQUEST_METHOD"]
         if method == "GET" and path == "/healthz":
-            return respond("200 OK", {"status": "ready", "backend": backend, "version": __version__})
+            health = {"status": "ready", "backend": backend, "version": __version__}
+            if documents is not None and inference is not None:
+                health["documents"] = True
+            return respond("200 OK", health)
         assets = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                   "/app.css": ("app.css", "text/css")}
         if method == "GET" and path in assets:
@@ -119,9 +123,12 @@ def application(backend, inference, token=None, *, max_requests_per_minute=60, c
             data = json.loads(env["wsgi.input"].read(size))
         except (ValueError, RecursionError):
             return respond("400 Bad Request", {"error": "Invalid JSON"})
-        if not isinstance(data, dict) or set(data) - {"prompt", "use_tools"}:
-            return respond("400 Bad Request", {"error": "Expected prompt and optional use_tools"})
+        if not isinstance(data, dict) or set(data) - {"prompt", "use_tools", "use_documents"}:
+            return respond("400 Bad Request", {"error": "Expected prompt and optional tool or document flag"})
         prompt, use_tools = data.get("prompt"), data.get("use_tools", False)
+        use_documents = data.get("use_documents", False)
+        if type(use_documents) is not bool or (use_documents and use_tools):
+            return respond("400 Bad Request", {"error": "Choose either tools or documents for this request"})
         if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > MAX_PROMPT or type(use_tools) is not bool:
             return respond("400 Bad Request", {"error": "Expected 1–4000 characters and a boolean tool flag"})
         try:
@@ -138,6 +145,16 @@ def application(backend, inference, token=None, *, max_requests_per_minute=60, c
                                extra_headers=[('Retry-After', str(retry_after))])
             recent_requests.append(now)
         start_time = perf_counter()
+        passages = []
+        if use_documents:
+            if documents is None or inference is None:
+                return respond("422 Unprocessable Entity", {"error": "Document retrieval is disabled"})
+            if len(prompt) > 1200:
+                return respond("400 Bad Request", {"error": "Document question exceeds 1200 characters"})
+            passages = documents.find(prompt)
+            if not passages:
+                return respond("422 Unprocessable Entity", {"error": "No matching document passages"})
+            prompt = retrieval_prompt(prompt, passages)
         call = arithmetic_call(prompt) if use_tools else None
         text = None
         if call is not None:
@@ -169,8 +186,13 @@ def application(backend, inference, token=None, *, max_requests_per_minute=60, c
                 lock.release()
             if source != "model-format-retry":
                 source = "model"
-        return respond("200 OK", {"answer": text, "source": source, "backend": backend,
-                                  "seconds": round(perf_counter()-start_time, 6)})
+        result = {"answer": text, "source": source, "backend": backend,
+                  "seconds": round(perf_counter()-start_time, 6)}
+        if passages:
+            result["source"] = "model-documents" if source == "model" else "model-documents-format-retry"
+            result["passages"] = [{"number": i, "file": p.filename, "part": p.part}
+                                  for i, p in enumerate(passages, 1)]
+        return respond("200 OK", result)
     return app
 
 
@@ -182,7 +204,10 @@ def from_environment():
     manifest = os.getenv("RX_APPROVED_ADAPTER_MANIFEST")
     inference = load_backend(backend, os.getenv("RX_MODEL"), output_tokens, manifest)
     request_limit = int(os.getenv("RX_MAX_REQUESTS_PER_MINUTE", "60"))
-    return application(backend, inference, os.getenv("RX_API_TOKEN"), max_requests_per_minute=request_limit)
+    directory = os.getenv("RX_DOCUMENT_DIR")
+    documents = DocumentIndex.from_directory(directory) if directory else None
+    return application(backend, inference, os.getenv("RX_API_TOKEN"),
+                       max_requests_per_minute=request_limit, documents=documents)
 
 
 def main(argv=None):

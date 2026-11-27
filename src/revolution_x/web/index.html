@@ -4,6 +4,7 @@
 <body><main><header><h1>REVOLUTION-X</h1><span id="backend">Connecting…</span></header>
 <form><label for="prompt">Question · السؤال</label><textarea id="prompt" dir="auto" maxlength="4000" rows="5" required></textarea>
 <label><input id="tools" type="checkbox"> Use verified arithmetic · استخدم أداة الحساب</label>
+<label id="documents-option" hidden><input id="documents" type="checkbox"> Search local documents · ابحث في المستندات المحلية</label>
 <details><summary>Access token · رمز الوصول</summary><input type="password" id="token" autocomplete="off" aria-label="Access token"></details>
-<button>Send · إرسال</button></form><section aria-live="polite"><h2 id="source"></h2><pre dir="auto" id="answer"></pre></section>
+<button>Send · إرسال</button></form><section aria-live="polite"><h2 id="source"></h2><pre dir="auto" id="answer"></pre><ul id="passages" hidden></ul></section>
 </main><script src="/app.js"></script></body></html>
