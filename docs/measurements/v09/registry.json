@@ -1,0 +1,2984 @@
+{
+  "schema": 1,
+  "source_commit_at_collection": "2b0ec2108a8071641456f07a99fed6ccad38a18b",
+  "runs": [
+    {
+      "id": "qwen3-4b-v09-entry-smoke",
+      "training_report": "runtime/adapters/qwen3-4b-v09-entry-smoke/checked-run/experiment-through-000002.json",
+      "training_report_sha256": "3ea057f4cb76e24c3ccb7c4b42748c23e506e1a06f91796ad19424738d8948bd",
+      "config": {
+        "model": "<local>/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/adapters/qwen3-4b-v09-entry-smoke/normalized-data",
+        "mode": "sft",
+        "targets": "attention",
+        "anchor_mode": "prompt",
+        "seed": 808,
+        "updates": 2,
+        "save_every": 2,
+        "accumulate": 1,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "3dd9f2858eefd7d334980d07bef0babffe859dce5a23def526c1ad83962e9064",
+        "validation_sha256": "bd33f94c30c86281dd3cb278a4cc26920675c5b39761ecea5d87b67a104d3201",
+        "source_sha256": "ac3fafa0c877210d267ec94a606a004fb37df69d99a62f0ec1c9c1d4599215db"
+      },
+      "git_commit_at_start": "8a8691d2483368e3eead422adf53254e504b5e32",
+      "last_optimizer_step": 2,
+      "consumed_training_tokens": 76,
+      "trainable_parameters": 327680,
+      "adapter_delta_l2": 0.021639771304025206,
+      "induced_weight_delta_frobenius": 0.09372422474322088,
+      "weights_actually_changed": true,
+      "base_validation_nll": 1.0004046180944763,
+      "final_validation_nll": 0.8496738378837537,
+      "status": "completed",
+      "error": null,
+      "peak_mlx_bytes": 2502590692,
+      "wall_seconds": 7.899023792000662,
+      "min_host_available_bytes": 11513331712,
+      "resource_peaks": {
+        "rss_bytes": 2762358784,
+        "host_swap_used_bytes": 0
+      },
+      "versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "numpy": "2.5.5",
+        "transformers": "5.24.0"
+      },
+      "checkpoints": [
+        {
+          "file": "runtime/adapters/qwen3-4b-v09-entry-smoke/checked-run/step-000002.safetensors",
+          "sha256": "9775990548612ac162d1c2eeffae1262838267b8ace9e420477ca88c4c8e2050",
+          "step": 2,
+          "training_seconds": 3.7565464170002087,
+          "training_sequence_tokens": 76
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "id": "v09-attention-909",
+      "training_report": "runtime/adapters/v09-attention-909/experiment-through-000080.json",
+      "training_report_sha256": "b7488115063f7a391e605b7e2a342488cff5bcaa76c5f1f8eba15f096d89e60c",
+      "config": {
+        "model": "<local>/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v09/reasoning-data",
+        "replay_data": "runtime/v09/replay.jsonl",
+        "mode": "sft",
+        "targets": "attention",
+        "anchor_mode": "prompt",
+        "seed": 909,
+        "updates": 160,
+        "save_every": 80,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "d0a4b7b8a55d21a34bfa483a63082f93752494d3a0464bb2852b97f605fbf32e",
+        "validation_sha256": "189ad66dbc0e89b5b2f244d31e0ee92b18ee2495c2ec6314c552cdc1ae899612",
+        "source_sha256": "ae421c85f54577eeed3f11eec0fa3865389cc3a71081d3f6ab0fb6d700a99676",
+        "replay_sha256": "f0712f33331482b65773467750423f8d660cacf83094c2ad01b054e0eb8e5e5f"
+      },
+      "git_commit_at_start": "3306d598a6cf4c54a2833ba6a18433c6586bfb16",
+      "last_optimizer_step": 80,
+      "consumed_training_tokens": 23954,
+      "trainable_parameters": 327680,
+      "adapter_delta_l2": 0.7539416333280677,
+      "induced_weight_delta_frobenius": 2.032873803107946,
+      "weights_actually_changed": true,
+      "base_validation_nll": 3.4031468211529683,
+      "final_validation_nll": 2.3500915415070525,
+      "status": "checkpointed",
+      "error": null,
+      "peak_mlx_bytes": 3256116590,
+      "wall_seconds": 148.74453725000058,
+      "min_host_available_bytes": 9803038720,
+      "resource_peaks": {
+        "rss_bytes": 2790014976,
+        "host_swap_used_bytes": 0
+      },
+      "versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "numpy": "2.5.5",
+        "transformers": "5.24.0"
+      },
+      "checkpoints": [
+        {
+          "file": "runtime/adapters/v09-attention-909/step-000080.safetensors",
+          "sha256": "56cf347feb5097b86ad2335cfb097b3c776fe6b3eb652c17955437974b041942",
+          "step": 80,
+          "training_seconds": 114.38013637499898,
+          "training_sequence_tokens": 23954,
+          "primary_domains": {
+            "arabic-instruction": {
+              "correct": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "correct": 13,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "correct": 9,
+              "n": 16
+            },
+            "logic": {
+              "correct": 11,
+              "n": 16
+            },
+            "python-code": {
+              "correct": 12,
+              "n": 16
+            }
+          },
+          "retained_domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 0,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 6,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "primary_correct": 71,
+          "primary_n": 96,
+          "retained_correct": 48,
+          "retained_n": 88,
+          "primary_report": "reports/v09/attention-909-000080-development.json",
+          "primary_report_sha256": "cc80e2ac2b1e4a8400bded453b2db2756d83bea4c0671a95b8410e14ccef6b0d",
+          "primary_budget_exhausted": 2
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "id": "v09-reason-909",
+      "training_report": "runtime/adapters/v09-reason-909/experiment-through-000160.json",
+      "training_report_sha256": "8a0b37b30f32b8da05c529a3b25b1a4d0f208212920e5167ad095aa40ae9d370",
+      "config": {
+        "model": "<local>/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v09/reasoning-data",
+        "mode": "sft",
+        "targets": "all",
+        "anchor_mode": "prompt",
+        "seed": 909,
+        "updates": 160,
+        "save_every": 80,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "d0a4b7b8a55d21a34bfa483a63082f93752494d3a0464bb2852b97f605fbf32e",
+        "validation_sha256": "189ad66dbc0e89b5b2f244d31e0ee92b18ee2495c2ec6314c552cdc1ae899612",
+        "source_sha256": "ac3fafa0c877210d267ec94a606a004fb37df69d99a62f0ec1c9c1d4599215db"
+      },
+      "git_commit_at_start": "36fc546a5c2a834ec4140ef8915cc047f1a9acdb",
+      "last_optimizer_step": 160,
+      "consumed_training_tokens": 36811,
+      "trainable_parameters": 1835008,
+      "adapter_delta_l2": 1.5419973760774857,
+      "induced_weight_delta_frobenius": 4.410962501600963,
+      "weights_actually_changed": true,
+      "base_validation_nll": 3.4031468211529683,
+      "final_validation_nll": 1.1157092991959854,
+      "status": "completed",
+      "error": null,
+      "peak_mlx_bytes": 3310950328,
+      "wall_seconds": 236.783659834,
+      "min_host_available_bytes": 9620717568,
+      "resource_peaks": {
+        "rss_bytes": 2825093120,
+        "host_swap_used_bytes": 0
+      },
+      "versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "numpy": "2.5.5",
+        "transformers": "5.24.0"
+      },
+      "checkpoints": [
+        {
+          "file": "runtime/adapters/v09-reason-909/step-000080.safetensors",
+          "sha256": "59e81d6451a36a8e5c2a8f1ba1af8e2d743a73d41ba0e90f809de3316ca7b62a",
+          "step": 80,
+          "training_seconds": 103.68944266699691,
+          "training_sequence_tokens": 18626,
+          "primary_domains": {
+            "arabic-instruction": {
+              "correct": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "correct": 8,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 8,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "correct": 11,
+              "n": 16
+            },
+            "logic": {
+              "correct": 3,
+              "n": 16
+            },
+            "python-code": {
+              "correct": 16,
+              "n": 16
+            }
+          },
+          "retained_domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 4,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 0,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 5,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "primary_correct": 56,
+          "primary_n": 96,
+          "retained_correct": 41,
+          "retained_n": 88,
+          "primary_report": "reports/v09/reason-909-000080-development.json",
+          "primary_report_sha256": "d3cdeffa1403728483d6f13c01178f7d5887d2030f0231c334fe6df1a96f9782",
+          "primary_budget_exhausted": 1
+        },
+        {
+          "file": "runtime/adapters/v09-reason-909/step-000160.safetensors",
+          "sha256": "44044170db9cc4290332738bbdc17ccb0741a3756fcf0d20271cba6edf4b3e72",
+          "step": 160,
+          "training_seconds": 202.16969799999788,
+          "training_sequence_tokens": 36811,
+          "primary_domains": {
+            "arabic-instruction": {
+              "correct": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "correct": 11,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 4,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "correct": 10,
+              "n": 16
+            },
+            "logic": {
+              "correct": 6,
+              "n": 16
+            },
+            "python-code": {
+              "correct": 12,
+              "n": 16
+            }
+          },
+          "retained_domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 4,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 0,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 5,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "primary_correct": 53,
+          "primary_n": 96,
+          "retained_correct": 41,
+          "retained_n": 88,
+          "primary_report": "reports/v09/reason-909-000160-development.json",
+          "primary_report_sha256": "99e722e8710d6f0616ead83fb6fa989da7cf1eb298f5c4e39ba52455e2c199e6",
+          "primary_budget_exhausted": 0
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "id": "v09-replay-909",
+      "training_report": "runtime/adapters/v09-replay-909/experiment-through-000080.json",
+      "training_report_sha256": "da808b771169c623170abeceb302df8a66daaf8fab6912495dbed9e8f2976e72",
+      "config": {
+        "model": "<local>/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v09/reasoning-data",
+        "replay_data": "runtime/v09/replay.jsonl",
+        "mode": "sft",
+        "targets": "all",
+        "anchor_mode": "prompt",
+        "seed": 909,
+        "updates": 160,
+        "save_every": 80,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "d0a4b7b8a55d21a34bfa483a63082f93752494d3a0464bb2852b97f605fbf32e",
+        "validation_sha256": "189ad66dbc0e89b5b2f244d31e0ee92b18ee2495c2ec6314c552cdc1ae899612",
+        "source_sha256": "ae421c85f54577eeed3f11eec0fa3865389cc3a71081d3f6ab0fb6d700a99676",
+        "replay_sha256": "f0712f33331482b65773467750423f8d660cacf83094c2ad01b054e0eb8e5e5f"
+      },
+      "git_commit_at_start": "84560fa7623cb9c017365571ed16088537a34989",
+      "last_optimizer_step": 80,
+      "consumed_training_tokens": 23954,
+      "trainable_parameters": 1835008,
+      "adapter_delta_l2": 1.2359762053428738,
+      "induced_weight_delta_frobenius": 3.526987857332829,
+      "weights_actually_changed": true,
+      "base_validation_nll": 3.4031468211529683,
+      "final_validation_nll": 1.5614024572002656,
+      "status": "checkpointed",
+      "error": null,
+      "peak_mlx_bytes": 3313349072,
+      "wall_seconds": 150.63185424999756,
+      "min_host_available_bytes": 9165897728,
+      "resource_peaks": {
+        "rss_bytes": 2803712000,
+        "host_swap_used_bytes": 0
+      },
+      "versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "numpy": "2.5.5",
+        "transformers": "5.24.0"
+      },
+      "checkpoints": [
+        {
+          "file": "runtime/adapters/v09-replay-909/step-000080.safetensors",
+          "sha256": "b7ab6f20241b5f4ff86f9ce57896614e5d2391f38724a5dc4ff23d5aa607377a",
+          "step": 80,
+          "training_seconds": 116.00736491700081,
+          "training_sequence_tokens": 23954,
+          "primary_domains": {
+            "arabic-instruction": {
+              "correct": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "correct": 13,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "correct": 9,
+              "n": 16
+            },
+            "logic": {
+              "correct": 13,
+              "n": 16
+            },
+            "python-code": {
+              "correct": 16,
+              "n": 16
+            }
+          },
+          "retained_domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 11,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 1,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "primary_correct": 77,
+          "primary_n": 96,
+          "retained_correct": 46,
+          "retained_n": 88,
+          "primary_report": "reports/v09/replay-909-000080-development.json",
+          "primary_report_sha256": "d83987665fa779a44f687d8637cdb7ba0427e61874be0212067454c8d901703d",
+          "primary_budget_exhausted": 0
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "id": "v09-sft-909",
+      "training_report": "runtime/adapters/v09-sft-909/experiment-through-000160.json",
+      "training_report_sha256": "8f858ad1f15c7b4f03c67dbb17cfa3b9c62578cf219309fd41a6e277338507b4",
+      "config": {
+        "model": "<local>/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v09/context-data-v2",
+        "mode": "sft",
+        "targets": "all",
+        "anchor_mode": "prompt",
+        "seed": 909,
+        "updates": 160,
+        "save_every": 80,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "d59a02ff2b2a19e8d7a70536c1aaa5b85691924bf2f87aa3f0723931848bffb7",
+        "validation_sha256": "189ad66dbc0e89b5b2f244d31e0ee92b18ee2495c2ec6314c552cdc1ae899612",
+        "source_sha256": "ac3fafa0c877210d267ec94a606a004fb37df69d99a62f0ec1c9c1d4599215db"
+      },
+      "git_commit_at_start": "0027961caeee13d7a9c350c5c18eeafaf0fb5924",
+      "last_optimizer_step": 160,
+      "consumed_training_tokens": 40000,
+      "trainable_parameters": 1835008,
+      "adapter_delta_l2": 1.539693438783161,
+      "induced_weight_delta_frobenius": 4.495606409269375,
+      "weights_actually_changed": true,
+      "base_validation_nll": 3.4031468211529683,
+      "final_validation_nll": 0.6904479622035516,
+      "status": "completed",
+      "error": null,
+      "peak_mlx_bytes": 3354553986,
+      "wall_seconds": 253.78898754200054,
+      "min_host_available_bytes": 9408413696,
+      "resource_peaks": {
+        "rss_bytes": 2830041088,
+        "host_swap_used_bytes": 0
+      },
+      "versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "numpy": "2.5.5",
+        "transformers": "5.24.0"
+      },
+      "checkpoints": [
+        {
+          "file": "runtime/adapters/v09-sft-909/step-000080.safetensors",
+          "sha256": "1964c350af21541c4d45905fb84c152c98d9965954cfdc7151e797af1756988e",
+          "step": 80,
+          "training_seconds": 112.093238999998,
+          "training_sequence_tokens": 20223,
+          "primary_domains": {
+            "arabic-instruction": {
+              "correct": 11,
+              "n": 16
+            },
+            "arabic-math": {
+              "correct": 10,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 3,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "correct": 9,
+              "n": 16
+            },
+            "logic": {
+              "correct": 13,
+              "n": 16
+            },
+            "python-code": {
+              "correct": 10,
+              "n": 16
+            }
+          },
+          "retained_domains": {
+            "arabic-math": {
+              "correct": 12,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 6,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 5,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "primary_correct": 56,
+          "primary_n": 96,
+          "retained_correct": 40,
+          "retained_n": 88,
+          "primary_report": "reports/v09/sft-909-000080-development.json",
+          "primary_report_sha256": "63fc58cc182bca5af10833b06478d18f141e11227af39de0c5b84dfa2ce4cba6",
+          "primary_budget_exhausted": 2
+        },
+        {
+          "file": "runtime/adapters/v09-sft-909/step-000160.safetensors",
+          "sha256": "ee4e47cb3abd0349d453d9f83aa4b164061b43d3fe5ff15960cd7f68fb82f108",
+          "step": 160,
+          "training_seconds": 219.00982620899958,
+          "training_sequence_tokens": 40000,
+          "primary_domains": {
+            "arabic-instruction": {
+              "correct": 11,
+              "n": 16
+            },
+            "arabic-math": {
+              "correct": 4,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 4,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "correct": 11,
+              "n": 16
+            },
+            "logic": {
+              "correct": 13,
+              "n": 16
+            },
+            "python-code": {
+              "correct": 8,
+              "n": 16
+            }
+          },
+          "retained_domains": {
+            "arabic-math": {
+              "correct": 10,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 4,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 5,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "primary_correct": 51,
+          "primary_n": 96,
+          "retained_correct": 36,
+          "retained_n": 88,
+          "primary_report": "reports/v09/sft-909-000160-development.json",
+          "primary_report_sha256": "1852f85c27c58e410a8cbbcd0527deab972fce56c747c19547e97bb3785ca077",
+          "primary_budget_exhausted": 1
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "id": "v09-sft-910",
+      "training_report": "runtime/adapters/v09-sft-910/experiment-through-000160.json",
+      "training_report_sha256": "403ac7a192ae48df85d79e113524d0abe317aaf39964ff9b6e318d13a09b3ad1",
+      "config": {
+        "model": "<local>/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v09/context-data-v2",
+        "mode": "sft",
+        "targets": "all",
+        "anchor_mode": "prompt",
+        "seed": 910,
+        "updates": 160,
+        "save_every": 80,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "d59a02ff2b2a19e8d7a70536c1aaa5b85691924bf2f87aa3f0723931848bffb7",
+        "validation_sha256": "189ad66dbc0e89b5b2f244d31e0ee92b18ee2495c2ec6314c552cdc1ae899612",
+        "source_sha256": "ac3fafa0c877210d267ec94a606a004fb37df69d99a62f0ec1c9c1d4599215db"
+      },
+      "git_commit_at_start": "b505cc9e3cb8805225342e586ca2cd16380997e1",
+      "last_optimizer_step": 160,
+      "consumed_training_tokens": 39597,
+      "trainable_parameters": 1835008,
+      "adapter_delta_l2": 1.539791768108457,
+      "induced_weight_delta_frobenius": 4.436346409511346,
+      "weights_actually_changed": true,
+      "base_validation_nll": 3.4031468211529683,
+      "final_validation_nll": 0.6827370591656702,
+      "status": "completed",
+      "error": null,
+      "peak_mlx_bytes": 3447072128,
+      "wall_seconds": 252.5641620839997,
+      "min_host_available_bytes": 9589800960,
+      "resource_peaks": {
+        "rss_bytes": 2830794752,
+        "host_swap_used_bytes": 0
+      },
+      "versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "numpy": "2.5.5",
+        "transformers": "5.24.0"
+      },
+      "checkpoints": [
+        {
+          "file": "runtime/adapters/v09-sft-910/step-000080.safetensors",
+          "sha256": "679cbcb782e743ad1d527a20b251e37467004ee2a880ff3ac2c4e21622d2618a",
+          "step": 80,
+          "training_seconds": 111.08775091699863,
+          "training_sequence_tokens": 19646,
+          "primary_domains": {
+            "arabic-instruction": {
+              "correct": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "correct": 10,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 3,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "correct": 10,
+              "n": 16
+            },
+            "logic": {
+              "correct": 13,
+              "n": 16
+            },
+            "python-code": {
+              "correct": 12,
+              "n": 16
+            }
+          },
+          "retained_domains": {
+            "arabic-math": {
+              "correct": 13,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 7,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 6,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "primary_correct": 58,
+          "primary_n": 96,
+          "retained_correct": 43,
+          "retained_n": 88,
+          "primary_report": "reports/v09/sft-910-000080-development.json",
+          "primary_report_sha256": "f747bd7b230fcef433b36ea18b65baf054119c2588d0ab7734ea42769f992f71",
+          "primary_budget_exhausted": 0
+        },
+        {
+          "file": "runtime/adapters/v09-sft-910/step-000160.safetensors",
+          "sha256": "4e428a114e740c2dcc455b24b6b7540c219ce15cb478ee063694f1a0855c32d4",
+          "step": 160,
+          "training_seconds": 217.95311162500002,
+          "training_sequence_tokens": 39597,
+          "primary_domains": {
+            "arabic-instruction": {
+              "correct": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "correct": 6,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 4,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "correct": 11,
+              "n": 16
+            },
+            "logic": {
+              "correct": 13,
+              "n": 16
+            },
+            "python-code": {
+              "correct": 14,
+              "n": 16
+            }
+          },
+          "retained_domains": {
+            "arabic-math": {
+              "correct": 13,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 4,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 6,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "primary_correct": 58,
+          "primary_n": 96,
+          "retained_correct": 40,
+          "retained_n": 88,
+          "primary_report": "reports/v09/sft-910-000160-development.json",
+          "primary_report_sha256": "f2ff758cfb51364873394b780d8f45a47f75e66cb62f517c3572f363389c8546",
+          "primary_budget_exhausted": 0
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "id": "v09-sign-909",
+      "training_report": "runtime/adapters/v09-sign-909/experiment-through-000080.json",
+      "training_report_sha256": "08635c2300cbadd21060c61c0f26d5f15b4238ab8fc00a62bcc63505ceb37b03",
+      "config": {
+        "model": "<local>/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v09/sign-balanced-data",
+        "replay_data": "runtime/v09/replay.jsonl",
+        "mode": "sft",
+        "targets": "all",
+        "anchor_mode": "prompt",
+        "seed": 909,
+        "updates": 160,
+        "save_every": 80,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "4fb92f29d4583cdc14c112e3d043627c7256af323b3f12376a0420345b1271e8",
+        "validation_sha256": "189ad66dbc0e89b5b2f244d31e0ee92b18ee2495c2ec6314c552cdc1ae899612",
+        "source_sha256": "ae421c85f54577eeed3f11eec0fa3865389cc3a71081d3f6ab0fb6d700a99676",
+        "replay_sha256": "f0712f33331482b65773467750423f8d660cacf83094c2ad01b054e0eb8e5e5f"
+      },
+      "git_commit_at_start": "45ae87483823be0b999c129e5a0e949bf20e28b7",
+      "last_optimizer_step": 80,
+      "consumed_training_tokens": 23978,
+      "trainable_parameters": 1835008,
+      "adapter_delta_l2": 1.23979551029766,
+      "induced_weight_delta_frobenius": 3.5347189606457077,
+      "weights_actually_changed": true,
+      "base_validation_nll": 3.4031468211529683,
+      "final_validation_nll": 1.5581479257929949,
+      "status": "checkpointed",
+      "error": null,
+      "peak_mlx_bytes": 3312082914,
+      "wall_seconds": 149.887035249998,
+      "min_host_available_bytes": 9355329536,
+      "resource_peaks": {
+        "rss_bytes": 2800025600,
+        "host_swap_used_bytes": 0
+      },
+      "versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "numpy": "2.5.5",
+        "transformers": "5.24.0"
+      },
+      "checkpoints": [
+        {
+          "file": "runtime/adapters/v09-sign-909/step-000080.safetensors",
+          "sha256": "5df9cfe30392d2bc42a29b8b95867e3e0b1f4e15eea92365b24d0bed28ce9250",
+          "step": 80,
+          "training_seconds": 115.26292641699911,
+          "training_sequence_tokens": 23978,
+          "primary_domains": {
+            "arabic-instruction": {
+              "correct": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "correct": 13,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "correct": 10,
+              "n": 16
+            },
+            "logic": {
+              "correct": 13,
+              "n": 16
+            },
+            "python-code": {
+              "correct": 16,
+              "n": 16
+            }
+          },
+          "retained_domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 12,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 1,
+              "n": 16
+            },
+            "calc": {
+              "correct": 6,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 7,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "primary_correct": 78,
+          "primary_n": 96,
+          "retained_correct": 52,
+          "retained_n": 88,
+          "primary_report": "reports/v09/sign-909-000080-development.json",
+          "primary_report_sha256": "d6aeca44b915532b22f874527435cef058d1a64cdf2144663075f63b7e485a96",
+          "primary_budget_exhausted": 3
+        }
+      ],
+      "promoted": false
+    },
+    {
+      "id": "v09-soft-909",
+      "training_report": "runtime/adapters/v09-soft-909/experiment-through-000080.json",
+      "training_report_sha256": "606c7da6df79db37d757cccaace15685c57687e80e98444807134ffba3882803",
+      "config": {
+        "model": "<local>/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+        "data": "runtime/v09/sign-balanced-data",
+        "replay_data": "runtime/v09/replay.jsonl",
+        "mode": "sft",
+        "targets": "all",
+        "anchor_mode": "prompt",
+        "seed": 909,
+        "updates": 160,
+        "save_every": 80,
+        "accumulate": 2,
+        "layers": 4,
+        "rank": 8,
+        "scale": 8.0,
+        "lr": 1e-05,
+        "clip": 1.0,
+        "preserve": 0.2,
+        "beta": 0.1,
+        "curriculum": false,
+        "data_sha256": "4fb92f29d4583cdc14c112e3d043627c7256af323b3f12376a0420345b1271e8",
+        "validation_sha256": "189ad66dbc0e89b5b2f244d31e0ee92b18ee2495c2ec6314c552cdc1ae899612",
+        "source_sha256": "32d3bf79e542bfcfdc455fe3e21ae5ab88a65ef0c2bfefb63ee8f37be2fafb19",
+        "replay_sha256": "f0712f33331482b65773467750423f8d660cacf83094c2ad01b054e0eb8e5e5f",
+        "preservation_helper_sha256": "93e5769187706e095179ca9f432924dea313ac9f55b87d8f67092553b79675cd"
+      },
+      "git_commit_at_start": "d577d27bb807080744f9e141203cf7fe3a4c72ca",
+      "last_optimizer_step": 80,
+      "consumed_training_tokens": 23978,
+      "trainable_parameters": 1835008,
+      "adapter_delta_l2": 1.1637790105916517,
+      "induced_weight_delta_frobenius": 3.4792509324563254,
+      "weights_actually_changed": true,
+      "base_validation_nll": 3.4031468211529683,
+      "final_validation_nll": 1.5446115163065965,
+      "status": "checkpointed",
+      "error": null,
+      "peak_mlx_bytes": 4430524085,
+      "wall_seconds": 156.09484054099812,
+      "min_host_available_bytes": 9190146048,
+      "resource_peaks": {
+        "rss_bytes": 2797535232,
+        "host_swap_used_bytes": 0
+      },
+      "versions": {
+        "mlx": "0.32.4",
+        "mlx-lm": "0.32.2",
+        "numpy": "2.5.5",
+        "transformers": "5.24.0"
+      },
+      "checkpoints": [
+        {
+          "file": "runtime/adapters/v09-soft-909/step-000080.safetensors",
+          "sha256": "61d2f57f9e0b9d11fbb54d8f56236822c8f472a5f42d97b1acaa325e5858d9da",
+          "step": 80,
+          "training_seconds": 121.44718170799752,
+          "training_sequence_tokens": 23978,
+          "primary_domains": {
+            "arabic-instruction": {
+              "correct": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "correct": 11,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 16,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "correct": 11,
+              "n": 16
+            },
+            "logic": {
+              "correct": 13,
+              "n": 16
+            },
+            "python-code": {
+              "correct": 16,
+              "n": 16
+            }
+          },
+          "retained_domains": {
+            "arabic-math": {
+              "correct": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "correct": 14,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "correct": 3,
+              "n": 16
+            },
+            "calc": {
+              "correct": 0,
+              "n": 6
+            },
+            "logic": {
+              "correct": 0,
+              "n": 15
+            },
+            "direct": {
+              "correct": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "correct": 6,
+              "n": 8
+            },
+            "python-code": {
+              "correct": 3,
+              "n": 4
+            }
+          },
+          "primary_correct": 77,
+          "primary_n": 96,
+          "retained_correct": 49,
+          "retained_n": 88,
+          "primary_report": "reports/v09/soft-909-000080-development.json",
+          "primary_report_sha256": "3a269e5df3d30e6f66136963665c8ee7443272d8eb2124ee8378b15b5161d253",
+          "primary_budget_exhausted": 4
+        }
+      ],
+      "promoted": false
+    }
+  ],
+  "measurements": {
+    "attention-909-000080-development.json": {
+      "sha256": "cc80e2ac2b1e4a8400bded453b2db2756d83bea4c0671a95b8410e14ccef6b0d"
+    },
+    "attention-909-000080-regression.json": {
+      "sha256": "e6eb79f199440e9a63336aa584d20cbc4d488f80528570b6fe6b996057fe896d"
+    },
+    "attention-decision.json": {
+      "sha256": "36a5bfb8bd0f25fcb394fdb5f39df8c3104e1c233c6f5ed0b7288f974fcd1ed4"
+    },
+    "base-development-scored.json": {
+      "sha256": "48d1d3ead6834f7dbdd8d49f0176933535e3a95b44ef91ea9c75bd3ef78cfe6c"
+    },
+    "base-development.json": {
+      "sha256": "09113074e199df4fdace292a0df9f09078bfa1533aef6e720166eb32648a7dfe"
+    },
+    "code-scoring-audit.json": {
+      "sha256": "fbc14f3778424127f2e6ee246bdf8cdebba717ed97437d1941156f4f9ec50cc2"
+    },
+    "cuda-admission-check.json": {
+      "sha256": "39351f6fcbc71c213e35a1761c6a83557b1406633b9209ad63e2602df814e68c"
+    },
+    "data-contract.json": {
+      "sha256": "3cc7418f86d235e80284d05a1c0f73d35893bdced80eebab5672852a56718736"
+    },
+    "engineering-failures.json": {
+      "sha256": "4cb8f6b4e9fe1cb1bbc390717984425f7514244089b2ff3afb5bf720af43538c"
+    },
+    "entry-smoke.json": {
+      "sha256": "0f478991bef62152565202ffab9eedbd14b753dcb9877d854450345b5ec585dd"
+    },
+    "first-sft-decision.json": {
+      "sha256": "8a78fcedfc40805eaf5b141c8fad7faa755b3ae2dd1d872ac8e8654a3a157507"
+    },
+    "language-row-audit.json": {
+      "sha256": "90819db815a9ba94424b5eb0d3bd96fad771d10d7ee1a39dc83d3159a4141f95"
+    },
+    "metal-verification.json": {
+      "sha256": "21bf4a09439f6e2461dc29a0a13a9795a5d46f17eee8db7a837f55e76ac34a9b"
+    },
+    "native-float32.json": {
+      "sha256": "bd5f69fcb935faaeec36c63b5fba96365cfc87a5465914d152fe6d97627021aa"
+    },
+    "os-observations.json": {
+      "sha256": "0ba2d188591e2e0f26d32062e18e253eed5571aa4d27f7b5986c493c376c1f5f"
+    },
+    "os-sandbox-acceptance.json": {
+      "sha256": "88dc975cdb893c0f4de4bc02d48ef835cf42e08fb77c14bbe6ad76dd20570458"
+    },
+    "os-sandbox-controls.json": {
+      "sha256": "c79a50f98de5d31c2534c88bbaeb70e3901c75a58ea7514b15fdc48dcd7847cd"
+    },
+    "os-sandbox-probe.json": {
+      "sha256": "9c660d75b15b2ea4719ce713a74557725b26ca8ca3d2e86356a80196f18feb24"
+    },
+    "peft-loader-compatibility.json": {
+      "sha256": "e027900a0f93209f6b947c53c424b7b83d644e819c14c5472c18a9fb98c4f4ac"
+    },
+    "posthoc-format-audit.json": {
+      "sha256": "9c0097a5524f03ae4d000a9ca6c02184490a388274927e27751723667fcf1ae0"
+    },
+    "precision-throughput.json": {
+      "sha256": "d1d92a9fc3f09c5951b365d34d82b50274f85e49fb4d014835a3cb0d7badcd18"
+    },
+    "preservation-verification.json": {
+      "sha256": "fad4ff32dd0638ffb790f373314a3c9d50efefda247d936b91d1d9b4d42a075d"
+    },
+    "public-base.json": {
+      "sha256": "e5af45ed0cde8dcd0c8a102394d63bbdd3ff15af7633a2890d8fcf088666acd1"
+    },
+    "public-descriptive-statistics.json": {
+      "sha256": "fcfa8722d99f822fb92960057e148e4cdfb46019e5dc039cd96e7726698ccd8a"
+    },
+    "public-nine.json": {
+      "sha256": "20876ef6cf93d52385f855db4e1b3270a070e16facaa46eb5b66e838faca164f"
+    },
+    "public-suite-manifest.json": {
+      "sha256": "e3435739c1200086e74de514a1634f474c0b72a2a41c3df5c5e014fad8f8b8a3"
+    },
+    "reason-909-000080-development.json": {
+      "sha256": "d3cdeffa1403728483d6f13c01178f7d5887d2030f0231c334fe6df1a96f9782"
+    },
+    "reason-909-000080-regression.json": {
+      "sha256": "db124750eef3781c1e027dfad916c0f9564103296ec81a095313ef8ed24c9601"
+    },
+    "reason-909-000160-development.json": {
+      "sha256": "99e722e8710d6f0616ead83fb6fa989da7cf1eb298f5c4e39ba52455e2c199e6"
+    },
+    "reason-909-000160-regression.json": {
+      "sha256": "7da3347cc0bdc09e8385415c941d48e64da066c25698ad7928e6c610b90e8137"
+    },
+    "reasoning-decision.json": {
+      "sha256": "ca2fa290add34aed7eb04ad9e8d9a1500a8dbef5bd9808037226e4ff25c36b16"
+    },
+    "replay-909-000080-development.json": {
+      "sha256": "d83987665fa779a44f687d8637cdb7ba0427e61874be0212067454c8d901703d"
+    },
+    "replay-909-000080-regression.json": {
+      "sha256": "6401433ef1a11a06d0c7fc070c0b5a971eb3c87951b78b15da3f2b6f0f12af63"
+    },
+    "replay-base-qualification.json": {
+      "sha256": "b4957a156a887f20c6be6ac23630446a31483f1523e67909d3b4127a080ddc39"
+    },
+    "replay-decision.json": {
+      "sha256": "f10a6605398be670e70433a4cb380bebb3eb9563b0b34b65483e43337bb2aa43"
+    },
+    "replay-qualification-decision.json": {
+      "sha256": "912f36feec0419c5d35a416c16a2c8951fe787ddb23f91f09ae8f45ce470649e"
+    },
+    "replay-teacher-qualification.json": {
+      "sha256": "94c4e9ddaa7d95f6db94083c73a8181a74b81154377bc408f22daa130c41f078"
+    },
+    "scratch-full-test.json": {
+      "sha256": "5969246f547ded8f3b25d8b35740f368b47fcc55ef2e978641d01c764a061037"
+    },
+    "scratch-scale-paired.json": {
+      "sha256": "c36c0407b734bba2249f32d6eab9be041045c47bf50d6c3fb6f89f6696bf46dd"
+    },
+    "scratch-scale.json": {
+      "sha256": "154e9efa886c20c29bd9b435a919b9fa47eb2cbea3e6ca6ea12408744da0caa9"
+    },
+    "scratch.json": {
+      "sha256": "92b5749247eda8d0ffbf9425f2681dee069b5b5c6a46dc1a28558a8ef92a8709"
+    },
+    "selection.json": {
+      "sha256": "30acf86c6d19dea863f8b01b94c0073c20d721ced641d669b2d2c2c9fd6862d2"
+    },
+    "sft-909-000080-development.json": {
+      "sha256": "63fc58cc182bca5af10833b06478d18f141e11227af39de0c5b84dfa2ce4cba6"
+    },
+    "sft-909-000080-regression.json": {
+      "sha256": "25958473445bfc6209a9e6754d6290a858e382d39cb6cefee7f229feb16bd04e"
+    },
+    "sft-909-000160-development.json": {
+      "sha256": "1852f85c27c58e410a8cbbcd0527deab972fce56c747c19547e97bb3785ca077"
+    },
+    "sft-909-000160-regression.json": {
+      "sha256": "5e41d4d61c19e51ab25109665c47ba1bcb5d497d9fdd48db141726b296397c8e"
+    },
+    "sft-910-000080-development.json": {
+      "sha256": "f747bd7b230fcef433b36ea18b65baf054119c2588d0ab7734ea42769f992f71"
+    },
+    "sft-910-000080-regression.json": {
+      "sha256": "ecc7d80f608d30be668a1f32cbd3a16ae84238b2e967911527081104b90f9303"
+    },
+    "sft-910-000160-development.json": {
+      "sha256": "f2ff758cfb51364873394b780d8f45a47f75e66cb62f517c3572f363389c8546"
+    },
+    "sft-910-000160-regression.json": {
+      "sha256": "8f5400b0e4d9b1cfb26e2945df1ec1033f51945d9e752e75b1801e4a72edb6ce"
+    },
+    "sign-909-000080-development.json": {
+      "sha256": "d6aeca44b915532b22f874527435cef058d1a64cdf2144663075f63b7e485a96"
+    },
+    "sign-909-000080-regression.json": {
+      "sha256": "f183e574011527b2f8c2879a103ca0f9b93589688f08ff8fbefac8ba6a70e425"
+    },
+    "sign-decision.json": {
+      "sha256": "d8ed1c5adb9b929a03bede0f2d935e37d7264090723ad07e1b0b7c3f30f5d5ed"
+    },
+    "soft-909-000080-development.json": {
+      "sha256": "3a269e5df3d30e6f66136963665c8ee7443272d8eb2124ee8378b15b5161d253"
+    },
+    "soft-909-000080-regression.json": {
+      "sha256": "5326d55abb3a6af028f9807c122a0907b04d108aec8f45ea3c3461e31093be43"
+    },
+    "soft-decision.json": {
+      "sha256": "ae8a5613f2a415f1669d757dda597e0df2efe1a5f397dbed31efe3b43087385d"
+    },
+    "tokenization-audit.json": {
+      "sha256": "d65e48ddcb3d34874aa3cd02c801c53bbbf41e9d7c979492a48fc593fc2d54d9"
+    },
+    "training-data-audit.json": {
+      "sha256": "886d7e7ad8c37646d746d3e2be3687de3eec78c87507cee561661113ffb047c0"
+    },
+    "wheel-real-model-http.json": {
+      "sha256": "ac93c59e8d10d09ccdaa9cc3563cfb5216b5f163ad639087789f854789aa3d74"
+    },
+    "wheel-verification.json": {
+      "sha256": "a2a90051b7252e59d3b32fe8d4aa41c678bd95d5588252f22bca8a786e42802a"
+    }
+  },
+  "selected_data": {
+    "accepted": 5516,
+    "rejected": 683,
+    "domains": {
+      "math-en": 3000,
+      "arabic-math": 736,
+      "code-trace": 736,
+      "python-code": 304,
+      "arabic-instruction": 184,
+      "logic": 183,
+      "iraqi-comprehension": 345,
+      "calc": 14,
+      "direct": 14
+    },
+    "splits": {
+      "train": 4107,
+      "validation": 79,
+      "development": 267,
+      "confirmation": 534,
+      "final_locked": 529
+    },
+    "languages": {
+      "en": 3384,
+      "ar": 2132
+    },
+    "rejection_reasons": {
+      "reference_verification_failed": 213,
+      "token_budget": 4,
+      "exact_duplicate_or_exposed_prompt": 466
+    },
+    "deduplication": "NFKC exact, word-fourgram Jaccard >= 0.88, explicit group split isolation",
+    "semantic_limit": "No embedding or human semantic deduplication has been performed.",
+    "version": "v09.2",
+    "sources": {
+      "authored": {
+        "license": "MIT",
+        "url": "local-authored-v08",
+        "verification": "deterministic oracles and authored labels; native-speaker review pending"
+      },
+      "gsm8k": {
+        "license": "MIT",
+        "url": "https://github.com/openai/grade-school-math",
+        "verification": "arithmetic annotations and final result cross-check; prose not independently proven"
+      },
+      "mbpp": {
+        "license": "CC-BY-4.0",
+        "url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+        "attribution": "Austin et al., Program Synthesis with Large Language Models, Google Research",
+        "verification": "reference assertions in isolated restricted Python worker"
+      }
+    },
+    "source_sha256": {
+      "runtime/v07-corpora/gsm8k-train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+    },
+    "files": {
+      "train.json": "aa7b4d9a1f10680b19de36d53fe66e16bd05fc36062cf81cb9f4d4d2f13d6e2a",
+      "train.jsonl": "6f4a3e16c5bfe19d7b97c3c6152f250bd1213983b6a20aa300aa7334e36331ac",
+      "validation.json": "ceea5735837ded6b59ac4c5cc90001a5363ecf3c2caaaa0d3d29bd3c47535b0d",
+      "valid.jsonl": "189ad66dbc0e89b5b2f244d31e0ee92b18ee2495c2ec6314c552cdc1ae899612",
+      "development.json": "340d4a1ea5efb9f639ace0a8bfc9b7576cf20bf6cbd3daef532d72b382b4a657",
+      "confirmation.json": "83f4ee9c4bc832d2f4489ac8d49845860a840c0b33ce52e453ddb5993dce4d50",
+      "final_locked.json": "d9eb3460b3741361335c9cf612eb8e3c0bc9535ef8b4f7143cf0607839c546ea"
+    },
+    "split_domains": {
+      "train": {
+        "math-en": 3000,
+        "arabic-math": 320,
+        "code-trace": 320,
+        "python-code": 92,
+        "arabic-instruction": 80,
+        "logic": 80,
+        "iraqi-comprehension": 187,
+        "calc": 14,
+        "direct": 14
+      },
+      "validation": {
+        "arabic-math": 16,
+        "code-trace": 16,
+        "python-code": 12,
+        "arabic-instruction": 4,
+        "logic": 4,
+        "iraqi-comprehension": 27
+      },
+      "development": {
+        "arabic-math": 80,
+        "code-trace": 80,
+        "python-code": 40,
+        "arabic-instruction": 20,
+        "logic": 20,
+        "iraqi-comprehension": 27
+      },
+      "confirmation": {
+        "arabic-math": 160,
+        "code-trace": 160,
+        "python-code": 80,
+        "arabic-instruction": 40,
+        "logic": 40,
+        "iraqi-comprehension": 54
+      },
+      "final_locked": {
+        "arabic-math": 160,
+        "code-trace": 160,
+        "python-code": 80,
+        "arabic-instruction": 40,
+        "logic": 39,
+        "iraqi-comprehension": 50
+      }
+    },
+    "semantic_screening": "Canonical oracle task+parameters and protected prompt hashes. General embedding semantic deduplication is not implemented.",
+    "limitations": "Synthetic templates are not independent skills. Math/code training uses different expressions from held-out compositions; validation/development/confirmation share held-out expression families with new parameterized scenarios. Contextual dialect transfer shares lexemes across scenarios. Groups encode scenario/template clusters, not proof of general semantic independence. No human language review.",
+    "human_review": false
+  },
+  "selection": {
+    "comparisons": [
+      {
+        "report": "reports/v09/attention-909-000080-development.json",
+        "checkpoint_sha256": "56cf347feb5097b86ad2335cfb097b3c776fe6b3eb652c17955437974b041942",
+        "primary": {
+          "n": 96,
+          "groups": 28,
+          "gain": -0.03125,
+          "grouped_ci95": [
+            -0.14018691588785046,
+            0.08411214953271028
+          ],
+          "domains": {
+            "arabic-instruction": {
+              "base": 10,
+              "candidate": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "base": 11,
+              "candidate": 13,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 16,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "base": 9,
+              "candidate": 9,
+              "n": 16
+            },
+            "logic": {
+              "base": 13,
+              "candidate": 11,
+              "n": 16
+            },
+            "python-code": {
+              "base": 16,
+              "candidate": 12,
+              "n": 16
+            }
+          },
+          "lost_cases": [
+            "v09-development-arabic-math-equation-2-1-2",
+            "v09-development-iraqi-comprehension-lexeme-12-0",
+            "v09-development-iraqi-comprehension-lexeme-17-0",
+            "v09-development-logic-ordering-2-12",
+            "v09-development-logic-ordering-2-14",
+            "v09-development-python-code-program-2-3-1",
+            "v09-development-python-code-program-2-3-3",
+            "v09-development-python-code-program-2-3-5",
+            "v09-development-python-code-program-2-3-7"
+          ],
+          "gained_cases": [
+            "v09-development-arabic-math-equation-2-2-1",
+            "v09-development-arabic-math-equation-2-0-2",
+            "v09-development-arabic-math-equation-2-3-2",
+            "v09-development-code-trace-trace-2-2-3",
+            "v09-development-iraqi-comprehension-lexeme-0-0",
+            "v09-development-iraqi-comprehension-lexeme-10-0"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "regression": {
+          "n": 88,
+          "groups": 29,
+          "gain": 0.0,
+          "grouped_ci95": [
+            -0.034482758620689655,
+            0.03260869565217391
+          ],
+          "domains": {
+            "arabic-math": {
+              "base": 16,
+              "candidate": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 16,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "base": 0,
+              "candidate": 0,
+              "n": 16
+            },
+            "calc": {
+              "base": 0,
+              "candidate": 0,
+              "n": 6
+            },
+            "logic": {
+              "base": 0,
+              "candidate": 0,
+              "n": 15
+            },
+            "direct": {
+              "base": 7,
+              "candidate": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "base": 7,
+              "candidate": 6,
+              "n": 8
+            },
+            "python-code": {
+              "base": 3,
+              "candidate": 3,
+              "n": 4
+            }
+          },
+          "lost_cases": [
+            "development-dialect-3"
+          ],
+          "gained_cases": [
+            "development-scenario-012-trace"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "passes_development": false
+      },
+      {
+        "report": "reports/v09/reason-909-000080-development.json",
+        "checkpoint_sha256": "59e81d6451a36a8e5c2a8f1ba1af8e2d743a73d41ba0e90f809de3316ca7b62a",
+        "primary": {
+          "n": 96,
+          "groups": 28,
+          "gain": -0.1875,
+          "grouped_ci95": [
+            -0.3698630136986301,
+            0.0
+          ],
+          "domains": {
+            "arabic-instruction": {
+              "base": 10,
+              "candidate": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "base": 11,
+              "candidate": 8,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 8,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "base": 9,
+              "candidate": 11,
+              "n": 16
+            },
+            "logic": {
+              "base": 13,
+              "candidate": 3,
+              "n": 16
+            },
+            "python-code": {
+              "base": 16,
+              "candidate": 16,
+              "n": 16
+            }
+          },
+          "lost_cases": [
+            "v09-development-arabic-math-equation-2-2-0",
+            "v09-development-arabic-math-equation-2-0-1",
+            "v09-development-arabic-math-equation-2-3-1",
+            "v09-development-arabic-math-equation-2-1-2",
+            "v09-development-arabic-math-equation-2-2-2",
+            "v09-development-arabic-math-equation-2-1-3",
+            "v09-development-code-trace-trace-2-2-0",
+            "v09-development-code-trace-trace-2-3-0",
+            "v09-development-code-trace-trace-2-2-1",
+            "v09-development-code-trace-trace-2-3-1",
+            "v09-development-code-trace-trace-2-2-2",
+            "v09-development-code-trace-trace-2-3-2",
+            "v09-development-code-trace-trace-2-3-3",
+            "v09-development-iraqi-comprehension-lexeme-17-0",
+            "v09-development-logic-ordering-2-1",
+            "v09-development-logic-ordering-2-3",
+            "v09-development-logic-ordering-2-4",
+            "v09-development-logic-ordering-2-6",
+            "v09-development-logic-ordering-2-8",
+            "v09-development-logic-ordering-2-9",
+            "v09-development-logic-ordering-2-10",
+            "v09-development-logic-ordering-2-12",
+            "v09-development-logic-ordering-2-14",
+            "v09-development-logic-ordering-2-15"
+          ],
+          "gained_cases": [
+            "v09-development-arabic-math-equation-2-1-0",
+            "v09-development-arabic-math-equation-2-2-1",
+            "v09-development-arabic-math-equation-2-0-2",
+            "v09-development-iraqi-comprehension-lexeme-0-0",
+            "v09-development-iraqi-comprehension-lexeme-16-0",
+            "v09-development-iraqi-comprehension-lexeme-7-0"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "regression": {
+          "n": 88,
+          "groups": 29,
+          "gain": -0.07954545454545454,
+          "grouped_ci95": [
+            -0.2898550724637681,
+            0.09523809523809523
+          ],
+          "domains": {
+            "arabic-math": {
+              "base": 16,
+              "candidate": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 4,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "base": 0,
+              "candidate": 0,
+              "n": 16
+            },
+            "calc": {
+              "base": 0,
+              "candidate": 6,
+              "n": 6
+            },
+            "logic": {
+              "base": 0,
+              "candidate": 0,
+              "n": 15
+            },
+            "direct": {
+              "base": 7,
+              "candidate": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "base": 7,
+              "candidate": 5,
+              "n": 8
+            },
+            "python-code": {
+              "base": 3,
+              "candidate": 3,
+              "n": 4
+            }
+          },
+          "lost_cases": [
+            "development-scenario-000-trace",
+            "development-scenario-001-trace",
+            "development-scenario-002-trace",
+            "development-scenario-003-trace",
+            "development-scenario-005-trace",
+            "development-scenario-006-trace",
+            "development-scenario-007-trace",
+            "development-scenario-008-trace",
+            "development-scenario-011-trace",
+            "development-scenario-013-trace",
+            "development-scenario-014-trace",
+            "development-dialect-2",
+            "development-dialect-6"
+          ],
+          "gained_cases": [
+            "development-scenario-000-route",
+            "development-scenario-004-route",
+            "development-scenario-006-route",
+            "development-scenario-008-route",
+            "development-scenario-012-route",
+            "development-scenario-014-route"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "passes_development": false
+      },
+      {
+        "report": "reports/v09/reason-909-000160-development.json",
+        "checkpoint_sha256": "44044170db9cc4290332738bbdc17ccb0741a3756fcf0d20271cba6edf4b3e72",
+        "primary": {
+          "n": 96,
+          "groups": 28,
+          "gain": -0.21875,
+          "grouped_ci95": [
+            -0.3860759493670886,
+            -0.045454545454545456
+          ],
+          "domains": {
+            "arabic-instruction": {
+              "base": 10,
+              "candidate": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "base": 11,
+              "candidate": 11,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 4,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "base": 9,
+              "candidate": 10,
+              "n": 16
+            },
+            "logic": {
+              "base": 13,
+              "candidate": 6,
+              "n": 16
+            },
+            "python-code": {
+              "base": 16,
+              "candidate": 12,
+              "n": 16
+            }
+          },
+          "lost_cases": [
+            "v09-development-arabic-math-equation-2-3-0",
+            "v09-development-arabic-math-equation-2-1-2",
+            "v09-development-arabic-math-equation-2-1-3",
+            "v09-development-code-trace-trace-2-0-0",
+            "v09-development-code-trace-trace-2-2-0",
+            "v09-development-code-trace-trace-2-3-0",
+            "v09-development-code-trace-trace-2-0-1",
+            "v09-development-code-trace-trace-2-2-1",
+            "v09-development-code-trace-trace-2-3-1",
+            "v09-development-code-trace-trace-2-0-2",
+            "v09-development-code-trace-trace-2-2-2",
+            "v09-development-code-trace-trace-2-3-2",
+            "v09-development-code-trace-trace-2-0-3",
+            "v09-development-code-trace-trace-2-3-3",
+            "v09-development-iraqi-comprehension-lexeme-12-0",
+            "v09-development-logic-ordering-2-1",
+            "v09-development-logic-ordering-2-3",
+            "v09-development-logic-ordering-2-4",
+            "v09-development-logic-ordering-2-6",
+            "v09-development-logic-ordering-2-12",
+            "v09-development-logic-ordering-2-14",
+            "v09-development-logic-ordering-2-15",
+            "v09-development-python-code-program-2-3-1",
+            "v09-development-python-code-program-2-3-3",
+            "v09-development-python-code-program-2-3-5",
+            "v09-development-python-code-program-2-3-7"
+          ],
+          "gained_cases": [
+            "v09-development-arabic-math-equation-2-1-0",
+            "v09-development-arabic-math-equation-2-2-1",
+            "v09-development-arabic-math-equation-2-0-2",
+            "v09-development-iraqi-comprehension-lexeme-0-0",
+            "v09-development-iraqi-comprehension-lexeme-16-0"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "regression": {
+          "n": 88,
+          "groups": 29,
+          "gain": -0.07954545454545454,
+          "grouped_ci95": [
+            -0.2898550724637681,
+            0.09523809523809523
+          ],
+          "domains": {
+            "arabic-math": {
+              "base": 16,
+              "candidate": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 4,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "base": 0,
+              "candidate": 0,
+              "n": 16
+            },
+            "calc": {
+              "base": 0,
+              "candidate": 6,
+              "n": 6
+            },
+            "logic": {
+              "base": 0,
+              "candidate": 0,
+              "n": 15
+            },
+            "direct": {
+              "base": 7,
+              "candidate": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "base": 7,
+              "candidate": 5,
+              "n": 8
+            },
+            "python-code": {
+              "base": 3,
+              "candidate": 3,
+              "n": 4
+            }
+          },
+          "lost_cases": [
+            "development-scenario-000-trace",
+            "development-scenario-001-trace",
+            "development-scenario-002-trace",
+            "development-scenario-003-trace",
+            "development-scenario-005-trace",
+            "development-scenario-006-trace",
+            "development-scenario-007-trace",
+            "development-scenario-008-trace",
+            "development-scenario-011-trace",
+            "development-scenario-013-trace",
+            "development-scenario-014-trace",
+            "development-dialect-2",
+            "development-dialect-6"
+          ],
+          "gained_cases": [
+            "development-scenario-000-route",
+            "development-scenario-004-route",
+            "development-scenario-006-route",
+            "development-scenario-008-route",
+            "development-scenario-012-route",
+            "development-scenario-014-route"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "passes_development": false
+      },
+      {
+        "report": "reports/v09/replay-909-000080-development.json",
+        "checkpoint_sha256": "b7ab6f20241b5f4ff86f9ce57896614e5d2391f38724a5dc4ff23d5aa607377a",
+        "primary": {
+          "n": 96,
+          "groups": 28,
+          "gain": 0.03125,
+          "grouped_ci95": [
+            -0.030612244897959183,
+            0.1038961038961039
+          ],
+          "domains": {
+            "arabic-instruction": {
+              "base": 10,
+              "candidate": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "base": 11,
+              "candidate": 13,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 16,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "base": 9,
+              "candidate": 9,
+              "n": 16
+            },
+            "logic": {
+              "base": 13,
+              "candidate": 13,
+              "n": 16
+            },
+            "python-code": {
+              "base": 16,
+              "candidate": 16,
+              "n": 16
+            }
+          },
+          "lost_cases": [
+            "v09-development-arabic-math-equation-2-1-2",
+            "v09-development-arabic-math-equation-2-1-3",
+            "v09-development-iraqi-comprehension-lexeme-12-0",
+            "v09-development-iraqi-comprehension-lexeme-17-0"
+          ],
+          "gained_cases": [
+            "v09-development-arabic-math-equation-2-1-0",
+            "v09-development-arabic-math-equation-2-2-1",
+            "v09-development-arabic-math-equation-2-0-2",
+            "v09-development-arabic-math-equation-2-3-3",
+            "v09-development-code-trace-trace-2-2-3",
+            "v09-development-iraqi-comprehension-lexeme-0-0",
+            "v09-development-iraqi-comprehension-lexeme-16-0"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "regression": {
+          "n": 88,
+          "groups": 29,
+          "gain": -0.022727272727272728,
+          "grouped_ci95": [
+            -0.12037037037037036,
+            0.039473684210526314
+          ],
+          "domains": {
+            "arabic-math": {
+              "base": 16,
+              "candidate": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 11,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "base": 0,
+              "candidate": 1,
+              "n": 16
+            },
+            "calc": {
+              "base": 0,
+              "candidate": 1,
+              "n": 6
+            },
+            "logic": {
+              "base": 0,
+              "candidate": 0,
+              "n": 15
+            },
+            "direct": {
+              "base": 7,
+              "candidate": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "base": 7,
+              "candidate": 7,
+              "n": 8
+            },
+            "python-code": {
+              "base": 3,
+              "candidate": 3,
+              "n": 4
+            }
+          },
+          "lost_cases": [
+            "development-scenario-001-trace",
+            "development-scenario-006-trace",
+            "development-scenario-007-trace",
+            "development-scenario-011-trace"
+          ],
+          "gained_cases": [
+            "development-scenario-000-route",
+            "development-scenario-002-instruction"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "passes_development": false
+      },
+      {
+        "report": "reports/v09/sft-909-000080-development.json",
+        "checkpoint_sha256": "1964c350af21541c4d45905fb84c152c98d9965954cfdc7151e797af1756988e",
+        "primary": {
+          "n": 96,
+          "groups": 28,
+          "gain": -0.1875,
+          "grouped_ci95": [
+            -0.4050632911392405,
+            -0.02830188679245283
+          ],
+          "domains": {
+            "arabic-instruction": {
+              "base": 10,
+              "candidate": 11,
+              "n": 16
+            },
+            "arabic-math": {
+              "base": 11,
+              "candidate": 10,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 3,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "base": 9,
+              "candidate": 9,
+              "n": 16
+            },
+            "logic": {
+              "base": 13,
+              "candidate": 13,
+              "n": 16
+            },
+            "python-code": {
+              "base": 16,
+              "candidate": 10,
+              "n": 16
+            }
+          },
+          "lost_cases": [
+            "v09-development-arabic-math-equation-2-2-0",
+            "v09-development-arabic-math-equation-2-3-0",
+            "v09-development-arabic-math-equation-2-1-1",
+            "v09-development-arabic-math-equation-2-3-1",
+            "v09-development-arabic-math-equation-2-1-3",
+            "v09-development-code-trace-trace-2-0-0",
+            "v09-development-code-trace-trace-2-2-0",
+            "v09-development-code-trace-trace-2-3-0",
+            "v09-development-code-trace-trace-2-0-1",
+            "v09-development-code-trace-trace-2-2-1",
+            "v09-development-code-trace-trace-2-3-1",
+            "v09-development-code-trace-trace-2-0-2",
+            "v09-development-code-trace-trace-2-1-2",
+            "v09-development-code-trace-trace-2-2-2",
+            "v09-development-code-trace-trace-2-3-2",
+            "v09-development-code-trace-trace-2-0-3",
+            "v09-development-code-trace-trace-2-3-3",
+            "v09-development-iraqi-comprehension-lexeme-12-0",
+            "v09-development-iraqi-comprehension-lexeme-17-0",
+            "v09-development-python-code-program-2-3-0",
+            "v09-development-python-code-program-2-3-1",
+            "v09-development-python-code-program-2-3-3",
+            "v09-development-python-code-program-2-3-4",
+            "v09-development-python-code-program-2-3-5",
+            "v09-development-python-code-program-2-3-7"
+          ],
+          "gained_cases": [
+            "v09-development-arabic-instruction-structure-2-0",
+            "v09-development-arabic-math-equation-2-1-0",
+            "v09-development-arabic-math-equation-2-0-2",
+            "v09-development-arabic-math-equation-2-3-2",
+            "v09-development-arabic-math-equation-2-3-3",
+            "v09-development-iraqi-comprehension-lexeme-0-0",
+            "v09-development-iraqi-comprehension-lexeme-16-0"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "regression": {
+          "n": 88,
+          "groups": 29,
+          "gain": -0.09090909090909091,
+          "grouped_ci95": [
+            -0.3088235294117647,
+            0.0898876404494382
+          ],
+          "domains": {
+            "arabic-math": {
+              "base": 16,
+              "candidate": 12,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 6,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "base": 0,
+              "candidate": 1,
+              "n": 16
+            },
+            "calc": {
+              "base": 0,
+              "candidate": 6,
+              "n": 6
+            },
+            "logic": {
+              "base": 0,
+              "candidate": 0,
+              "n": 15
+            },
+            "direct": {
+              "base": 7,
+              "candidate": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "base": 7,
+              "candidate": 5,
+              "n": 8
+            },
+            "python-code": {
+              "base": 3,
+              "candidate": 3,
+              "n": 4
+            }
+          },
+          "lost_cases": [
+            "development-scenario-000-trace",
+            "development-scenario-001-math",
+            "development-scenario-001-trace",
+            "development-scenario-002-trace",
+            "development-scenario-003-trace",
+            "development-scenario-005-trace",
+            "development-scenario-006-math",
+            "development-scenario-007-trace",
+            "development-scenario-008-trace",
+            "development-scenario-011-math",
+            "development-scenario-011-trace",
+            "development-scenario-013-trace",
+            "development-scenario-014-math",
+            "development-dialect-2",
+            "development-dialect-6"
+          ],
+          "gained_cases": [
+            "development-scenario-000-route",
+            "development-scenario-002-instruction",
+            "development-scenario-004-route",
+            "development-scenario-006-route",
+            "development-scenario-008-route",
+            "development-scenario-012-route",
+            "development-scenario-014-route"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "passes_development": false
+      },
+      {
+        "report": "reports/v09/sft-909-000160-development.json",
+        "checkpoint_sha256": "ee4e47cb3abd0349d453d9f83aa4b164061b43d3fe5ff15960cd7f68fb82f108",
+        "primary": {
+          "n": 96,
+          "groups": 28,
+          "gain": -0.23958333333333334,
+          "grouped_ci95": [
+            -0.4936708860759494,
+            -0.05042016806722689
+          ],
+          "domains": {
+            "arabic-instruction": {
+              "base": 10,
+              "candidate": 11,
+              "n": 16
+            },
+            "arabic-math": {
+              "base": 11,
+              "candidate": 4,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 4,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "base": 9,
+              "candidate": 11,
+              "n": 16
+            },
+            "logic": {
+              "base": 13,
+              "candidate": 13,
+              "n": 16
+            },
+            "python-code": {
+              "base": 16,
+              "candidate": 8,
+              "n": 16
+            }
+          },
+          "lost_cases": [
+            "v09-development-arabic-math-equation-2-0-0",
+            "v09-development-arabic-math-equation-2-3-0",
+            "v09-development-arabic-math-equation-2-0-1",
+            "v09-development-arabic-math-equation-2-1-1",
+            "v09-development-arabic-math-equation-2-3-1",
+            "v09-development-arabic-math-equation-2-1-2",
+            "v09-development-arabic-math-equation-2-2-2",
+            "v09-development-arabic-math-equation-2-0-3",
+            "v09-development-arabic-math-equation-2-1-3",
+            "v09-development-code-trace-trace-2-0-0",
+            "v09-development-code-trace-trace-2-2-0",
+            "v09-development-code-trace-trace-2-3-0",
+            "v09-development-code-trace-trace-2-0-1",
+            "v09-development-code-trace-trace-2-2-1",
+            "v09-development-code-trace-trace-2-3-1",
+            "v09-development-code-trace-trace-2-0-2",
+            "v09-development-code-trace-trace-2-2-2",
+            "v09-development-code-trace-trace-2-3-2",
+            "v09-development-code-trace-trace-2-0-3",
+            "v09-development-code-trace-trace-2-3-3",
+            "v09-development-iraqi-comprehension-lexeme-12-0",
+            "v09-development-iraqi-comprehension-lexeme-17-0",
+            "v09-development-python-code-program-2-3-0",
+            "v09-development-python-code-program-2-3-1",
+            "v09-development-python-code-program-2-3-2",
+            "v09-development-python-code-program-2-3-3",
+            "v09-development-python-code-program-2-3-4",
+            "v09-development-python-code-program-2-3-5",
+            "v09-development-python-code-program-2-3-6",
+            "v09-development-python-code-program-2-3-7"
+          ],
+          "gained_cases": [
+            "v09-development-arabic-instruction-structure-2-0",
+            "v09-development-arabic-math-equation-2-1-0",
+            "v09-development-arabic-math-equation-2-3-2",
+            "v09-development-iraqi-comprehension-lexeme-0-0",
+            "v09-development-iraqi-comprehension-lexeme-16-0",
+            "v09-development-iraqi-comprehension-lexeme-5-0",
+            "v09-development-iraqi-comprehension-lexeme-7-0"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "regression": {
+          "n": 88,
+          "groups": 29,
+          "gain": -0.13636363636363635,
+          "grouped_ci95": [
+            -0.373134328358209,
+            0.05825242718446602
+          ],
+          "domains": {
+            "arabic-math": {
+              "base": 16,
+              "candidate": 10,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 4,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "base": 0,
+              "candidate": 1,
+              "n": 16
+            },
+            "calc": {
+              "base": 0,
+              "candidate": 6,
+              "n": 6
+            },
+            "logic": {
+              "base": 0,
+              "candidate": 0,
+              "n": 15
+            },
+            "direct": {
+              "base": 7,
+              "candidate": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "base": 7,
+              "candidate": 5,
+              "n": 8
+            },
+            "python-code": {
+              "base": 3,
+              "candidate": 3,
+              "n": 4
+            }
+          },
+          "lost_cases": [
+            "development-scenario-000-trace",
+            "development-scenario-001-math",
+            "development-scenario-001-trace",
+            "development-scenario-002-trace",
+            "development-scenario-003-trace",
+            "development-scenario-004-math",
+            "development-scenario-005-trace",
+            "development-scenario-006-math",
+            "development-scenario-007-trace",
+            "development-scenario-008-trace",
+            "development-scenario-009-trace",
+            "development-scenario-010-math",
+            "development-scenario-011-math",
+            "development-scenario-011-trace",
+            "development-scenario-013-trace",
+            "development-scenario-014-math",
+            "development-scenario-014-trace",
+            "development-dialect-2",
+            "development-dialect-6"
+          ],
+          "gained_cases": [
+            "development-scenario-000-route",
+            "development-scenario-002-instruction",
+            "development-scenario-004-route",
+            "development-scenario-006-route",
+            "development-scenario-008-route",
+            "development-scenario-012-route",
+            "development-scenario-014-route"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "passes_development": false
+      },
+      {
+        "report": "reports/v09/sft-910-000080-development.json",
+        "checkpoint_sha256": "679cbcb782e743ad1d527a20b251e37467004ee2a880ff3ac2c4e21622d2618a",
+        "primary": {
+          "n": 96,
+          "groups": 28,
+          "gain": -0.16666666666666666,
+          "grouped_ci95": [
+            -0.35135135135135137,
+            -0.03424657534246575
+          ],
+          "domains": {
+            "arabic-instruction": {
+              "base": 10,
+              "candidate": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "base": 11,
+              "candidate": 10,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 3,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "base": 9,
+              "candidate": 10,
+              "n": 16
+            },
+            "logic": {
+              "base": 13,
+              "candidate": 13,
+              "n": 16
+            },
+            "python-code": {
+              "base": 16,
+              "candidate": 12,
+              "n": 16
+            }
+          },
+          "lost_cases": [
+            "v09-development-arabic-math-equation-2-2-0",
+            "v09-development-arabic-math-equation-2-3-0",
+            "v09-development-arabic-math-equation-2-3-1",
+            "v09-development-code-trace-trace-2-0-0",
+            "v09-development-code-trace-trace-2-2-0",
+            "v09-development-code-trace-trace-2-3-0",
+            "v09-development-code-trace-trace-2-0-1",
+            "v09-development-code-trace-trace-2-2-1",
+            "v09-development-code-trace-trace-2-3-1",
+            "v09-development-code-trace-trace-2-0-2",
+            "v09-development-code-trace-trace-2-1-2",
+            "v09-development-code-trace-trace-2-2-2",
+            "v09-development-code-trace-trace-2-3-2",
+            "v09-development-code-trace-trace-2-0-3",
+            "v09-development-code-trace-trace-2-3-3",
+            "v09-development-iraqi-comprehension-lexeme-12-0",
+            "v09-development-python-code-program-2-3-0",
+            "v09-development-python-code-program-2-3-1",
+            "v09-development-python-code-program-2-3-3",
+            "v09-development-python-code-program-2-3-5"
+          ],
+          "gained_cases": [
+            "v09-development-arabic-math-equation-2-2-1",
+            "v09-development-arabic-math-equation-2-3-3",
+            "v09-development-iraqi-comprehension-lexeme-16-0",
+            "v09-development-iraqi-comprehension-lexeme-5-0"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "regression": {
+          "n": 88,
+          "groups": 29,
+          "gain": -0.056818181818181816,
+          "grouped_ci95": [
+            -0.25806451612903225,
+            0.11650485436893204
+          ],
+          "domains": {
+            "arabic-math": {
+              "base": 16,
+              "candidate": 13,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 7,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "base": 0,
+              "candidate": 1,
+              "n": 16
+            },
+            "calc": {
+              "base": 0,
+              "candidate": 6,
+              "n": 6
+            },
+            "logic": {
+              "base": 0,
+              "candidate": 0,
+              "n": 15
+            },
+            "direct": {
+              "base": 7,
+              "candidate": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "base": 7,
+              "candidate": 6,
+              "n": 8
+            },
+            "python-code": {
+              "base": 3,
+              "candidate": 3,
+              "n": 4
+            }
+          },
+          "lost_cases": [
+            "development-scenario-000-trace",
+            "development-scenario-001-math",
+            "development-scenario-001-trace",
+            "development-scenario-002-trace",
+            "development-scenario-003-trace",
+            "development-scenario-005-trace",
+            "development-scenario-006-math",
+            "development-scenario-007-trace",
+            "development-scenario-008-trace",
+            "development-scenario-011-math",
+            "development-scenario-013-trace",
+            "development-dialect-6"
+          ],
+          "gained_cases": [
+            "development-scenario-000-route",
+            "development-scenario-002-instruction",
+            "development-scenario-004-route",
+            "development-scenario-006-route",
+            "development-scenario-008-route",
+            "development-scenario-012-route",
+            "development-scenario-014-route"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "passes_development": false
+      },
+      {
+        "report": "reports/v09/sft-910-000160-development.json",
+        "checkpoint_sha256": "4e428a114e740c2dcc455b24b6b7540c219ce15cb478ee063694f1a0855c32d4",
+        "primary": {
+          "n": 96,
+          "groups": 28,
+          "gain": -0.16666666666666666,
+          "grouped_ci95": [
+            -0.3557692307692308,
+            -0.02912621359223301
+          ],
+          "domains": {
+            "arabic-instruction": {
+              "base": 10,
+              "candidate": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "base": 11,
+              "candidate": 6,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 4,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "base": 9,
+              "candidate": 11,
+              "n": 16
+            },
+            "logic": {
+              "base": 13,
+              "candidate": 13,
+              "n": 16
+            },
+            "python-code": {
+              "base": 16,
+              "candidate": 14,
+              "n": 16
+            }
+          },
+          "lost_cases": [
+            "v09-development-arabic-instruction-structure-2-8",
+            "v09-development-arabic-math-equation-2-0-0",
+            "v09-development-arabic-math-equation-2-2-0",
+            "v09-development-arabic-math-equation-2-3-0",
+            "v09-development-arabic-math-equation-2-0-1",
+            "v09-development-arabic-math-equation-2-3-1",
+            "v09-development-arabic-math-equation-2-1-2",
+            "v09-development-arabic-math-equation-2-0-3",
+            "v09-development-arabic-math-equation-2-1-3",
+            "v09-development-code-trace-trace-2-0-0",
+            "v09-development-code-trace-trace-2-2-0",
+            "v09-development-code-trace-trace-2-3-0",
+            "v09-development-code-trace-trace-2-0-1",
+            "v09-development-code-trace-trace-2-2-1",
+            "v09-development-code-trace-trace-2-3-1",
+            "v09-development-code-trace-trace-2-0-2",
+            "v09-development-code-trace-trace-2-2-2",
+            "v09-development-code-trace-trace-2-3-2",
+            "v09-development-code-trace-trace-2-0-3",
+            "v09-development-code-trace-trace-2-3-3",
+            "v09-development-iraqi-comprehension-lexeme-12-0",
+            "v09-development-iraqi-comprehension-lexeme-17-0",
+            "v09-development-python-code-program-2-3-1",
+            "v09-development-python-code-program-2-3-3"
+          ],
+          "gained_cases": [
+            "v09-development-arabic-instruction-structure-2-0",
+            "v09-development-arabic-math-equation-2-1-0",
+            "v09-development-arabic-math-equation-2-2-1",
+            "v09-development-arabic-math-equation-2-3-2",
+            "v09-development-iraqi-comprehension-lexeme-0-0",
+            "v09-development-iraqi-comprehension-lexeme-16-0",
+            "v09-development-iraqi-comprehension-lexeme-5-0",
+            "v09-development-iraqi-comprehension-lexeme-7-0"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "regression": {
+          "n": 88,
+          "groups": 29,
+          "gain": -0.09090909090909091,
+          "grouped_ci95": [
+            -0.3088235294117647,
+            0.09345794392523364
+          ],
+          "domains": {
+            "arabic-math": {
+              "base": 16,
+              "candidate": 13,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 4,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "base": 0,
+              "candidate": 1,
+              "n": 16
+            },
+            "calc": {
+              "base": 0,
+              "candidate": 6,
+              "n": 6
+            },
+            "logic": {
+              "base": 0,
+              "candidate": 0,
+              "n": 15
+            },
+            "direct": {
+              "base": 7,
+              "candidate": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "base": 7,
+              "candidate": 6,
+              "n": 8
+            },
+            "python-code": {
+              "base": 3,
+              "candidate": 3,
+              "n": 4
+            }
+          },
+          "lost_cases": [
+            "development-scenario-000-trace",
+            "development-scenario-001-math",
+            "development-scenario-001-trace",
+            "development-scenario-002-trace",
+            "development-scenario-003-trace",
+            "development-scenario-005-trace",
+            "development-scenario-006-math",
+            "development-scenario-007-trace",
+            "development-scenario-008-trace",
+            "development-scenario-009-trace",
+            "development-scenario-011-math",
+            "development-scenario-011-trace",
+            "development-scenario-013-trace",
+            "development-scenario-014-trace",
+            "development-dialect-6"
+          ],
+          "gained_cases": [
+            "development-scenario-000-route",
+            "development-scenario-002-instruction",
+            "development-scenario-004-route",
+            "development-scenario-006-route",
+            "development-scenario-008-route",
+            "development-scenario-012-route",
+            "development-scenario-014-route"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "passes_development": false
+      },
+      {
+        "report": "reports/v09/sign-909-000080-development.json",
+        "checkpoint_sha256": "5df9cfe30392d2bc42a29b8b95867e3e0b1f4e15eea92365b24d0bed28ce9250",
+        "primary": {
+          "n": 96,
+          "groups": 28,
+          "gain": 0.041666666666666664,
+          "grouped_ci95": [
+            0.0,
+            0.10869565217391304
+          ],
+          "domains": {
+            "arabic-instruction": {
+              "base": 10,
+              "candidate": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "base": 11,
+              "candidate": 13,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 16,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "base": 9,
+              "candidate": 10,
+              "n": 16
+            },
+            "logic": {
+              "base": 13,
+              "candidate": 13,
+              "n": 16
+            },
+            "python-code": {
+              "base": 16,
+              "candidate": 16,
+              "n": 16
+            }
+          },
+          "lost_cases": [
+            "v09-development-arabic-math-equation-2-3-1",
+            "v09-development-arabic-math-equation-2-1-2",
+            "v09-development-iraqi-comprehension-lexeme-17-0"
+          ],
+          "gained_cases": [
+            "v09-development-arabic-math-equation-2-1-0",
+            "v09-development-arabic-math-equation-2-2-1",
+            "v09-development-arabic-math-equation-2-0-2",
+            "v09-development-arabic-math-equation-2-3-3",
+            "v09-development-code-trace-trace-2-2-3",
+            "v09-development-iraqi-comprehension-lexeme-0-0",
+            "v09-development-iraqi-comprehension-lexeme-16-0"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "regression": {
+          "n": 88,
+          "groups": 29,
+          "gain": 0.045454545454545456,
+          "grouped_ci95": [
+            -0.078125,
+            0.17708333333333334
+          ],
+          "domains": {
+            "arabic-math": {
+              "base": 16,
+              "candidate": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 12,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "base": 0,
+              "candidate": 1,
+              "n": 16
+            },
+            "calc": {
+              "base": 0,
+              "candidate": 6,
+              "n": 6
+            },
+            "logic": {
+              "base": 0,
+              "candidate": 0,
+              "n": 15
+            },
+            "direct": {
+              "base": 7,
+              "candidate": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "base": 7,
+              "candidate": 7,
+              "n": 8
+            },
+            "python-code": {
+              "base": 3,
+              "candidate": 3,
+              "n": 4
+            }
+          },
+          "lost_cases": [
+            "development-scenario-001-trace",
+            "development-scenario-007-trace",
+            "development-scenario-011-trace"
+          ],
+          "gained_cases": [
+            "development-scenario-000-route",
+            "development-scenario-002-instruction",
+            "development-scenario-004-route",
+            "development-scenario-006-route",
+            "development-scenario-008-route",
+            "development-scenario-012-route",
+            "development-scenario-014-route"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "passes_development": false
+      },
+      {
+        "report": "reports/v09/soft-909-000080-development.json",
+        "checkpoint_sha256": "61d2f57f9e0b9d11fbb54d8f56236822c8f472a5f42d97b1acaa325e5858d9da",
+        "primary": {
+          "n": 96,
+          "groups": 28,
+          "gain": 0.03125,
+          "grouped_ci95": [
+            -0.02127659574468085,
+            0.10227272727272728
+          ],
+          "domains": {
+            "arabic-instruction": {
+              "base": 10,
+              "candidate": 10,
+              "n": 16
+            },
+            "arabic-math": {
+              "base": 11,
+              "candidate": 11,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 16,
+              "n": 16
+            },
+            "iraqi-comprehension": {
+              "base": 9,
+              "candidate": 11,
+              "n": 16
+            },
+            "logic": {
+              "base": 13,
+              "candidate": 13,
+              "n": 16
+            },
+            "python-code": {
+              "base": 16,
+              "candidate": 16,
+              "n": 16
+            }
+          },
+          "lost_cases": [
+            "v09-development-arabic-math-equation-2-0-1",
+            "v09-development-arabic-math-equation-2-3-1",
+            "v09-development-arabic-math-equation-2-1-2",
+            "v09-development-arabic-math-equation-2-1-3",
+            "v09-development-iraqi-comprehension-lexeme-17-0"
+          ],
+          "gained_cases": [
+            "v09-development-arabic-math-equation-2-1-0",
+            "v09-development-arabic-math-equation-2-2-1",
+            "v09-development-arabic-math-equation-2-0-2",
+            "v09-development-arabic-math-equation-2-3-2",
+            "v09-development-code-trace-trace-2-2-3",
+            "v09-development-iraqi-comprehension-lexeme-0-0",
+            "v09-development-iraqi-comprehension-lexeme-16-0",
+            "v09-development-iraqi-comprehension-lexeme-7-0"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "regression": {
+          "n": 88,
+          "groups": 29,
+          "gain": 0.011363636363636364,
+          "grouped_ci95": [
+            -0.06896551724137931,
+            0.08974358974358974
+          ],
+          "domains": {
+            "arabic-math": {
+              "base": 16,
+              "candidate": 16,
+              "n": 16
+            },
+            "code-trace": {
+              "base": 15,
+              "candidate": 14,
+              "n": 16
+            },
+            "arabic-instruction": {
+              "base": 0,
+              "candidate": 3,
+              "n": 16
+            },
+            "calc": {
+              "base": 0,
+              "candidate": 0,
+              "n": 6
+            },
+            "logic": {
+              "base": 0,
+              "candidate": 0,
+              "n": 15
+            },
+            "direct": {
+              "base": 7,
+              "candidate": 7,
+              "n": 7
+            },
+            "iraqi-comprehension": {
+              "base": 7,
+              "candidate": 6,
+              "n": 8
+            },
+            "python-code": {
+              "base": 3,
+              "candidate": 3,
+              "n": 4
+            }
+          },
+          "lost_cases": [
+            "development-scenario-001-trace",
+            "development-scenario-006-trace",
+            "development-dialect-6"
+          ],
+          "gained_cases": [
+            "development-scenario-000-instruction",
+            "development-scenario-002-instruction",
+            "development-scenario-010-instruction",
+            "development-scenario-012-trace"
+          ],
+          "bootstrap_seed": 909,
+          "bootstrap_resamples": 10000
+        },
+        "passes_development": false
+      }
+    ],
+    "chosen": null,
+    "checkpoint_sha256": null,
+    "confirmation_sha256": "83f4ee9c4bc832d2f4489ac8d49845860a840c0b33ce52e453ddb5993dce4d50",
+    "final_locked_sha256": "d9eb3460b3741361335c9cf612eb8e3c0bc9535ef8b4f7143cf0607839c546ea",
+    "promoted": false
+  },
+  "rollback": "safety/pre-v09-caf7fee",
+  "operational_foundation": "Qwen3-4B-Instruct-2507-4bit",
+  "total_optimizer_updates": 802,
+  "limits": [
+    "Adaptive development results do not prove general gains.",
+    "No accepted Qwen adapter unless independent gates pass.",
+    "Iraqi native-speaker review pending.",
+    "No full Linux/CUDA execution.",
+    "No public deployment."
+  ]
+}

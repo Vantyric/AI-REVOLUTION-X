@@ -30,3 +30,12 @@ source review archive excludes pretrained weights, local databases and private
 model paths. Scratch model weights are trained within this project from the
 specified synthetic corpus. The architecture uses established Transformer
 components and depth sharing from prior research.
+
+v0.9 adds public diagnostic slices from [OpenAI HumanEval](https://github.com/openai/human-eval)
+and the [OpenAI PRM800K MATH test split](https://github.com/openai/prm800k), both
+under their included MIT notices. Full upstream files, download URLs, exact
+SHA-256 values and local protocol changes accompany the research evidence.
+MLX-to-PEFT adapter format export retains Qwen's Apache-2.0 attribution; no
+foundation tensor is included. The independent Scratch checkpoints use original
+synthetic addition data under MIT. RMSNorm/RoPE/GQA/SwiGLU and weight tying are
+established methods, not claimed inventions of this project.
