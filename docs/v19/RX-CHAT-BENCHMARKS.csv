@@ -1,0 +1,57 @@
+engine,bank,hits,n,meaning
+runtime/v19/long-1901/512.pt,pilot,0,340,raw exact
+runtime/v19/long-1901/512.pt,old,13,344,raw exact
+runtime/v19/long-1901/512.pt,story,0,240,raw exact
+runtime/v19/long-1901/2560.pt,pilot,0,340,raw exact
+runtime/v19/long-1901/2560.pt,old,55,344,raw exact
+runtime/v19/long-1901/2560.pt,story,0,240,raw exact
+runtime/v19/long-1913/512.pt,pilot,0,340,raw exact
+runtime/v19/long-1913/512.pt,old,11,344,raw exact
+runtime/v19/long-1913/512.pt,story,0,240,raw exact
+runtime/v19/long-1931/512.pt,pilot,0,340,raw exact
+runtime/v19/long-1931/512.pt,old,12,344,raw exact
+runtime/v19/long-1931/512.pt,story,0,240,raw exact
+runtime/v19/extended-1901/5120.pt,pilot,0,340,raw exact
+runtime/v19/extended-1901/5120.pt,old,80,344,raw exact
+runtime/v19/extended-1901/5120.pt,story,0,240,raw exact
+runtime/v19/extended-1913/2560.pt,pilot,0,340,raw exact
+runtime/v19/extended-1913/2560.pt,old,46,344,raw exact
+runtime/v19/extended-1913/2560.pt,story,0,240,raw exact
+runtime/v19/extended-1931/2560.pt,pilot,0,340,raw exact
+runtime/v19/extended-1931/2560.pt,old,60,344,raw exact
+runtime/v19/extended-1931/2560.pt,story,0,240,raw exact
+1901-learned,story,160,240,calculator
+1901-rotated,story,0,240,calculator
+1901-ablated,story,0,240,calculator
+1901-learned,negative,80,160,abstention
+1901-rotated,negative,80,160,abstention
+1901-ablated,negative,160,160,abstention
+1901-learned,v18,160,480,calculator
+1901-rotated,v18,0,480,calculator
+1901-ablated,v18,0,480,calculator
+1913-learned,story,160,240,calculator
+1913-rotated,story,0,240,calculator
+1913-ablated,story,0,240,calculator
+1913-learned,negative,120,160,abstention
+1913-rotated,negative,80,160,abstention
+1913-ablated,negative,160,160,abstention
+1913-learned,v18,160,480,calculator
+1913-rotated,v18,0,480,calculator
+1913-ablated,v18,0,480,calculator
+1931-learned,story,120,240,calculator
+1931-rotated,story,0,240,calculator
+1931-ablated,story,0,240,calculator
+1931-learned,negative,120,160,abstention
+1931-rotated,negative,80,160,abstention
+1931-ablated,negative,160,160,abstention
+1931-learned,v18,160,480,calculator
+1931-rotated,v18,80,480,calculator
+1931-ablated,v18,0,480,calculator
+4routed,story-first60,43,60,offline reference experiment
+4all,story-first60,3,60,offline reference experiment
+9routed,story-first60,60,60,offline reference experiment
+9all,story-first60,50,60,offline reference experiment
+Cognition,code,0,20,DSL or ticket
+Cognition,slot0,0,20,DSL or ticket
+Cognition,slot1,0,20,DSL or ticket
+Cognition,slot2,0,20,DSL or ticket

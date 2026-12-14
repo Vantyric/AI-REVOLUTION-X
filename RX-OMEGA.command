@@ -1,0 +1,5 @@
+#!/bin/zsh
+set -eu
+cd -- "$(dirname -- "$0")"
+export HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 OMP_NUM_THREADS=1
+exec .venv/bin/python -u scripts/rx_v14_runtime.py

@@ -1,0 +1,3901 @@
+{
+  "hypotheses": [
+    [
+      "H1",
+      "Adaptive State Evolution",
+      "d(t)=1+2·I[pmax(t)≤τ]",
+      "continuation",
+      "Reuse intermediate h instead of rerunning the first round. Four losses."
+    ],
+    [
+      "H2",
+      "Knowledge Geometry",
+      "s=exp(−100(1−cos(u,q)))",
+      "discovery.geometry",
+      "Cosine neighbors over features, E or both. Operation ID only."
+    ],
+    [
+      "H3",
+      "Cognitive Compression",
+      "BPB=ΣNLL/(bytes·ln2)",
+      "scale",
+      "Target, byte and time budgets kept separate."
+    ],
+    [
+      "H4",
+      "Reversible Learning",
+      "P′=P−PxxᵀP/(−1+xᵀPx)",
+      "discovery.inverse",
+      "Reverse 32 rank-one updates on a 20D ridge estimator."
+    ],
+    [
+      "H5",
+      "Emergent Operations",
+      "(digit,c′)=f(Ea+Eb,c)",
+      "digits",
+      "Teach local digit transitions and test long compositions."
+    ],
+    [
+      "H6",
+      "Dynamic Intelligence Allocation",
+      "argmaxᵢ zᵀwᵢ−λᵢ",
+      "budget",
+      "Compare learned gain and confidence under shift."
+    ],
+    [
+      "N1",
+      "Shared Sparse Knowledge",
+      "W′=W⊙topk(abs W)",
+      "discovery.sparsity",
+      "Top magnitude versus random masks. Dense kernels still used."
+    ],
+    [
+      "N2",
+      "Semantic Equivalence Reuse",
+      "key(w)=alias.get(w,w)",
+      "binding",
+      "Gloss versus raw surface and rotated entity."
+    ],
+    [
+      "N3",
+      "Parallel Associative Computation",
+      "X=pad(x₁,…,xᵦ)",
+      "parallel",
+      "Compare six batch widths with cancellation."
+    ],
+    [
+      "N4",
+      "Adaptive Knowledge Factorization",
+      "Wᵣ=UᵣΣᵣVᵣᵀ",
+      "student",
+      "Truncated SVD versus small student."
+    ],
+    [
+      "N5",
+      "Evidence-Guided Parallel Reduction",
+      "merge(a,b)=union of max-version ties",
+      "lab.evidence",
+      "Full ties versus lossy reduction. No parallel speed claim."
+    ],
+    [
+      "N6",
+      "Learning Cost Frontier",
+      "max accuracy(t) subject to t≤T",
+      "scale",
+      "Train-only cut at 1.7 seconds versus equal targets."
+    ],
+    [
+      "N7",
+      "Power Extension with Change-point Probes",
+      "y=x+a·max(0,x−t)^p",
+      "discovery.probes",
+      "Piecewise linear recovery versus quadratic failure."
+    ],
+    [
+      "N8",
+      "Periodic Endpoint Aliasing",
+      "miss=I[∀i∈S,yᵢ=0]",
+      "discovery.probes",
+      "Fixed, scattered and adaptive samples on periodic changes."
+    ],
+    [
+      "N9",
+      "Universal Operator",
+      "z=Σᵢ vᵢ·roleᵢ",
+      "digits / binding",
+      "Finite operation transfer. No universal operator claim."
+    ],
+    [
+      "N10",
+      "Cognitive Graph",
+      "F′=unique(adj[F]) minus visited",
+      "lab.routes",
+      "Two-front versus fitted search ordering."
+    ],
+    [
+      "N11",
+      "Evidence Preservation",
+      "R(q)={(i,b) at revision max v}",
+      "lab.evidence",
+      "Retain all tied sources at maximum revision."
+    ],
+    [
+      "N12",
+      "Functional Learning",
+      "L=CEnew+2 KL(old ∥ new)",
+      "grow-functional",
+      "Coefficient 3 instead of 2 and a projection control."
+    ],
+    [
+      "N13",
+      "Compositional Binding",
+      "z=Σ match(q,w)·sign(op)·v",
+      "binding / follow",
+      "Unseen names and verbs with and without definitions."
+    ],
+    [
+      "N14",
+      "Learned Skill-to-Language Bridge",
+      "p(yₜ)=softmax(E·GRU(h,z,y<t))",
+      "binding / copy",
+      "Compare recurrent generation against explicit magnitude slot."
+    ],
+    [
+      "N15",
+      "Knowledge Conservation",
+      "min CE + 3 KL, lost = 0",
+      "grow",
+      "KL reduces losses without attaining zero."
+    ],
+    [
+      "N16",
+      "Progressive Cognitive Expansion",
+      "ΔP = Pbranch − Pparent",
+      "dense / core",
+      "Close added parameter count, unequal compute and priors."
+    ],
+    [
+      "N17",
+      "Dual-State Intelligence",
+      "p(y|z,lang,style)",
+      "copy / concept",
+      "Slot solves limited forms, extra scaffolding required."
+    ],
+    [
+      "N18",
+      "Minimal Sufficient Thinking",
+      "L0 + αLf + .0144d",
+      "discovery.states",
+      "Compare widths for fixed α. Cost proxy only."
+    ],
+    [
+      "N19",
+      "Semantic Binding Invariance",
+      "f(πx) = π f(x)",
+      "binding / follow",
+      "Identity transfer conditional on grammar, ordering fragile."
+    ],
+    [
+      "N20",
+      "Neural Knowledge Consolidation",
+      "W = Ur Σr Vrᵀ",
+      "student",
+      "Rank eight preserves totals. Soft student weaker."
+    ],
+    [
+      "N21",
+      "Marginal Intelligence Allocation",
+      "U = 2p − 1 − λt − μm",
+      "budget",
+      "Learned gain better in distribution. Wrong activations remain."
+    ],
+    [
+      "N22",
+      "Internal Counterfactual Learning",
+      "Δ = f(do(s←−s)) − f(s)",
+      "copy",
+      "Signs and slots controlled. No general causal interpretation."
+    ]
+  ],
+  "systems": [
+    [
+      1,
+      "Elastic Brain",
+      "continuation",
+      "KV opt-in. Adaptive depth lost four successes."
+    ],
+    [
+      2,
+      "Knowledge Shield",
+      "grow / dense",
+      "KL reduces forgetting. No updated generator passed."
+    ],
+    [
+      3,
+      "Error Evolution",
+      "student / diagnosis",
+      "Error oversampling tested. No consistent edge."
+    ],
+    [
+      4,
+      "Neural Language",
+      "binding / track",
+      "Pointer needs explicit matching features."
+    ],
+    [
+      5,
+      "Skill Fusion",
+      "digits",
+      "Predetermined compositions only."
+    ],
+    [
+      6,
+      "Causal Intelligence",
+      "lab / discovery",
+      "Rule interventions and future state probes only."
+    ],
+    [
+      7,
+      "Dual Learning",
+      "core / student",
+      "Isolated gate retains 116 hits on this ledger."
+    ],
+    [
+      8,
+      "Self-Evolution",
+      "interactive",
+      "Consent, synthetic training, local opt-in trial."
+    ],
+    [
+      9,
+      "Hyperspeed",
+      "cached / metal",
+      "Request cache opt-in. FP16 blocked."
+    ],
+    [
+      10,
+      "Infinite Memory",
+      "lab / context",
+      "Bounded evidence. Positional extension failed."
+    ],
+    [
+      11,
+      "World Simulation",
+      "lab / world",
+      "Revisions need observations to correct dynamics."
+    ],
+    [
+      12,
+      "Universal Transfer",
+      "transfer / follow",
+      "Sensitive to paraphrases and role order."
+    ],
+    [
+      13,
+      "Truth Engine",
+      "budget / evidence",
+      "OOD false activation persists."
+    ],
+    [
+      14,
+      "Scientific Discovery",
+      "discovery / laws",
+      "Cubic fit failed quartics."
+    ],
+    [
+      15,
+      "Collective Intelligence",
+      "student / mix9",
+      "Selective paths. No general multi-agent proof."
+    ],
+    [
+      16,
+      "Cognitive Resilience",
+      "follow / transfer",
+      "Embedding masks help new entities."
+    ],
+    [
+      17,
+      "Semantic Compiler",
+      "core / digits",
+      "Two unsigned integers and six operators."
+    ],
+    [
+      18,
+      "Deep Search",
+      "lab / routes",
+      "Search ordering reduced visits, with compute overhead."
+    ],
+    [
+      19,
+      "Active Inquiry",
+      "discovery / probes",
+      "Sampling strategy matters. No free-form inquiry."
+    ],
+    [
+      20,
+      "Curriculum Architect",
+      "student / follow",
+      "Equal steps. Learned curricula at equal time pending."
+    ],
+    [
+      21,
+      "Intelligence Distillation",
+      "student / ref",
+      "Teacher filtering did not beat matched labels."
+    ],
+    [
+      22,
+      "Unified Perception",
+      "lab / vision",
+      "Synthetic glyph transfer weak. Audio pending."
+    ],
+    [
+      23,
+      "Long-Horizon Intelligence",
+      "lab / world",
+      "64-step ring. No open-world planning."
+    ],
+    [
+      24,
+      "Neural Tool Intelligence",
+      "budget / core",
+      "Learned choice in the lab. Live tools stay explicit."
+    ],
+    [
+      25,
+      "Parallel Intelligence",
+      "parallel / loopback",
+      "Width 10 enabled, isolated token state."
+    ],
+    [
+      26,
+      "Hyperperception",
+      "lab / evidence",
+      "Up to 1,000 structured records. No article synthesis."
+    ],
+    [
+      27,
+      "Intelligence Synergy",
+      "mix9 / random9",
+      "Offline 9B coupling. Live Synergy differs."
+    ]
+  ],
+  "source_papers": [
+    [
+      "[2403.08763](https://arxiv.org/abs/2403.08763)",
+      "13 Mar 2024",
+      "Simple and Scalable Strategies to Continually Pre-train Large Language Models",
+      "arXiv nonexclusive",
+      "Replay and schedule controls"
+    ],
+    [
+      "[1606.04671](https://arxiv.org/abs/1606.04671)",
+      "15 Jun 2016",
+      "Progressive Neural Networks",
+      "CC BY 4.0",
+      "Frozen pathways"
+    ],
+    [
+      "[2502.02737](https://arxiv.org/abs/2502.02737)",
+      "04 Feb 2025",
+      "SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model",
+      "CC BY 4.0",
+      "Data quality and scale"
+    ],
+    [
+      "[2305.16264](https://arxiv.org/abs/2305.16264)",
+      "25 May 2023",
+      "Scaling Data-Constrained Language Models",
+      "arXiv nonexclusive",
+      "Exposure counting"
+    ],
+    [
+      "[2305.07759](https://arxiv.org/abs/2305.07759)",
+      "12 May 2023",
+      "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?",
+      "arXiv nonexclusive",
+      "Restricted-language evaluation"
+    ],
+    [
+      "[1807.03819](https://arxiv.org/abs/1807.03819)",
+      "10 Jul 2018",
+      "Universal Transformers",
+      "arXiv nonexclusive",
+      "Recurrent depth"
+    ],
+    [
+      "[2006.08381](https://arxiv.org/abs/2006.08381)",
+      "15 Jun 2020",
+      "DreamCoder: Growing generalizable, interpretable knowledge with wake-sleep Bayesian program learning",
+      "arXiv nonexclusive",
+      "Reusable operations"
+    ],
+    [
+      "[2312.00752](https://arxiv.org/abs/2312.00752)",
+      "01 Dec 2023",
+      "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "CC BY 4.0",
+      "Future state-space control"
+    ],
+    [
+      "[2601.18699](https://arxiv.org/abs/2601.18699)",
+      "26 Jan 2026",
+      "Mechanistic Analysis of Catastrophic Forgetting in Large Language Models During Continual Fine-tuning",
+      "arXiv nonexclusive",
+      "Representation versus behavior"
+    ],
+    [
+      "[2604.19052](https://arxiv.org/abs/2604.19052)",
+      "21 Apr 2026",
+      "Cell-Based Representation of Relational Binding in Language Models",
+      "CC BY 4.0",
+      "Role binding"
+    ],
+    [
+      "[2502.05171](https://arxiv.org/abs/2502.05171)",
+      "07 Feb 2025",
+      "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+      "arXiv nonexclusive",
+      "Additional passes"
+    ],
+    [
+      "[2606.08644](https://arxiv.org/abs/2606.08644)",
+      "07 Jun 2026",
+      "A retrieval conditioned rebinding circuit for dynamic entity tracking in large language models",
+      "CC BY 4.0",
+      "Changing identity links"
+    ],
+    [
+      "[2203.15556](https://arxiv.org/abs/2203.15556)",
+      "2022",
+      "Training Compute-Optimal Large Language Models",
+      "arXiv nonexclusive",
+      "Measure size against data budget"
+    ],
+    [
+      "[1711.00350](https://arxiv.org/abs/1711.00350)",
+      "2017",
+      "Generalization without Systematicity",
+      "arXiv nonexclusive",
+      "Separate template and composition"
+    ],
+    [
+      "[1912.09713](https://arxiv.org/abs/1912.09713)",
+      "2019",
+      "Measuring Compositional Generalization",
+      "arXiv nonexclusive",
+      "Group by construction"
+    ]
+  ],
+  "scope": "2026-12-14, experimental, no promotion",
+  "audit": {
+    "11": {
+      "checked": 8,
+      "fail": [],
+      "zips": {
+        "REVOLUTION-X-v1.1-HANDOVER-20261214.zip": "6a5b04d7ab25cb3da504e5a5757e0d05da134cce5a42cd09a7d70834d95622c5"
+      }
+    },
+    "12": {
+      "checked": 865,
+      "fail": [],
+      "zips": {
+        "REVOLUTION-X-v1.2-RX-CORE-HANDOVER-20261214.zip": "46142556273fda9f9d0ce5bed4a53a350fcded28b37ffae8494cd13f24e9fdbe"
+      }
+    },
+    "13": {
+      "checked": 4542,
+      "fail": [],
+      "zips": {
+        "REVOLUTION-X-v1.3-RX-GENESIS-HANDOVER-20261214.zip": "a280e315646d5db701e2ae9172f0cbc630978eb580c1506c6d3927a1b0301bc3"
+      }
+    },
+    "14": {
+      "checked": 1033,
+      "fail": [],
+      "zips": {
+        "REVOLUTION-X-v1.4-RX-OMEGA-FULL-REPORT-WITH-WEB.zip": "ac406a89b55d273af8dc642cbd36bff26a3fa9a24fbd113b9c082c22de4ed878",
+        "REVOLUTION-X-v1.4-RX-OMEGA-HANDOVER-20261214.zip": "3b5e0ed27ed75fda6e7a42d051903814ce0fbd5722b3d7bed29a2a981ac50332"
+      }
+    },
+    "15": {
+      "checked": 820,
+      "fail": [],
+      "zips": {
+        "REVOLUTION-X-v1.5-RX-CONVERGENCE-HANDOVER-20261214.zip": "2b040bc20b86ed7bc17041e4eaa4511b117f58e4569ef2d28369fde20ace9ba8"
+      }
+    },
+    "16": {
+      "checked": 736,
+      "fail": [],
+      "zips": {
+        "REVOLUTION-X-v1.6-RX-GENESIS-PRIME-HANDOVER-20261214.zip": "c501fd18b9aa1a3cf447c7c57d6d9623b8d003ddf71d01ef0d79a2abee7c0f71"
+      }
+    },
+    "17": {
+      "checked": 652,
+      "fail": [],
+      "zips": {
+        "REVOLUTION-X-v1.7-RX-GENESIS-ASCENSION-HANDOVER-20261214.zip": "4a9b625d60786f2c768da2b2ee0175ad6a946f55c20b26496b1896a28fc23cdc"
+      }
+    },
+    "18": {
+      "checked": 657,
+      "fail": [],
+      "zips": {
+        "REVOLUTION-X-v1.8-RX-GENESIS-EVOLUTION-HANDOVER-20261214.zip": "e13b691926e861aa9909a067330cfb74221664f903fc5087e3afb17941fafd7d"
+      }
+    }
+  },
+  "selected": {
+    "name": "extended-1901",
+    "cfg": [
+      116,
+      176,
+      3,
+      "transformer",
+      256
+    ],
+    "seed": 1901,
+    "loss": "answer",
+    "step": 5120,
+    "params": 1001440,
+    "targets": 10485760,
+    "dev": 0.15337136229660747,
+    "hits": 16,
+    "total": 29,
+    "seconds": 72.01327012500406,
+    "peak": 466092032
+  },
+  "checkpoints": [
+    {
+      "name": "extended-1901",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 5120,
+      "params": 1001440,
+      "targets": 10485760,
+      "dev": 0.15337136229660747,
+      "hits": 16,
+      "total": 29,
+      "seconds": 72.01327012500406,
+      "peak": 466092032
+    },
+    {
+      "name": "extended-1913",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1913,
+      "loss": "answer",
+      "step": 2560,
+      "params": 1001440,
+      "targets": 5242880,
+      "dev": 0.25360874494473484,
+      "hits": 8,
+      "total": 29,
+      "seconds": 57.00049691699678,
+      "peak": 448643072
+    },
+    {
+      "name": "extended-1931",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1931,
+      "loss": "answer",
+      "step": 2560,
+      "params": 1001440,
+      "targets": 5242880,
+      "dev": 0.2804577208830622,
+      "hits": 11,
+      "total": 29,
+      "seconds": 56.9839100829995,
+      "peak": 448888832
+    },
+    {
+      "name": "gru-224-3-256-1901-128-answer",
+      "cfg": [
+        116,
+        224,
+        3,
+        "gru",
+        256
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 32,
+      "params": 933632,
+      "targets": 65536,
+      "dev": 3.293877182335689,
+      "hits": 0,
+      "total": 29,
+      "seconds": 5.179964834002021,
+      "peak": 1324580864
+    },
+    {
+      "name": "gru-224-3-256-1901-128-answer",
+      "cfg": [
+        116,
+        224,
+        3,
+        "gru",
+        256
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 128,
+      "params": 933632,
+      "targets": 262144,
+      "dev": 2.4288214362900833,
+      "hits": 0,
+      "total": 29,
+      "seconds": 15.783449916998507,
+      "peak": 1324580864
+    },
+    {
+      "name": "long-1901",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 32,
+      "params": 1001440,
+      "targets": 65536,
+      "dev": 2.858703383084001,
+      "hits": 0,
+      "total": 29,
+      "seconds": 1.7513487499963958,
+      "peak": 788922368
+    },
+    {
+      "name": "long-1901",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 128,
+      "params": 1001440,
+      "targets": 262144,
+      "dev": 2.5574173845093826,
+      "hits": 0,
+      "total": 29,
+      "seconds": 5.306239582998387,
+      "peak": 788922368
+    },
+    {
+      "name": "long-1901",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 512,
+      "params": 1001440,
+      "targets": 1048576,
+      "dev": 1.5029157996177673,
+      "hits": 0,
+      "total": 29,
+      "seconds": 16.588988083000004,
+      "peak": 788922368
+    },
+    {
+      "name": "long-1901",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 2560,
+      "params": 1001440,
+      "targets": 5242880,
+      "dev": 0.1677013055806787,
+      "hits": 15,
+      "total": 29,
+      "seconds": 73.9743443749976,
+      "peak": 788922368
+    },
+    {
+      "name": "long-1913",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1913,
+      "loss": "answer",
+      "step": 32,
+      "params": 1001440,
+      "targets": 65536,
+      "dev": 2.900654200849862,
+      "hits": 0,
+      "total": 29,
+      "seconds": 1.7113525000022491,
+      "peak": 788922368
+    },
+    {
+      "name": "long-1913",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1913,
+      "loss": "answer",
+      "step": 128,
+      "params": 1001440,
+      "targets": 262144,
+      "dev": 2.597409519655951,
+      "hits": 0,
+      "total": 29,
+      "seconds": 4.961577625006612,
+      "peak": 788922368
+    },
+    {
+      "name": "long-1913",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1913,
+      "loss": "answer",
+      "step": 512,
+      "params": 1001440,
+      "targets": 1048576,
+      "dev": 1.5824856901990956,
+      "hits": 0,
+      "total": 29,
+      "seconds": 15.948921000002883,
+      "peak": 788922368
+    },
+    {
+      "name": "long-1931",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1931,
+      "loss": "answer",
+      "step": 32,
+      "params": 1001440,
+      "targets": 65536,
+      "dev": 2.8767007712660164,
+      "hits": 0,
+      "total": 29,
+      "seconds": 1.6650568330005626,
+      "peak": 788922368
+    },
+    {
+      "name": "long-1931",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1931,
+      "loss": "answer",
+      "step": 128,
+      "params": 1001440,
+      "targets": 262144,
+      "dev": 2.58318855844695,
+      "hits": 0,
+      "total": 29,
+      "seconds": 5.0490737079962855,
+      "peak": 788922368
+    },
+    {
+      "name": "long-1931",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1931,
+      "loss": "answer",
+      "step": 512,
+      "params": 1001440,
+      "targets": 1048576,
+      "dev": 1.5003431932679538,
+      "hits": 0,
+      "total": 29,
+      "seconds": 16.089927082997747,
+      "peak": 788922368
+    },
+    {
+      "name": "shared-176-3-256-1901-128-answer",
+      "cfg": [
+        116,
+        176,
+        3,
+        "shared",
+        256
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 32,
+      "params": 1001440,
+      "targets": 65536,
+      "dev": 2.9296418880594186,
+      "hits": 0,
+      "total": 29,
+      "seconds": 3.228661875000398,
+      "peak": 810975232
+    },
+    {
+      "name": "shared-176-3-256-1901-128-answer",
+      "cfg": [
+        116,
+        176,
+        3,
+        "shared",
+        256
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 128,
+      "params": 1001440,
+      "targets": 262144,
+      "dev": 2.6127847063130347,
+      "hits": 0,
+      "total": 29,
+      "seconds": 9.835375583003042,
+      "peak": 842940416
+    },
+    {
+      "name": "transformer-176-3-256-1901-128-all",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1901,
+      "loss": "all",
+      "step": 32,
+      "params": 1001440,
+      "targets": 65536,
+      "dev": 3.031001485627273,
+      "hits": 0,
+      "total": 29,
+      "seconds": 1.7359425000031479,
+      "peak": 766574592
+    },
+    {
+      "name": "transformer-176-3-256-1901-128-all",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        256
+      ],
+      "seed": 1901,
+      "loss": "all",
+      "step": 128,
+      "params": 1001440,
+      "targets": 262144,
+      "dev": 2.6833763122558594,
+      "hits": 0,
+      "total": 29,
+      "seconds": 5.214405792001344,
+      "peak": 782761984
+    },
+    {
+      "name": "transformer-176-3-512-1901-128-answer",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        512
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 32,
+      "params": 1046496,
+      "targets": 65536,
+      "dev": 2.8920521078438592,
+      "hits": 0,
+      "total": 29,
+      "seconds": 1.9427828339976259,
+      "peak": 842940416
+    },
+    {
+      "name": "transformer-176-3-512-1901-128-answer",
+      "cfg": [
+        116,
+        176,
+        3,
+        "transformer",
+        512
+      ],
+      "seed": 1901,
+      "loss": "answer",
+      "step": 128,
+      "params": 1046496,
+      "targets": 262144,
+      "dev": 2.619762527531591,
+      "hits": 0,
+      "total": 29,
+      "seconds": 6.184793083994009,
+      "peak": 842940416
+    },
+    {
+      "name": "transformer-256-5-256-1901-32-all",
+      "cfg": [
+        116,
+        256,
+        5,
+        "transformer",
+        256
+      ],
+      "seed": 1901,
+      "loss": "all",
+      "step": 32,
+      "params": 3387904,
+      "targets": 65536,
+      "dev": 2.9346030662799705,
+      "hits": 0,
+      "total": 29,
+      "seconds": 3.966680792000261,
+      "peak": 1108508672
+    },
+    {
+      "name": "transformer-304-6-256-1901-32-all",
+      "cfg": [
+        116,
+        304,
+        6,
+        "transformer",
+        256
+      ],
+      "seed": 1901,
+      "loss": "all",
+      "step": 32,
+      "params": 5680544,
+      "targets": 65536,
+      "dev": 2.9992648650859963,
+      "hits": 0,
+      "total": 29,
+      "seconds": 7.538489375001518,
+      "peak": 1210515456
+    },
+    {
+      "name": "transformer-384-7-256-1901-32-all",
+      "cfg": [
+        116,
+        384,
+        7,
+        "transformer",
+        256
+      ],
+      "seed": 1901,
+      "loss": "all",
+      "step": 32,
+      "params": 10497792,
+      "targets": 65536,
+      "dev": 2.8898115240294358,
+      "hits": 0,
+      "total": 29,
+      "seconds": 11.321030374994734,
+      "peak": 1303298048
+    }
+  ],
+  "raw": [
+    {
+      "path": "runtime/v19/long-1901/512.pt",
+      "pilot": 0,
+      "n": 340,
+      "old": 13,
+      "lost": 105,
+      "direct": 26,
+      "story": 0,
+      "seconds": 7.433805916996789
+    },
+    {
+      "path": "runtime/v19/long-1901/2560.pt",
+      "pilot": 0,
+      "n": 340,
+      "old": 55,
+      "lost": 66,
+      "direct": 24,
+      "story": 0,
+      "seconds": 10.161651666996477
+    },
+    {
+      "path": "runtime/v19/long-1913/512.pt",
+      "pilot": 0,
+      "n": 340,
+      "old": 11,
+      "lost": 105,
+      "direct": 26,
+      "story": 0,
+      "seconds": 14.337109165993752
+    },
+    {
+      "path": "runtime/v19/long-1931/512.pt",
+      "pilot": 0,
+      "n": 340,
+      "old": 12,
+      "lost": 104,
+      "direct": 26,
+      "story": 0,
+      "seconds": 13.443749958001717
+    },
+    {
+      "path": "runtime/v19/extended-1901/5120.pt",
+      "pilot": 0,
+      "n": 340,
+      "old": 80,
+      "lost": 50,
+      "direct": 11,
+      "story": 0,
+      "seconds": 8.487266959004046
+    },
+    {
+      "path": "runtime/v19/extended-1913/2560.pt",
+      "pilot": 0,
+      "n": 340,
+      "old": 46,
+      "lost": 75,
+      "direct": 22,
+      "story": 0,
+      "seconds": 9.08874804199877
+    },
+    {
+      "path": "runtime/v19/extended-1931/2560.pt",
+      "pilot": 0,
+      "n": 340,
+      "old": 60,
+      "lost": 61,
+      "direct": 22,
+      "story": 0,
+      "seconds": 8.598136124994198
+    }
+  ],
+  "gate": [
+    {
+      "seed": 1901,
+      "results": [
+        {
+          "group": "story",
+          "mode": "learned",
+          "hits": 160,
+          "n": 240,
+          "calls": 160,
+          "construction_bootstrap95": [
+            0.3333333333333333,
+            1
+          ]
+        },
+        {
+          "group": "story",
+          "mode": "rotated",
+          "hits": 0,
+          "n": 240,
+          "calls": 160,
+          "construction_bootstrap95": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "story",
+          "mode": "ablated",
+          "hits": 0,
+          "n": 240,
+          "calls": 0,
+          "construction_bootstrap95": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "negative",
+          "mode": "learned",
+          "hits": 80,
+          "n": 160,
+          "calls": 80
+        },
+        {
+          "group": "negative",
+          "mode": "rotated",
+          "hits": 80,
+          "n": 160,
+          "calls": 80
+        },
+        {
+          "group": "negative",
+          "mode": "ablated",
+          "hits": 160,
+          "n": 160,
+          "calls": 0
+        },
+        {
+          "group": "old",
+          "mode": "learned",
+          "n": 344,
+          "calls": 144,
+          "no_call": 200
+        },
+        {
+          "group": "old",
+          "mode": "rotated",
+          "n": 344,
+          "calls": 108,
+          "no_call": 236
+        },
+        {
+          "group": "old",
+          "mode": "ablated",
+          "n": 344,
+          "calls": 0,
+          "no_call": 344
+        },
+        {
+          "group": "v18",
+          "mode": "learned",
+          "hits": 160,
+          "n": 480,
+          "calls": 160
+        },
+        {
+          "group": "v18",
+          "mode": "rotated",
+          "hits": 0,
+          "n": 480,
+          "calls": 80
+        },
+        {
+          "group": "v18",
+          "mode": "ablated",
+          "hits": 0,
+          "n": 480,
+          "calls": 0
+        }
+      ]
+    },
+    {
+      "seed": 1913,
+      "results": [
+        {
+          "group": "story",
+          "mode": "learned",
+          "hits": 160,
+          "n": 240,
+          "calls": 160,
+          "construction_bootstrap95": [
+            0.3333333333333333,
+            1
+          ]
+        },
+        {
+          "group": "story",
+          "mode": "rotated",
+          "hits": 0,
+          "n": 240,
+          "calls": 120,
+          "construction_bootstrap95": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "story",
+          "mode": "ablated",
+          "hits": 0,
+          "n": 240,
+          "calls": 0,
+          "construction_bootstrap95": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "negative",
+          "mode": "learned",
+          "hits": 120,
+          "n": 160,
+          "calls": 40
+        },
+        {
+          "group": "negative",
+          "mode": "rotated",
+          "hits": 80,
+          "n": 160,
+          "calls": 80
+        },
+        {
+          "group": "negative",
+          "mode": "ablated",
+          "hits": 160,
+          "n": 160,
+          "calls": 0
+        },
+        {
+          "group": "old",
+          "mode": "learned",
+          "n": 344,
+          "calls": 108,
+          "no_call": 236
+        },
+        {
+          "group": "old",
+          "mode": "rotated",
+          "n": 344,
+          "calls": 108,
+          "no_call": 236
+        },
+        {
+          "group": "old",
+          "mode": "ablated",
+          "n": 344,
+          "calls": 0,
+          "no_call": 344
+        },
+        {
+          "group": "v18",
+          "mode": "learned",
+          "hits": 160,
+          "n": 480,
+          "calls": 160
+        },
+        {
+          "group": "v18",
+          "mode": "rotated",
+          "hits": 0,
+          "n": 480,
+          "calls": 80
+        },
+        {
+          "group": "v18",
+          "mode": "ablated",
+          "hits": 0,
+          "n": 480,
+          "calls": 0
+        }
+      ]
+    },
+    {
+      "seed": 1931,
+      "results": [
+        {
+          "group": "story",
+          "mode": "learned",
+          "hits": 120,
+          "n": 240,
+          "calls": 120,
+          "construction_bootstrap95": [
+            0.16666666666666666,
+            0.8333333333333334
+          ]
+        },
+        {
+          "group": "story",
+          "mode": "rotated",
+          "hits": 0,
+          "n": 240,
+          "calls": 120,
+          "construction_bootstrap95": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "story",
+          "mode": "ablated",
+          "hits": 0,
+          "n": 240,
+          "calls": 0,
+          "construction_bootstrap95": [
+            0,
+            0
+          ]
+        },
+        {
+          "group": "negative",
+          "mode": "learned",
+          "hits": 120,
+          "n": 160,
+          "calls": 40
+        },
+        {
+          "group": "negative",
+          "mode": "rotated",
+          "hits": 80,
+          "n": 160,
+          "calls": 80
+        },
+        {
+          "group": "negative",
+          "mode": "ablated",
+          "hits": 160,
+          "n": 160,
+          "calls": 0
+        },
+        {
+          "group": "old",
+          "mode": "learned",
+          "n": 344,
+          "calls": 108,
+          "no_call": 236
+        },
+        {
+          "group": "old",
+          "mode": "rotated",
+          "n": 344,
+          "calls": 107,
+          "no_call": 237
+        },
+        {
+          "group": "old",
+          "mode": "ablated",
+          "n": 344,
+          "calls": 0,
+          "no_call": 344
+        },
+        {
+          "group": "v18",
+          "mode": "learned",
+          "hits": 160,
+          "n": 480,
+          "calls": 160
+        },
+        {
+          "group": "v18",
+          "mode": "rotated",
+          "hits": 80,
+          "n": 480,
+          "calls": 80
+        },
+        {
+          "group": "v18",
+          "mode": "ablated",
+          "hits": 0,
+          "n": 480,
+          "calls": 0
+        }
+      ]
+    }
+  ],
+  "routed": [
+    {
+      "seed": 1901,
+      "old": 260,
+      "lost": 0,
+      "direct": 0,
+      "baseline": 116
+    },
+    {
+      "seed": 1913,
+      "old": 224,
+      "lost": 0,
+      "direct": 0,
+      "baseline": 116
+    },
+    {
+      "seed": 1931,
+      "old": 224,
+      "lost": 0,
+      "direct": 0,
+      "baseline": 116
+    }
+  ],
+  "bridge": [
+    {
+      "seed": 1901,
+      "params": 118040,
+      "seconds": 1.3911374999952386,
+      "curve": [
+        6.01511287689209,
+        5.724967956542969,
+        5.4094648361206055,
+        5.13746452331543,
+        4.889038562774658,
+        4.493535995483398,
+        4.285405158996582,
+        3.878826141357422,
+        3.7019777297973633,
+        3.3227033615112305,
+        3.1294186115264893,
+        2.928764820098877,
+        2.670991897583008,
+        2.399561882019043,
+        2.1749587059020996,
+        1.9230430126190186,
+        1.7338006496429443,
+        1.51670241355896,
+        1.473830223083496,
+        1.3164385557174683,
+        1.0565710067749023,
+        1.042601227760315,
+        0.9566710591316223,
+        0.9277662038803101,
+        0.8174210786819458,
+        0.698686957359314,
+        0.6522750854492188,
+        0.6124637126922607,
+        0.5166037678718567,
+        0.41992321610450745,
+        0.4619135558605194,
+        0.421588659286499,
+        0.39000239968299866,
+        0.4108172357082367,
+        0.35469484329223633,
+        0.3103179335594177,
+        0.3161228597164154,
+        0.2952515184879303,
+        0.2797369360923767,
+        0.2629724144935608,
+        0.27715009450912476,
+        0.2457015961408615,
+        0.2508689761161804,
+        0.23404183983802795,
+        0.21020354330539703,
+        0.20921342074871063,
+        0.2031426727771759,
+        0.19554713368415833,
+        0.20045971870422363,
+        0.20279370248317719,
+        0.18633583188056946,
+        0.1832757294178009,
+        0.17882059514522552,
+        0.16510097682476044,
+        0.17498533427715302,
+        0.17173434793949127,
+        0.16558469831943512,
+        0.15479373931884766,
+        0.15524591505527496,
+        0.15020543336868286,
+        0.14601731300354004,
+        0.1550566703081131,
+        0.1518685668706894,
+        0.1555471569299698,
+        0.14515142142772675,
+        0.1477499157190323,
+        0.13386552035808563,
+        0.13953150808811188,
+        0.13822409510612488,
+        0.13456319272518158,
+        0.1437496542930603,
+        0.12065762281417847,
+        0.13144253194332123,
+        0.13101114332675934,
+        0.13175609707832336,
+        0.12917716801166534,
+        0.1226363554596901,
+        0.125078946352005,
+        0.12278380244970322,
+        0.12957078218460083,
+        0.12960441410541534,
+        0.12970763444900513,
+        0.1260928511619568,
+        0.12744472920894623,
+        0.1258663833141327,
+        0.12631015479564667,
+        0.12466216087341309,
+        0.12231551855802536,
+        0.11952205002307892,
+        0.12822721898555756,
+        0.12357127666473389,
+        0.11896205693483353,
+        0.11673061549663544,
+        0.1094176396727562,
+        0.1252564787864685,
+        0.11858495324850082,
+        0.11475320905447006,
+        0.1193920373916626,
+        0.1159963309764862,
+        0.11966987699270248,
+        0.11529866605997086,
+        0.11039842665195465,
+        0.10966089367866516,
+        0.10907256603240967,
+        0.10881756991147995,
+        0.10320226848125458,
+        0.10797709226608276,
+        0.10569743067026138,
+        0.10917527228593826,
+        0.10135402530431747,
+        0.09648207575082779,
+        0.10395611077547073,
+        0.10131258517503738,
+        0.09857725352048874,
+        0.10190967470407486,
+        0.0991205945611,
+        0.09710001945495605,
+        0.09681038558483124,
+        0.09482491761445999,
+        0.09802381694316864,
+        0.09398683905601501,
+        0.08838210254907608,
+        0.08526133745908737,
+        0.09301472455263138,
+        0.08385961502790451,
+        0.08445481956005096,
+        0.08938588201999664,
+        0.08647872507572174,
+        0.08755358308553696,
+        0.08574843406677246,
+        0.08950316905975342,
+        0.08798639476299286,
+        0.08222074061632156,
+        0.08255278319120407,
+        0.07718560099601746,
+        0.08354111760854721,
+        0.08330181241035461,
+        0.0802222490310669,
+        0.08247854560613632,
+        0.07574470341205597,
+        0.0762532502412796,
+        0.0796930193901062,
+        0.07454399019479752,
+        0.07464555650949478,
+        0.07355526834726334,
+        0.07715180516242981,
+        0.07421273738145828,
+        0.06838472932577133,
+        0.0686933770775795,
+        0.07398870587348938,
+        0.06699322909116745,
+        0.07231795787811279,
+        0.06790729612112045,
+        0.07124579697847366,
+        0.06738590449094772,
+        0.06551221013069153,
+        0.07151418179273605,
+        0.06592397391796112,
+        0.06113722175359726,
+        0.06297779083251953,
+        0.06215139478445053,
+        0.05296417325735092,
+        0.06612277030944824,
+        0.05806923285126686,
+        0.057001736015081406,
+        0.06042686849832535,
+        0.05351708456873894,
+        0.054555874317884445,
+        0.06569064408540726,
+        0.06453172117471695,
+        0.05858279764652252,
+        0.049879416823387146,
+        0.057638175785541534,
+        0.051176343113183975,
+        0.05285794660449028,
+        0.05814864858984947,
+        0.06042013317346573,
+        0.04656490311026573,
+        0.05427209660410881,
+        0.044880110770463943,
+        0.04501771181821823,
+        0.05342011898756027,
+        0.05872479826211929,
+        0.05515613406896591,
+        0.03989876061677933,
+        0.04661475494503975,
+        0.0485309362411499,
+        0.051108721643686295,
+        0.052826955914497375,
+        0.05247725918889046,
+        0.04261437803506851,
+        0.05568086728453636,
+        0.05181722715497017,
+        0.044115398079156876,
+        0.04950733482837677,
+        0.04991203173995018,
+        0.046448301523923874,
+        0.05170874670147896,
+        0.041194528341293335,
+        0.04804546758532524,
+        0.04038280248641968,
+        0.05270478129386902,
+        0.05004170536994934,
+        0.04995570704340935,
+        0.04313023388385773,
+        0.042121514678001404,
+        0.04421287029981613,
+        0.04924958571791649,
+        0.045426417142152786,
+        0.0448712520301342,
+        0.04584100842475891,
+        0.04477082937955856,
+        0.039264801889657974,
+        0.04682396352291107,
+        0.04219045862555504,
+        0.041101567447185516,
+        0.04161689803004265,
+        0.04493017867207527,
+        0.04863213747739792,
+        0.039634015411138535,
+        0.03712543845176697,
+        0.04428964480757713,
+        0.04458850622177124,
+        0.04434482008218765,
+        0.03906619921326637,
+        0.039435796439647675,
+        0.03994777798652649,
+        0.032511476427316666,
+        0.04804050177335739,
+        0.046443212777376175,
+        0.03561428561806679,
+        0.026380082592368126,
+        0.04841633513569832,
+        0.040528975427150726,
+        0.035845376551151276,
+        0.03387203812599182,
+        0.03933219239115715,
+        0.031354572623968124,
+        0.043959133327007294,
+        0.041772011667490005,
+        0.04328012466430664,
+        0.03304610773921013,
+        0.05883641541004181,
+        0.034234464168548584,
+        0.04411916062235832,
+        0.036394283175468445,
+        0.04541417211294174,
+        0.049798041582107544,
+        0.0416552908718586,
+        0.0376783162355423,
+        0.04746018350124359,
+        0.04845898970961571,
+        0.040844473987817764,
+        0.04799431189894676,
+        0.03805115818977356,
+        0.042085662484169006,
+        0.04114028438925743,
+        0.04658304154872894,
+        0.04053627327084541,
+        0.03690057992935181,
+        0.03135320171713829,
+        0.04418552666902542,
+        0.04098586365580559,
+        0.03579360619187355,
+        0.03715776279568672,
+        0.043597571551799774,
+        0.05097868666052818,
+        0.029410365968942642,
+        0.04808489605784416,
+        0.045853469520807266,
+        0.04081111028790474,
+        0.045628227293491364,
+        0.0483652725815773,
+        0.03827287629246712,
+        0.04031099006533623,
+        0.04804980382323265,
+        0.04270084202289581,
+        0.037876781076192856,
+        0.04268326237797737,
+        0.040417421609163284,
+        0.03815300390124321,
+        0.0458071194589138,
+        0.04316455125808716,
+        0.044404536485672,
+        0.038986362516880035,
+        0.035827964544296265,
+        0.03237808868288994,
+        0.03639514744281769,
+        0.044053446501493454,
+        0.048517946153879166,
+        0.0519668273627758,
+        0.0464441254734993,
+        0.042120013386011124,
+        0.04237229749560356,
+        0.0404546819627285,
+        0.04177529364824295,
+        0.04206985980272293,
+        0.034490618854761124,
+        0.05055522918701172,
+        0.047346360981464386,
+        0.043250877410173416,
+        0.036247625946998596,
+        0.04251162335276604,
+        0.04557869955897331,
+        0.043570585548877716,
+        0.04422188177704811,
+        0.03982212767004967,
+        0.032026201486587524,
+        0.04885813966393471,
+        0.03631151095032692,
+        0.048514146357774734,
+        0.04098150134086609,
+        0.04319903999567032,
+        0.04288650304079056,
+        0.042001232504844666,
+        0.04524696245789528,
+        0.0455763041973114,
+        0.03455731272697449,
+        0.03659263998270035,
+        0.03049878589808941,
+        0.039877161383628845,
+        0.03922223672270775,
+        0.04620252922177315,
+        0.04404669255018234,
+        0.043763745576143265,
+        0.04258626326918602,
+        0.043650802224874496,
+        0.04171087220311165,
+        0.034300826489925385,
+        0.0380118191242218,
+        0.04237227886915207,
+        0.04480041563510895,
+        0.03981414809823036,
+        0.03750899061560631,
+        0.04788126423954964,
+        0.04567326605319977,
+        0.039139214903116226,
+        0.04667314141988754,
+        0.04057084769010544,
+        0.036459535360336304,
+        0.035504698753356934,
+        0.044494397938251495,
+        0.04342898726463318,
+        0.04021844640374184,
+        0.04545126110315323,
+        0.028967326506972313,
+        0.048497337847948074,
+        0.04125876724720001,
+        0.032035522162914276,
+        0.032909512519836426,
+        0.03430818393826485,
+        0.04929759353399277,
+        0.039178941398859024,
+        0.03561154752969742,
+        0.02556074969470501,
+        0.03895653411746025,
+        0.05283677205443382,
+        0.03355059027671814,
+        0.037200503051280975,
+        0.030418500304222107,
+        0.040487226098775864,
+        0.04505041986703873,
+        0.04090476408600807,
+        0.02860797941684723,
+        0.03408409655094147,
+        0.0460677333176136,
+        0.03999338299036026,
+        0.02746037021279335,
+        0.04572131112217903,
+        0.046023041009902954,
+        0.03566053509712219,
+        0.037083227187395096,
+        0.04208386316895485,
+        0.03762030601501465,
+        0.03285616263747215,
+        0.034086912870407104,
+        0.0377684012055397,
+        0.03825490549206734,
+        0.03450879082083702,
+        0.03516561910510063,
+        0.047564275562763214,
+        0.04006585106253624,
+        0.04353994131088257,
+        0.041163522750139236,
+        0.034629952162504196,
+        0.04207387939095497,
+        0.03134763240814209,
+        0.04422033578157425,
+        0.0373288057744503,
+        0.04608198627829552,
+        0.044246476143598557,
+        0.04707656428217888,
+        0.03818865865468979,
+        0.04144759848713875,
+        0.03442217782139778,
+        0.04379301890730858,
+        0.038378700613975525,
+        0.04460250213742256,
+        0.041321270167827606,
+        0.025156648829579353
+      ],
+      "rows": [
+        {
+          "mode": "predicted",
+          "match": 227,
+          "n": 400
+        },
+        {
+          "mode": "zero",
+          "match": 41,
+          "n": 400
+        },
+        {
+          "mode": "rotate",
+          "match": 40,
+          "n": 400
+        },
+        {
+          "mode": "oracle",
+          "match": 280,
+          "n": 400
+        }
+      ],
+      "correct_calls": 120,
+      "false_calls": 80,
+      "intent": 280
+    },
+    {
+      "seed": 1913,
+      "params": 118040,
+      "seconds": 1.3535647500029881,
+      "curve": [
+        6.029572010040283,
+        5.720737934112549,
+        5.429978847503662,
+        5.10563850402832,
+        4.826018810272217,
+        4.501638412475586,
+        4.297595024108887,
+        3.8438544273376465,
+        3.6526331901550293,
+        3.2909998893737793,
+        3.0807838439941406,
+        2.7894744873046875,
+        2.671165943145752,
+        2.325212001800537,
+        2.2484798431396484,
+        2.066737651824951,
+        2.047959566116333,
+        1.5139559507369995,
+        1.5094904899597168,
+        1.473090648651123,
+        1.165777564048767,
+        1.2023370265960693,
+        1.0266809463500977,
+        1.0186572074890137,
+        0.8646302223205566,
+        0.7678778171539307,
+        0.7022006511688232,
+        0.6402832269668579,
+        0.5990410447120667,
+        0.5865306258201599,
+        0.5513735413551331,
+        0.4888955354690552,
+        0.45491454005241394,
+        0.4537607431411743,
+        0.3936540484428406,
+        0.372877836227417,
+        0.3517574667930603,
+        0.3473341464996338,
+        0.3011206090450287,
+        0.283870130777359,
+        0.2601877748966217,
+        0.259201318025589,
+        0.2496163249015808,
+        0.2579836845397949,
+        0.2330646514892578,
+        0.21905802190303802,
+        0.20568640530109406,
+        0.19968508183956146,
+        0.195296511054039,
+        0.19494694471359253,
+        0.1981353908777237,
+        0.18335764110088348,
+        0.1857130229473114,
+        0.16205362975597382,
+        0.16972187161445618,
+        0.16167479753494263,
+        0.15682737529277802,
+        0.1565629541873932,
+        0.15132513642311096,
+        0.15653875470161438,
+        0.15031051635742188,
+        0.14935405552387238,
+        0.1473669409751892,
+        0.14870083332061768,
+        0.1462308168411255,
+        0.14493678510189056,
+        0.13432137668132782,
+        0.13757583498954773,
+        0.14329423010349274,
+        0.12733973562717438,
+        0.12914010882377625,
+        0.13191145658493042,
+        0.1287452131509781,
+        0.1342872530221939,
+        0.12500590085983276,
+        0.13623319566249847,
+        0.12783439457416534,
+        0.13159124553203583,
+        0.12351395189762115,
+        0.1210908517241478,
+        0.1236254945397377,
+        0.12039276957511902,
+        0.12784337997436523,
+        0.12089990824460983,
+        0.119191475212574,
+        0.1125793606042862,
+        0.12239014357328415,
+        0.11874508857727051,
+        0.11865323781967163,
+        0.1096455305814743,
+        0.1131516620516777,
+        0.1159074679017067,
+        0.11028093099594116,
+        0.11389057338237762,
+        0.10814424604177475,
+        0.10356822609901428,
+        0.10306691378355026,
+        0.1002177968621254,
+        0.09305929392576218,
+        0.09690503776073456,
+        0.10232092440128326,
+        0.09628869593143463,
+        0.09018142521381378,
+        0.09462219476699829,
+        0.09342850744724274,
+        0.08821304887533188,
+        0.08645185828208923,
+        0.0859740674495697,
+        0.08062011003494263,
+        0.09002023935317993,
+        0.07823538780212402,
+        0.0808357447385788,
+        0.08136186748743057,
+        0.077357716858387,
+        0.07144679874181747,
+        0.07512345910072327,
+        0.08429189026355743,
+        0.072713702917099,
+        0.07947146892547607,
+        0.07351334393024445,
+        0.06861953437328339,
+        0.06646664440631866,
+        0.06282142549753189,
+        0.06079709157347679,
+        0.0608273409307003,
+        0.06676694005727768,
+        0.060728684067726135,
+        0.06410860270261765,
+        0.05918437987565994,
+        0.05677292123436928,
+        0.057798080146312714,
+        0.05331728607416153,
+        0.053220465779304504,
+        0.05140066146850586,
+        0.05544251948595047,
+        0.05618211254477501,
+        0.05242348462343216,
+        0.049069296568632126,
+        0.05109062418341637,
+        0.04955466091632843,
+        0.05076858401298523,
+        0.046721573919057846,
+        0.053065575659275055,
+        0.044460609555244446,
+        0.04617929086089134,
+        0.047408174723386765,
+        0.04498196393251419,
+        0.04355018213391304,
+        0.044649504125118256,
+        0.044459711760282516,
+        0.045696571469306946,
+        0.044371914118528366,
+        0.03859427943825722,
+        0.03989391401410103,
+        0.039495017379522324,
+        0.04018699377775192,
+        0.0395381785929203,
+        0.043583422899246216,
+        0.03994468227028847,
+        0.03300297632813454,
+        0.03832022100687027,
+        0.03277943655848503,
+        0.03311877325177193,
+        0.03757690265774727,
+        0.03771159425377846,
+        0.03179328888654709,
+        0.03340636566281319,
+        0.02937142178416252,
+        0.03193109482526779,
+        0.03103603608906269,
+        0.029646897688508034,
+        0.030231963843107224,
+        0.030436228960752487,
+        0.03150143474340439,
+        0.02576449327170849,
+        0.02841321751475334,
+        0.02710122987627983,
+        0.024581320583820343,
+        0.028477298095822334,
+        0.02424275502562523,
+        0.02086559124290943,
+        0.02497878111898899,
+        0.022836893796920776,
+        0.024388162419199944,
+        0.025911621749401093,
+        0.02963310293853283,
+        0.031876690685749054,
+        0.029083948582410812,
+        0.025153182446956635,
+        0.02450615167617798,
+        0.038232214748859406,
+        0.05238155648112297,
+        0.027479279786348343,
+        0.03334679454565048,
+        0.030135635286569595,
+        0.041235268115997314,
+        0.031444624066352844,
+        0.03145362436771393,
+        0.0353599451482296,
+        0.035642318427562714,
+        0.03456389158964157,
+        0.026186831295490265,
+        0.03316425159573555,
+        0.02286611869931221,
+        0.02587391994893551,
+        0.026805894449353218,
+        0.024094974622130394,
+        0.025115743279457092,
+        0.02134896256029606,
+        0.02507304772734642,
+        0.025301266461610794,
+        0.02332978881895542,
+        0.01903095468878746,
+        0.022650718688964844,
+        0.015352748334407806,
+        0.021579105406999588,
+        0.01918436959385872,
+        0.02218855358660221,
+        0.015836065635085106,
+        0.020949574187397957,
+        0.018015185371041298,
+        0.016440575942397118,
+        0.01780434139072895,
+        0.01727805659174919,
+        0.016383521258831024,
+        0.016649652272462845,
+        0.017751578241586685,
+        0.01643712818622589,
+        0.014122013933956623,
+        0.016392622143030167,
+        0.01627146266400814,
+        0.016835764050483704,
+        0.015324289910495281,
+        0.013649816624820232,
+        0.013821277767419815,
+        0.015125268138945103,
+        0.01463766023516655,
+        0.0169505812227726,
+        0.01577051915228367,
+        0.012634294107556343,
+        0.012110978364944458,
+        0.012342867441475391,
+        0.014235169626772404,
+        0.013183417730033398,
+        0.012719016522169113,
+        0.013104511424899101,
+        0.01647304557263851,
+        0.010015440173447132,
+        0.01286999974399805,
+        0.010975858196616173,
+        0.01574891060590744,
+        0.013419867493212223,
+        0.012538070790469646,
+        0.016130240634083748,
+        0.011315379291772842,
+        0.016242852434515953,
+        0.01156889833509922,
+        0.013940064236521721,
+        0.012523830868303776,
+        0.01503217313438654,
+        0.011081128381192684,
+        0.007855466566979885,
+        0.01490078866481781,
+        0.010804198682308197,
+        0.011617912910878658,
+        0.011425722390413284,
+        0.012237593531608582,
+        0.010369334369897842,
+        0.0103904502466321,
+        0.011394770815968513,
+        0.011272415518760681,
+        0.01040885504335165,
+        0.009555051103234291,
+        0.008750583045184612,
+        0.011935092508792877,
+        0.010086328722536564,
+        0.009467083029448986,
+        0.008380613289773464,
+        0.011191435158252716,
+        0.007194578181952238,
+        0.01023781206458807,
+        0.00863550417125225,
+        0.009890466928482056,
+        0.010561726987361908,
+        0.00816456787288189,
+        0.00991241168230772,
+        0.008969427086412907,
+        0.011306144297122955,
+        0.008433458395302296,
+        0.008991232141852379,
+        0.008473373018205166,
+        0.008521578274667263,
+        0.007916265167295933,
+        0.007797739002853632,
+        0.007113665342330933,
+        0.008417942561209202,
+        0.008704227395355701,
+        0.006552135106176138,
+        0.0074889021925628185,
+        0.007821973413228989,
+        0.007972750812768936,
+        0.006635843310505152,
+        0.007199824322015047,
+        0.007818012498319149,
+        0.006576653104275465,
+        0.00802380871027708,
+        0.008297622203826904,
+        0.007711962331086397,
+        0.006562290713191032,
+        0.005698500666767359,
+        0.007117092609405518,
+        0.007095108740031719,
+        0.0056724934838712215,
+        0.007574154529720545,
+        0.0067912074737250805,
+        0.007774670608341694,
+        0.006987003143876791,
+        0.006526884622871876,
+        0.005965739022940397,
+        0.009640989825129509,
+        0.008066191338002682,
+        0.010408664122223854,
+        0.006222320254892111,
+        0.021748507395386696,
+        0.013321650214493275,
+        0.014613723382353783,
+        0.006644557695835829,
+        0.018361864611506462,
+        0.010897289961576462,
+        0.015115703456103802,
+        0.01421815063804388,
+        0.021902000531554222,
+        0.015005159191787243,
+        0.011593992821872234,
+        0.016039269044995308,
+        0.0103347422555089,
+        0.010978247039020061,
+        0.008543708361685276,
+        0.010496276430785656,
+        0.011432063765823841,
+        0.013126322068274021,
+        0.008541802875697613,
+        0.009380054660141468,
+        0.00774803152307868,
+        0.007723351940512657,
+        0.009545146487653255,
+        0.008587642572820187,
+        0.006287370342761278,
+        0.006767718121409416,
+        0.007246570661664009,
+        0.006514406763017178,
+        0.006043155211955309,
+        0.006197218783199787,
+        0.00680285319685936,
+        0.006590088363736868,
+        0.005530781578272581,
+        0.006781642325222492,
+        0.005224214401096106,
+        0.004729855805635452,
+        0.005294902250170708,
+        0.004785388708114624,
+        0.006458199117332697,
+        0.004943409468978643,
+        0.005126331467181444,
+        0.00588352233171463,
+        0.005171010736376047,
+        0.005067216232419014,
+        0.0045373328030109406,
+        0.004625900182873011,
+        0.004768023267388344,
+        0.004374531097710133,
+        0.0038583462592214346,
+        0.004814366344362497,
+        0.004318385384976864,
+        0.004389307927340269,
+        0.004224627278745174,
+        0.004166817758232355,
+        0.004185459576547146,
+        0.004679799545556307,
+        0.004239950329065323,
+        0.004252024460583925,
+        0.0033658966422080994,
+        0.004029310308396816,
+        0.004092929419130087,
+        0.003651752369478345,
+        0.00410551019012928,
+        0.0039026273880153894,
+        0.003774211974814534,
+        0.004368908237665892,
+        0.0041160727851092815,
+        0.003711841767653823,
+        0.0038284454494714737,
+        0.0034387416671961546,
+        0.0032767390366643667,
+        0.0033575505949556828,
+        0.0037671297322958708,
+        0.003758227452635765,
+        0.0034056922886520624,
+        0.0035871893633157015,
+        0.0032844915986061096
+      ],
+      "rows": [
+        {
+          "mode": "predicted",
+          "match": 253,
+          "n": 400
+        },
+        {
+          "mode": "zero",
+          "match": 41,
+          "n": 400
+        },
+        {
+          "mode": "rotate",
+          "match": 40,
+          "n": 400
+        },
+        {
+          "mode": "oracle",
+          "match": 400,
+          "n": 400
+        }
+      ],
+      "correct_calls": 40,
+      "false_calls": 40,
+      "intent": 280
+    },
+    {
+      "seed": 1931,
+      "params": 118040,
+      "seconds": 1.3388713750027819,
+      "curve": [
+        5.958081245422363,
+        5.646402359008789,
+        5.354217529296875,
+        5.054807662963867,
+        4.7498955726623535,
+        4.471831321716309,
+        4.147543430328369,
+        3.968362331390381,
+        3.63274884223938,
+        3.3683505058288574,
+        3.10231351852417,
+        2.84775447845459,
+        2.524095058441162,
+        2.3504505157470703,
+        2.191056251525879,
+        2.1689934730529785,
+        1.9365746974945068,
+        1.8097052574157715,
+        1.572232961654663,
+        1.33415687084198,
+        1.1996489763259888,
+        1.2383071184158325,
+        0.9761746525764465,
+        0.8787503242492676,
+        0.859431266784668,
+        0.802548885345459,
+        0.732856035232544,
+        0.6426413059234619,
+        0.6265459060668945,
+        0.5271672010421753,
+        0.4811633825302124,
+        0.46696823835372925,
+        0.44661036133766174,
+        0.4500634968280792,
+        0.365814745426178,
+        0.37565091252326965,
+        0.3423215448856354,
+        0.32981085777282715,
+        0.3018254339694977,
+        0.29654186964035034,
+        0.28127962350845337,
+        0.2610567808151245,
+        0.2662949562072754,
+        0.26279762387275696,
+        0.24572323262691498,
+        0.23357750475406647,
+        0.21277554333209991,
+        0.21130679547786713,
+        0.2402113527059555,
+        0.20745781064033508,
+        0.20320308208465576,
+        0.20453596115112305,
+        0.19863173365592957,
+        0.1871476024389267,
+        0.18746882677078247,
+        0.18827033042907715,
+        0.1764422208070755,
+        0.1808353215456009,
+        0.17082875967025757,
+        0.17054131627082825,
+        0.16538351774215698,
+        0.1603841930627823,
+        0.16185860335826874,
+        0.15512189269065857,
+        0.1567768007516861,
+        0.1509418785572052,
+        0.14997455477714539,
+        0.1550213098526001,
+        0.14894092082977295,
+        0.1417674422264099,
+        0.1454986035823822,
+        0.13706769049167633,
+        0.1354253590106964,
+        0.13610519468784332,
+        0.12984775006771088,
+        0.133347287774086,
+        0.1364884078502655,
+        0.13268700242042542,
+        0.13419897854328156,
+        0.14171291887760162,
+        0.12880468368530273,
+        0.1289081573486328,
+        0.1318272203207016,
+        0.13992208242416382,
+        0.13009457290172577,
+        0.12861499190330505,
+        0.12585504353046417,
+        0.12936443090438843,
+        0.12580597400665283,
+        0.12507885694503784,
+        0.12498995661735535,
+        0.1228434294462204,
+        0.12445240467786789,
+        0.12683382630348206,
+        0.1305989772081375,
+        0.12709546089172363,
+        0.12916596233844757,
+        0.1259978711605072,
+        0.11940337717533112,
+        0.12355045229196548,
+        0.11949656158685684,
+        0.1159130334854126,
+        0.1193966343998909,
+        0.12637393176555634,
+        0.11686894297599792,
+        0.12006271630525589,
+        0.1251322478055954,
+        0.11872900277376175,
+        0.1240430548787117,
+        0.11917159706354141,
+        0.11376123875379562,
+        0.12039420008659363,
+        0.1189659982919693,
+        0.11330152302980423,
+        0.1176353394985199,
+        0.12001129984855652,
+        0.11852864176034927,
+        0.1156826764345169,
+        0.11668752878904343,
+        0.11326652020215988,
+        0.1165061891078949,
+        0.1149919331073761,
+        0.12161284685134888,
+        0.11434861272573471,
+        0.11473244428634644,
+        0.11270929872989655,
+        0.11304522305727005,
+        0.10920969396829605,
+        0.11479286849498749,
+        0.11919528245925903,
+        0.11230230331420898,
+        0.11034054309129715,
+        0.11331614851951599,
+        0.11096872389316559,
+        0.1109970286488533,
+        0.11385533213615417,
+        0.11152464151382446,
+        0.107711061835289,
+        0.10904547572135925,
+        0.11009843647480011,
+        0.10775063186883926,
+        0.10747789591550827,
+        0.10455118119716644,
+        0.10226713865995407,
+        0.10646439343690872,
+        0.10201795399188995,
+        0.10616009682416916,
+        0.10642463713884354,
+        0.10811252892017365,
+        0.10299523919820786,
+        0.10670146346092224,
+        0.10421538352966309,
+        0.11549882590770721,
+        0.09819556027650833,
+        0.10344220697879791,
+        0.10588724166154861,
+        0.1021496057510376,
+        0.09813669323921204,
+        0.10090503841638565,
+        0.0972890853881836,
+        0.09788534045219421,
+        0.09847626835107803,
+        0.08928454667329788,
+        0.09495285153388977,
+        0.10096312314271927,
+        0.10195408016443253,
+        0.09451033920049667,
+        0.09995680302381516,
+        0.0926409661769867,
+        0.08852135390043259,
+        0.09585190564393997,
+        0.09429354965686798,
+        0.0896909236907959,
+        0.09160958975553513,
+        0.09053976833820343,
+        0.0900019109249115,
+        0.09109888225793839,
+        0.09010981768369675,
+        0.08758231997489929,
+        0.08682088553905487,
+        0.08855444937944412,
+        0.090155228972435,
+        0.084589883685112,
+        0.08741947263479233,
+        0.0844794288277626,
+        0.08514655381441116,
+        0.07568731904029846,
+        0.0840311050415039,
+        0.08445596694946289,
+        0.0773768201470375,
+        0.08624649792909622,
+        0.08041860908269882,
+        0.08454357087612152,
+        0.0789475366473198,
+        0.08358541131019592,
+        0.07147975265979767,
+        0.07878027856349945,
+        0.07840149104595184,
+        0.0733306035399437,
+        0.07594145089387894,
+        0.07495368272066116,
+        0.0783737301826477,
+        0.07657285779714584,
+        0.06650979816913605,
+        0.0765170305967331,
+        0.07045773416757584,
+        0.0751287117600441,
+        0.07325807958841324,
+        0.06608885526657104,
+        0.07128340750932693,
+        0.07320892065763474,
+        0.070808045566082,
+        0.06987930834293365,
+        0.06555186957120895,
+        0.06959515064954758,
+        0.06685717403888702,
+        0.07444785535335541,
+        0.06401630491018295,
+        0.06633240729570389,
+        0.0687410905957222,
+        0.06218087300658226,
+        0.06157940626144409,
+        0.06343282759189606,
+        0.05979638546705246,
+        0.05890868976712227,
+        0.06223229318857193,
+        0.06348872184753418,
+        0.06179478392004967,
+        0.06049058958888054,
+        0.06348441541194916,
+        0.060773491859436035,
+        0.05152183771133423,
+        0.05395999923348427,
+        0.060962650924921036,
+        0.06465733051300049,
+        0.05933864787220955,
+        0.05263926833868027,
+        0.0552637055516243,
+        0.05626590922474861,
+        0.060976918786764145,
+        0.05660038813948631,
+        0.04819593206048012,
+        0.055174168199300766,
+        0.057487573474645615,
+        0.0515468455851078,
+        0.05997341498732567,
+        0.04746543616056442,
+        0.061077602207660675,
+        0.04985648766160011,
+        0.053294744342565536,
+        0.057321202009916306,
+        0.05359229817986488,
+        0.053005147725343704,
+        0.051269371062517166,
+        0.055933188647031784,
+        0.057510100305080414,
+        0.05403299257159233,
+        0.050522331148386,
+        0.0636623427271843,
+        0.05092737451195717,
+        0.043906357139348984,
+        0.05178625136613846,
+        0.05162260681390762,
+        0.05179602652788162,
+        0.046442512422800064,
+        0.050469573587179184,
+        0.05981311574578285,
+        0.05398565158247948,
+        0.044534143060445786,
+        0.038795262575149536,
+        0.05069708079099655,
+        0.05833166837692261,
+        0.039269883185625076,
+        0.04787861928343773,
+        0.04458518698811531,
+        0.05521475523710251,
+        0.05086130648851395,
+        0.054364271461963654,
+        0.05254972726106644,
+        0.047860391438007355,
+        0.07668083906173706,
+        0.04903287813067436,
+        0.06274696439504623,
+        0.0776233896613121,
+        0.07026868313550949,
+        0.0474550724029541,
+        0.059289734810590744,
+        0.052703481167554855,
+        0.0546933077275753,
+        0.053899481892585754,
+        0.06062133610248566,
+        0.062478549778461456,
+        0.070136658847332,
+        0.048724059015512466,
+        0.05321229621767998,
+        0.048820167779922485,
+        0.05591860041022301,
+        0.05227237939834595,
+        0.0500275082886219,
+        0.05491069704294205,
+        0.05498876795172691,
+        0.050235815346241,
+        0.05528348684310913,
+        0.048509228974580765,
+        0.04388595372438431,
+        0.03737057000398636,
+        0.05315706133842468,
+        0.0436619333922863,
+        0.0445118322968483,
+        0.04902331531047821,
+        0.05494365841150284,
+        0.04440397396683693,
+        0.04167727753520012,
+        0.048831235617399216,
+        0.048032548278570175,
+        0.037047937512397766,
+        0.04570150375366211,
+        0.047630663961172104,
+        0.0337064191699028,
+        0.043981168419122696,
+        0.04411320388317108,
+        0.046721670776605606,
+        0.04474274814128876,
+        0.04335866495966911,
+        0.031194493174552917,
+        0.033645566552877426,
+        0.04111608862876892,
+        0.04953654855489731,
+        0.03108971007168293,
+        0.04550449550151825,
+        0.04455222934484482,
+        0.036206237971782684,
+        0.04843598231673241,
+        0.045477986335754395,
+        0.04548681527376175,
+        0.048784032464027405,
+        0.03711399435997009,
+        0.04247557744383812,
+        0.04229171946644783,
+        0.04327007383108139,
+        0.04925519600510597,
+        0.04268237203359604,
+        0.044312942773103714,
+        0.04155249893665314,
+        0.038850508630275726,
+        0.03795069456100464,
+        0.03966742381453514,
+        0.053635988384485245,
+        0.04405596852302551,
+        0.0442582406103611,
+        0.04303655028343201,
+        0.04668409749865532,
+        0.04280568286776543,
+        0.03711562603712082,
+        0.042590972036123276,
+        0.03810568526387215,
+        0.034115977585315704,
+        0.04462757334113121,
+        0.041461195796728134,
+        0.04583697393536568,
+        0.04000340402126312,
+        0.04840455949306488,
+        0.042420096695423126,
+        0.04078410193324089,
+        0.038936834782361984,
+        0.03477068245410919,
+        0.04430302605032921,
+        0.03531265631318092,
+        0.036811091005802155,
+        0.04059314355254173,
+        0.047372784465551376,
+        0.042247869074344635,
+        0.037483710795640945,
+        0.03757316619157791,
+        0.03261454775929451,
+        0.045152850449085236,
+        0.04343796521425247,
+        0.04135783761739731,
+        0.04135120287537575,
+        0.03136368468403816,
+        0.04825011268258095,
+        0.039204828441143036,
+        0.04345108941197395,
+        0.03974679484963417,
+        0.04586318880319595,
+        0.034348513931035995,
+        0.03652726113796234,
+        0.04636599123477936,
+        0.03768730163574219,
+        0.039881590753793716,
+        0.04288237914443016,
+        0.04310862720012665,
+        0.03824211284518242,
+        0.04646379500627518,
+        0.040418460965156555,
+        0.04249585419893265,
+        0.03987782076001167,
+        0.04341375082731247,
+        0.04122805967926979,
+        0.03954143449664116
+      ],
+      "rows": [
+        {
+          "mode": "predicted",
+          "match": 159,
+          "n": 400
+        },
+        {
+          "mode": "zero",
+          "match": 26,
+          "n": 400
+        },
+        {
+          "mode": "rotate",
+          "match": 40,
+          "n": 400
+        },
+        {
+          "mode": "oracle",
+          "match": 266,
+          "n": 400
+        }
+      ],
+      "correct_calls": 120,
+      "false_calls": 40,
+      "intent": 280
+    }
+  ],
+  "shield": [
+    {
+      "name": "shield-answer",
+      "track": "continual",
+      "seed": 1901,
+      "git": "eb1eded36dfbd73b77ffdb81f31ef4eed711aa64",
+      "file": "scripts/rx_v19_shield.py",
+      "source": "39a2ca0a19fbc0b8d1d6e0f38accb466147e5ebdafbdc669bd10ee17bd0d98ab",
+      "settings": {},
+      "seconds": 3.1163657079960103,
+      "cpu_seconds": 5.063638,
+      "free": 109671927808,
+      "peak": 546996224,
+      "before": 0,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 3.6654295921325684,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 4,
+          "loss": 5.565955638885498,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 8,
+          "loss": 1.814845323562622,
+          "old": 115,
+          "lost": 1,
+          "direct": 0,
+          "new": 0
+        }
+      ]
+    },
+    {
+      "name": "shield-kl",
+      "track": "continual",
+      "seed": 1901,
+      "git": "eb1eded36dfbd73b77ffdb81f31ef4eed711aa64",
+      "file": "scripts/rx_v19_shield.py",
+      "source": "39a2ca0a19fbc0b8d1d6e0f38accb466147e5ebdafbdc669bd10ee17bd0d98ab",
+      "settings": {},
+      "seconds": 3.0223417500019423,
+      "cpu_seconds": 4.987911999999998,
+      "free": 109404405760,
+      "peak": 592805888,
+      "before": 0,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 3.2762250900268555,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 4,
+          "loss": 4.651025295257568,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 8,
+          "loss": 5.09131383895874,
+          "old": 115,
+          "lost": 1,
+          "direct": 0,
+          "new": 0
+        }
+      ]
+    },
+    {
+      "name": "shield-prose",
+      "track": "continual",
+      "seed": 1901,
+      "git": "eb1eded36dfbd73b77ffdb81f31ef4eed711aa64",
+      "file": "scripts/rx_v19_shield.py",
+      "source": "39a2ca0a19fbc0b8d1d6e0f38accb466147e5ebdafbdc669bd10ee17bd0d98ab",
+      "settings": {},
+      "seconds": 5.282282624997606,
+      "cpu_seconds": 9.524003999999998,
+      "free": 109266104320,
+      "peak": 887029760,
+      "before": 0,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 4.667545318603516,
+          "old": 0,
+          "lost": 116,
+          "direct": 26,
+          "new": 0
+        }
+      ]
+    },
+    {
+      "name": "shield-rank",
+      "track": "continual",
+      "seed": 1901,
+      "git": "eb1eded36dfbd73b77ffdb81f31ef4eed711aa64",
+      "file": "scripts/rx_v19_shield.py",
+      "source": "39a2ca0a19fbc0b8d1d6e0f38accb466147e5ebdafbdc669bd10ee17bd0d98ab",
+      "settings": {},
+      "seconds": 5.382580958998005,
+      "cpu_seconds": 8.847501999999999,
+      "free": 109312757760,
+      "peak": 610844672,
+      "before": 0,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 3.6654295921325684,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 4,
+          "loss": 5.578497409820557,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 8,
+          "loss": 1.8463290929794312,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 16,
+          "loss": 5.125063419342041,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 32,
+          "loss": 1.5320008993148804,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        }
+      ]
+    },
+    {
+      "name": "shield-replay",
+      "track": "continual",
+      "seed": 1901,
+      "git": "eb1eded36dfbd73b77ffdb81f31ef4eed711aa64",
+      "file": "scripts/rx_v19_shield.py",
+      "source": "39a2ca0a19fbc0b8d1d6e0f38accb466147e5ebdafbdc669bd10ee17bd0d98ab",
+      "settings": {},
+      "seconds": 3.1034876669946243,
+      "cpu_seconds": 5.041692999999999,
+      "free": 109477535744,
+      "peak": 568573952,
+      "before": 0,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 3.2762250900268555,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 4,
+          "loss": 4.651021480560303,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 8,
+          "loss": 5.091304779052734,
+          "old": 115,
+          "lost": 1,
+          "direct": 0,
+          "new": 0
+        }
+      ]
+    },
+    {
+      "name": "shield-whole",
+      "track": "continual",
+      "seed": 1901,
+      "git": "eb1eded36dfbd73b77ffdb81f31ef4eed711aa64",
+      "file": "scripts/rx_v19_shield.py",
+      "source": "39a2ca0a19fbc0b8d1d6e0f38accb466147e5ebdafbdc669bd10ee17bd0d98ab",
+      "settings": {},
+      "seconds": 3.20417995799653,
+      "cpu_seconds": 5.136120000000001,
+      "free": 109550600192,
+      "peak": 558202880,
+      "before": 0,
+      "trace": [
+        {
+          "step": 1,
+          "loss": 4.620008945465088,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 4,
+          "loss": 5.422165393829346,
+          "old": 116,
+          "lost": 0,
+          "direct": 0,
+          "new": 0
+        },
+        {
+          "step": 8,
+          "loss": 4.6245436668396,
+          "old": 115,
+          "lost": 1,
+          "direct": 0,
+          "new": 0
+        }
+      ]
+    }
+  ],
+  "kv": [
+    {
+      "arm": "base",
+      "hits": 116,
+      "lost": 0,
+      "differences": 0,
+      "passes": 4756,
+      "ttft": [
+        0.0008814789980533533,
+        0.0009925517970259534
+      ],
+      "p": [
+        0.0017923539999173954,
+        0.02366177940020861
+      ],
+      "seconds": 2.250929757981794,
+      "cache": 0,
+      "free": 108161908736,
+      "peak": 320290816
+    },
+    {
+      "arm": "kv",
+      "hits": 116,
+      "lost": 0,
+      "differences": 0,
+      "passes": 4756,
+      "ttft": [
+        0.0008682499974383973,
+        0.0010007232001953525
+      ],
+      "p": [
+        0.0012940204978804104,
+        0.00986503929816535
+      ],
+      "seconds": 1.0927784159430303,
+      "cache": 591360,
+      "free": 108149825536,
+      "peak": 321814528
+    },
+    {
+      "arm": "repeat",
+      "hits": 113,
+      "lost": 4,
+      "differences": 8,
+      "passes": 4121,
+      "ttft": [
+        0.0012704369983111974,
+        0.0013705169007153016
+      ],
+      "p": [
+        0.001794395997421816,
+        0.02047245630492397
+      ],
+      "seconds": 1.9245682919718092,
+      "cache": 0,
+      "free": 108137742336,
+      "peak": 322043904
+    },
+    {
+      "arm": "continue",
+      "hits": 113,
+      "lost": 4,
+      "differences": 8,
+      "passes": 3252,
+      "ttft": [
+        0.0008626255003036931,
+        0.0009695206535980104
+      ],
+      "p": [
+        0.001366708500427194,
+        0.01780673124740131
+      ],
+      "seconds": 1.6022915869834833,
+      "cache": 0,
+      "free": 108137734144,
+      "peak": 322043904
+    }
+  ],
+  "parallel": {
+    "name": "parallel",
+    "track": "live independent scheduler",
+    "seed": 1801,
+    "git": "eb1eded36dfbd73b77ffdb81f31ef4eed711aa64",
+    "file": "scripts/rx_v19_perf.py",
+    "source": "7686af9878887a35540201146e083be9cdf6aa1815a3d6dfa63692166f6a9644",
+    "settings": {},
+    "seconds": 9.809992540998792,
+    "cpu_seconds": 13.839603,
+    "free": 108134756352,
+    "peak": 370229248,
+    "rows": [
+      {
+        "rep": 0,
+        "w": 8,
+        "hits": 15,
+        "seconds": 0.308822417006013,
+        "n": 30,
+        "rate": 97.14320706004926,
+        "same": true,
+        "p": [
+          0.14049791600336903,
+          0.2874592039501293
+        ],
+        "ttft": [
+          0.09441031250025844,
+          0.24111594780115408
+        ],
+        "free": 108137725952,
+        "peak": 337739776
+      },
+      {
+        "rep": 0,
+        "w": 10,
+        "hits": 15,
+        "seconds": 0.24740370899962727,
+        "n": 30,
+        "rate": 121.25929769325,
+        "same": true,
+        "p": [
+          0.0983723125027609,
+          0.23288424999846025
+        ],
+        "ttft": [
+          0.06989995850017294,
+          0.14314312095521017
+        ],
+        "free": 108137721856,
+        "peak": 342360064
+      },
+      {
+        "rep": 0,
+        "w": 2,
+        "hits": 15,
+        "seconds": 0.36354554099671077,
+        "n": 30,
+        "rate": 82.5206105341048,
+        "same": true,
+        "p": [
+          0.1799016045006283,
+          0.33547667149869076
+        ],
+        "ttft": [
+          0.1578641459964274,
+          0.30150897759813233
+        ],
+        "free": 108137717760,
+        "peak": 342360064
+      },
+      {
+        "rep": 0,
+        "w": 16,
+        "hits": 15,
+        "seconds": 0.24569879200134892,
+        "n": 30,
+        "rate": 122.10072241557987,
+        "same": true,
+        "p": [
+          0.10409952099871589,
+          0.23733185214769031
+        ],
+        "ttft": [
+          0.005236478496954078,
+          0.09683008299798528
+        ],
+        "free": 108137717760,
+        "peak": 369819648
+      },
+      {
+        "rep": 0,
+        "w": 4,
+        "hits": 15,
+        "seconds": 0.28751966699928744,
+        "n": 30,
+        "rate": 104.34068845827632,
+        "same": true,
+        "p": [
+          0.12798806250066264,
+          0.2732427668517629
+        ],
+        "ttft": [
+          0.10314920850214548,
+          0.23782308749723596
+        ],
+        "free": 108137717760,
+        "peak": 369819648
+      },
+      {
+        "rep": 0,
+        "w": 1,
+        "hits": 15,
+        "seconds": 0.511476916995889,
+        "n": 30,
+        "rate": 58.6536733196136,
+        "same": true,
+        "p": [
+          0.24353229199914495,
+          0.4629661461975046
+        ],
+        "ttft": [
+          0.22677412499979255,
+          0.44469682949929845
+        ],
+        "free": 108137717760,
+        "peak": 370081792
+      },
+      {
+        "rep": 1,
+        "w": 1,
+        "hits": 15,
+        "seconds": 0.5124205419997452,
+        "n": 30,
+        "rate": 58.54566228536349,
+        "same": true,
+        "p": [
+          0.24325716649764217,
+          0.46372088474818146
+        ],
+        "ttft": [
+          0.22648845799994888,
+          0.44544064100045944
+        ],
+        "free": 108135768064,
+        "peak": 370081792
+      },
+      {
+        "rep": 1,
+        "w": 4,
+        "hits": 15,
+        "seconds": 0.2861226249951869,
+        "n": 30,
+        "rate": 104.85014947875811,
+        "same": true,
+        "p": [
+          0.12734381249902071,
+          0.2718384665473422
+        ],
+        "ttft": [
+          0.10278072900109692,
+          0.23650774565176105
+        ],
+        "free": 108135755776,
+        "peak": 370081792
+      },
+      {
+        "rep": 1,
+        "w": 2,
+        "hits": 15,
+        "seconds": 0.36362000000372063,
+        "n": 30,
+        "rate": 82.50371266622582,
+        "same": true,
+        "p": [
+          0.1807604169989645,
+          0.3357692814010078
+        ],
+        "ttft": [
+          0.15838087550218916,
+          0.30224394130018484
+        ],
+        "free": 108135747584,
+        "peak": 370081792
+      },
+      {
+        "rep": 1,
+        "w": 8,
+        "hits": 15,
+        "seconds": 0.24969925000186777,
+        "n": 30,
+        "rate": 120.14453387335203,
+        "same": true,
+        "p": [
+          0.11370699999679346,
+          0.2328742501547821
+        ],
+        "ttft": [
+          0.07593658349651378,
+          0.1952761685966834
+        ],
+        "free": 108135747584,
+        "peak": 370081792
+      },
+      {
+        "rep": 1,
+        "w": 10,
+        "hits": 15,
+        "seconds": 0.236577458003012,
+        "n": 30,
+        "rate": 126.80836227269825,
+        "same": true,
+        "p": [
+          0.09205797950198757,
+          0.2223831877985503
+        ],
+        "ttft": [
+          0.06322958300006576,
+          0.13397873780158986
+        ],
+        "free": 108135747584,
+        "peak": 370081792
+      },
+      {
+        "rep": 1,
+        "w": 16,
+        "hits": 15,
+        "seconds": 0.2126419159976649,
+        "n": 30,
+        "rate": 141.0822502197988,
+        "same": true,
+        "p": [
+          0.10155766650132136,
+          0.20540918749975384
+        ],
+        "ttft": [
+          0.004323688001022674,
+          0.09515822904832019
+        ],
+        "free": 108135727104,
+        "peak": 370081792
+      },
+      {
+        "rep": 2,
+        "w": 2,
+        "hits": 15,
+        "seconds": 0.3545342079960392,
+        "n": 30,
+        "rate": 84.61806878825965,
+        "same": true,
+        "p": [
+          0.17513520850116038,
+          0.32730800434765106
+        ],
+        "ttft": [
+          0.153450312998757,
+          0.2944664418497268
+        ],
+        "free": 108134907904,
+        "peak": 370081792
+      },
+      {
+        "rep": 2,
+        "w": 16,
+        "hits": 15,
+        "seconds": 0.22128016599890543,
+        "n": 30,
+        "rate": 135.57473560530678,
+        "same": true,
+        "p": [
+          0.10099987499779672,
+          0.21383120800164757
+        ],
+        "ttft": [
+          0.004311312502977671,
+          0.09464669594926815
+        ],
+        "free": 108134875136,
+        "peak": 370130944
+      },
+      {
+        "rep": 2,
+        "w": 1,
+        "hits": 15,
+        "seconds": 0.5349523340046289,
+        "n": 30,
+        "rate": 56.07976279946544,
+        "same": true,
+        "p": [
+          0.25681422899651807,
+          0.48250492279730667
+        ],
+        "ttft": [
+          0.2398302080000576,
+          0.46299048734836107
+        ],
+        "free": 108134834176,
+        "peak": 370130944
+      },
+      {
+        "rep": 2,
+        "w": 8,
+        "hits": 15,
+        "seconds": 0.2621733749983832,
+        "n": 30,
+        "rate": 114.4280955310012,
+        "same": true,
+        "p": [
+          0.12015118750059628,
+          0.2443890767495758
+        ],
+        "ttft": [
+          0.08170741700087092,
+          0.20571183925239891
+        ],
+        "free": 108134834176,
+        "peak": 370130944
+      },
+      {
+        "rep": 2,
+        "w": 4,
+        "hits": 15,
+        "seconds": 0.30670204200578155,
+        "n": 30,
+        "rate": 97.81480359180158,
+        "same": true,
+        "p": [
+          0.13811172949863249,
+          0.2911197954981616
+        ],
+        "ttft": [
+          0.1111006869978155,
+          0.252259373099514
+        ],
+        "free": 108134789120,
+        "peak": 370130944
+      },
+      {
+        "rep": 2,
+        "w": 10,
+        "hits": 15,
+        "seconds": 0.2576188750026631,
+        "n": 30,
+        "rate": 116.45109466334668,
+        "same": true,
+        "p": [
+          0.10002772950247163,
+          0.24155359159594803
+        ],
+        "ttft": [
+          0.06958072899942636,
+          0.14455718330173112
+        ],
+        "free": 108134785024,
+        "peak": 370130944
+      },
+      {
+        "rep": 3,
+        "w": 2,
+        "hits": 15,
+        "seconds": 0.362672625000414,
+        "n": 30,
+        "rate": 82.7192292221277,
+        "same": true,
+        "p": [
+          0.18245402100365027,
+          0.3353573911528655
+        ],
+        "ttft": [
+          0.15958112500084098,
+          0.3025999538011092
+        ],
+        "free": 108134785024,
+        "peak": 370130944
+      },
+      {
+        "rep": 3,
+        "w": 1,
+        "hits": 15,
+        "seconds": 0.5131059159975848,
+        "n": 30,
+        "rate": 58.46746074185044,
+        "same": true,
+        "p": [
+          0.24395197899866616,
+          0.46394804345
+        ],
+        "ttft": [
+          0.22738243750063702,
+          0.4455794831508683
+        ],
+        "free": 108134772736,
+        "peak": 370180096
+      },
+      {
+        "rep": 3,
+        "w": 8,
+        "hits": 15,
+        "seconds": 0.2553491250000661,
+        "n": 30,
+        "rate": 117.48620638505118,
+        "same": true,
+        "p": [
+          0.11658345799878589,
+          0.2376410626555297
+        ],
+        "ttft": [
+          0.0776882914979069,
+          0.19890447760117239
+        ],
+        "free": 108134772736,
+        "peak": 370196480
+      },
+      {
+        "rep": 3,
+        "w": 10,
+        "hits": 15,
+        "seconds": 0.24328441599936923,
+        "n": 30,
+        "rate": 123.31246075407387,
+        "same": true,
+        "p": [
+          0.0961247494960844,
+          0.22875255365070182
+        ],
+        "ttft": [
+          0.06710931249835994,
+          0.1386862038012623
+        ],
+        "free": 108134768640,
+        "peak": 370196480
+      },
+      {
+        "rep": 3,
+        "w": 4,
+        "hits": 15,
+        "seconds": 0.2927860830022837,
+        "n": 30,
+        "rate": 102.46388657676056,
+        "same": true,
+        "p": [
+          0.13015337499746238,
+          0.2782344873492547
+        ],
+        "ttft": [
+          0.10502762549731415,
+          0.2423234375019092
+        ],
+        "free": 108134768640,
+        "peak": 370196480
+      },
+      {
+        "rep": 3,
+        "w": 16,
+        "hits": 15,
+        "seconds": 0.2264347500022268,
+        "n": 30,
+        "rate": 132.48849834093474,
+        "same": true,
+        "p": [
+          0.10718295799961197,
+          0.21843488339945902
+        ],
+        "ttft": [
+          0.004444063000846654,
+          0.10045933315013825
+        ],
+        "free": 108134768640,
+        "peak": 370229248
+      },
+      {
+        "rep": 4,
+        "w": 1,
+        "hits": 15,
+        "seconds": 0.5127224159950856,
+        "n": 30,
+        "rate": 58.51119253636757,
+        "same": true,
+        "p": [
+          0.24689577100070892,
+          0.4645985043505788
+        ],
+        "ttft": [
+          0.23017574999903445,
+          0.4467413937512902
+        ],
+        "free": 108134760448,
+        "peak": 370229248
+      },
+      {
+        "rep": 4,
+        "w": 8,
+        "hits": 15,
+        "seconds": 0.2551162499948987,
+        "n": 30,
+        "rate": 117.59345004718391,
+        "same": true,
+        "p": [
+          0.11605425000016112,
+          0.23740837499899486
+        ],
+        "ttft": [
+          0.07812968749931315,
+          0.1985735874994134
+        ],
+        "free": 108134760448,
+        "peak": 370229248
+      },
+      {
+        "rep": 4,
+        "w": 16,
+        "hits": 15,
+        "seconds": 0.2188594170002034,
+        "n": 30,
+        "rate": 137.07429367762649,
+        "same": true,
+        "p": [
+          0.101987874997576,
+          0.21077298095078728
+        ],
+        "ttft": [
+          0.004433749501913553,
+          0.09562465260096359
+        ],
+        "free": 108134760448,
+        "peak": 370229248
+      },
+      {
+        "rep": 4,
+        "w": 2,
+        "hits": 15,
+        "seconds": 0.37839900000108173,
+        "n": 30,
+        "rate": 79.28139344954464,
+        "same": true,
+        "p": [
+          0.19046727100067073,
+          0.34956953910077565
+        ],
+        "ttft": [
+          0.16814366649850854,
+          0.3146547581509367
+        ],
+        "free": 108134756352,
+        "peak": 370229248
+      },
+      {
+        "rep": 4,
+        "w": 10,
+        "hits": 15,
+        "seconds": 0.24140354200062575,
+        "n": 30,
+        "rate": 124.27323870799806,
+        "same": true,
+        "p": [
+          0.09449452050102991,
+          0.22713472720097339
+        ],
+        "ttft": [
+          0.06540414549817797,
+          0.1370088815499912
+        ],
+        "free": 108134756352,
+        "peak": 370229248
+      },
+      {
+        "rep": 4,
+        "w": 4,
+        "hits": 15,
+        "seconds": 0.29271229199366644,
+        "n": 30,
+        "rate": 102.48971710641084,
+        "same": true,
+        "p": [
+          0.1302191454997228,
+          0.2778556001481774
+        ],
+        "ttft": [
+          0.10515824999674805,
+          0.241668941151147
+        ],
+        "free": 108134756352,
+        "peak": 370229248
+      }
+    ],
+    "cancel": 29,
+    "others": 29
+  },
+  "metal": [
+    {
+      "dev": "cpu",
+      "logit": 0.0,
+      "grad": 0.0,
+      "agree": 512,
+      "forward": [
+        0.0044783749981434084,
+        0.004771420596807729
+      ],
+      "backward": [
+        0.014441541003179736,
+        0.014803829498850974
+      ]
+    },
+    {
+      "dev": "mps",
+      "logit": 5.245208740234375e-05,
+      "grad": 1.5869736671447754e-06,
+      "agree": 512,
+      "forward": [
+        0.0025726250023581088,
+        0.0026809339025930965
+      ],
+      "backward": [
+        0.010070541997265536,
+        0.010582837401307188
+      ],
+      "allocated": 81674240
+    },
+    {
+      "dev": "mlx.core.float32",
+      "logit": 5.435943603515625e-05,
+      "agree": 512,
+      "forward": [
+        0.0019224999996367842,
+        0.003910237397212768
+      ],
+      "allocated": 60201104
+    },
+    {
+      "dev": "mlx.core.float16",
+      "logit": 0.0870356559753418,
+      "agree": 510,
+      "allocated": 60201104
+    }
+  ],
+  "ref4": {
+    "name": "synergy-4",
+    "track": "offline only",
+    "seed": 1901,
+    "git": "eb1eded36dfbd73b77ffdb81f31ef4eed711aa64",
+    "file": "scripts/rx_v19_ref.py",
+    "source": "b18324fdc18ffa34f008ce6530526a94929005915b8e7725deffe5b979e2a25f",
+    "settings": {},
+    "seconds": 17.745752667004126,
+    "cpu_seconds": 5.6986609999999995,
+    "free": 107440488448,
+    "peak": 2879799296,
+    "route": 0.0029812499997206032,
+    "check": 0.8420805829955498,
+    "load": 0.4739987499997369,
+    "unload": 0.0786320839979453,
+    "rows": [
+      {
+        "mode": "routed",
+        "calls": 20,
+        "hits": 43,
+        "n": 60,
+        "seconds": 3.5615812499963795,
+        "score_s": 1.4583994925487787e-05,
+        "peak": 3257917696
+      },
+      {
+        "mode": "all",
+        "calls": 60,
+        "hits": 3,
+        "n": 60,
+        "seconds": 12.783774708004785,
+        "score_s": 3.429199568927288e-05,
+        "peak": 3454187366
+      }
+    ]
+  },
+  "reference": [
+    [
+      4,
+      "routed",
+      20,
+      43,
+      3.512,
+      3257917696
+    ],
+    [
+      4,
+      "all",
+      60,
+      3,
+      12.732,
+      3454187366
+    ],
+    [
+      9,
+      "routed",
+      20,
+      60,
+      3.948,
+      6678987695
+    ],
+    [
+      9,
+      "all",
+      60,
+      50,
+      12.394,
+      6803145427
+    ]
+  ],
+  "probes": {
+    "code": 0,
+    "slot0": 0,
+    "slot1": 0,
+    "slot2": 0
+  },
+  "jobs": {
+    "job-audit": {
+      "elapsed": 5.298878708999837,
+      "rc": 0,
+      "rss_bytes": 32489472,
+      "host_available_bytes": 15091810304,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 116969816064,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 87%"
+    },
+    "job-bridge": {
+      "elapsed": 5.27442866700585,
+      "rc": 0,
+      "rss_bytes": 32325632,
+      "host_available_bytes": 14675329024,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 107742662656,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 86%"
+    },
+    "job-eval": {
+      "elapsed": 47.1722623329988,
+      "rc": 0,
+      "rss_bytes": 32456704,
+      "host_available_bytes": 14464319488,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 112397262848,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 86%"
+    },
+    "job-extend": {
+      "elapsed": 187.18312470800447,
+      "rc": 0,
+      "rss_bytes": 32620544,
+      "host_available_bytes": 14124580864,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 109754265600,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 85%"
+    },
+    "job-final": {
+      "elapsed": 28.080096207995666,
+      "rc": 0,
+      "rss_bytes": 32522240,
+      "host_available_bytes": 14668709888,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 108873125888,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 87%"
+    },
+    "job-long": {
+      "elapsed": 107.15588895800465,
+      "rc": 0,
+      "rss_bytes": 32604160,
+      "host_available_bytes": 14592917504,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 113680031744,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 85%"
+    },
+    "job-perf": {
+      "elapsed": 19.42476170900045,
+      "rc": 0,
+      "rss_bytes": 32456704,
+      "host_available_bytes": 14638972928,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 108134019072,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 86%"
+    },
+    "job-reference4": {
+      "elapsed": 19.76479183400079,
+      "rc": 0,
+      "rss_bytes": 32456704,
+      "host_available_bytes": 14639759360,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 107440488448,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 85%"
+    },
+    "job-reference9": {
+      "elapsed": 23.727042500002426,
+      "rc": 1,
+      "rss_bytes": 19283968,
+      "host_available_bytes": 17546952704,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 105646166016,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 83%"
+    },
+    "job-screen": {
+      "elapsed": 61.01825500000268,
+      "rc": 0,
+      "rss_bytes": 32456704,
+      "host_available_bytes": 15216590848,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 116629979136,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 88%"
+    },
+    "job-shield": {
+      "elapsed": 24.47882908400061,
+      "rc": 0,
+      "rss_bytes": 32391168,
+      "host_available_bytes": 14788231168,
+      "host_swap_used_bytes": 0,
+      "available_method": "vm_stat (free + inactive + speculative) * page_size; reclaimable estimate",
+      "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "disk": 109266096128,
+      "pressure": "ith a page size of 16384).\nSystem-wide memory free percentage: 86%"
+    }
+  },
+  "hashes": {
+    "cognition/operations.pt": "d5580b1dd8384f23104489566cd9891a51710e90c6d034f83b438807f87161e7",
+    "cognition/server.py": "219493ebc17304c03b88141b7614de5f87ea4e0c82247f68b6b9a2cd3985594a",
+    "cognition/index.html": "6559aaec27203ed9e9e236cec1a5aac2c4a437435d3b0feae8bc73e26f72c08c",
+    "cognition/benchmark.py": "ed4394bf5226b7d9396f229cbd6b7ed6c47947934e185030cbab0e1637985000",
+    "cognition/check.py": "d7cf12da54d58ecc07a2f5748c24c0c75c87b7fe086faf099d920a8b4ec156f7",
+    "cognition/skills.py": "13a44af0953e13e11c26c6ac9d96e68b83eb46b71c309873d357723a2bab1ef1",
+    "cognition/bridge.py": "6c5391e59f897358d50a46bb326fd347fb9048e7b49923e52844283bb9cc8e43",
+    "cognition/weights.json": "f9690acf1344dd75815d4c6c8cb89d399c0277c309e720a104facf0f98fd3c1f",
+    "cognition/dev.json": "796fde38e61f817fdaa862c885a6f61084a3abc32a24c6de2be690016239d087",
+    "cognition/replay.py": "955e5af27ca8b20b3ffd10a4ae36b5cac6c46025f0964abc9656047fc740ff22",
+    "cognition/probe.py": "040e27c0a0934bb65c7cf2fe449e5160a03a7418ed1b2d058c4d309ee0bc42f5",
+    "cognition/train.json": "d30667f8347054f3284a85ae9797a6ab6cad52edaf06463d620992877f302ebd",
+    "cognition/train.py": "7a35cad62cccd552b3003bad9f36cd3fbcf9b7b873132847d98d2b61d172d0ed",
+    "cognition/cognition.pt": "fc94689cec9027233cfe39023711b92afdf95ef5a9e8e549136953a98fdaf5b6"
+  }
+}

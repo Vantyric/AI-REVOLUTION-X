@@ -1,0 +1,6 @@
+# Follow-up | exploratory
+The exposed first 80 development cases produced 25 baseline, 28 for plain and replay and 25 for projected steps. The three gains were all in logic. Complete the 240 comparison with replay, the minimally protected tie control. Compare against the v1.1 A40 artifact, not an approved version. No promotion from this suite. Repeat replay at seeds 1251,1253,1259, changing both initialization and sample order, on the fixed 80 and report them all. No expansion to long training without protected development gain. Keep reward training off.
+ 
+Additional base-only counterfactual stress in eight settings. Each triple changes a nuisance and then a relevant argument with a verified target shift. Include exact format, paired correctness and relation agreement. Compare user-level short integer contract under greedy decoding with the system-only control on 80 cases. Re-score first-line termination offline separately. 
+   
+Re-test the full factorial configuration with a deterministic stop at observable unpadded length. Compare batched stopping costs with fixed padded execution in randomized crossover and verify every answer. Shorter execution when padding is known should not be attributed to learned intelligence.

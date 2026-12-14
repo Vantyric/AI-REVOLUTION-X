@@ -1,0 +1,235 @@
+{
+  "lang": {
+    "id": 4,
+    "hypothesis": "Explicit carry state and local readout can transfer to new lengths",
+    "architecture": "Decimal transition model",
+    "decision": "Pooled and raw table repeat. State supervision and full transition coverage limit inference",
+    "next": "Hide carry labels and remove the pooling prior",
+    "command": ".venv/bin/python scripts/rx_v12_language.py pooled table frozen mlp gru attention"
+  },
+  "elastic": {
+    "id": 1,
+    "hypothesis": "Sharing transition weights permits adaptive stopping",
+    "architecture": "9-node propagation and fitted utility",
+    "decision": "Only the shared cell reliably met the chain gate. Stability is unsafe",
+    "next": "Test unknown depths and branch fan-in",
+    "command": ".venv/bin/python scripts/rx_v12_elastic.py cell fixed gru transformer"
+  },
+  "fusion": {
+    "id": 5,
+    "hypothesis": "A cue classifier should stabilize long programs",
+    "architecture": "Unified network or gated bank of 6 transformations",
+    "decision": "Supervised routing transfers on length 16. Unlabeled routing unstable. Oracle excluded",
+    "next": "Hold out an operator and match auxiliary supervision",
+    "command": ".venv/bin/python scripts/rx_v12_fusion.py unified unsupervised routed oracle"
+  },
+  "causal": {
+    "id": 6,
+    "hypothesis": "Break nuisance shortcuts by intervention",
+    "architecture": "Paired multi-class MLP",
+    "decision": "Augmentation sufficient at ceiling. Incremental consistency unproven",
+    "next": "Match nuisance marginals and try harder shifts",
+    "command": ".venv/bin/python scripts/rx_v12_causal.py iid paired consistency"
+  },
+  "dual": {
+    "id": 7,
+    "hypothesis": "Protect old tasks with isolated rapid learners",
+    "architecture": "Four sequential tasks and validation gate",
+    "decision": "Gated bank cannot complete the noisy sequence",
+    "next": "Model uncertainty of the active gate",
+    "command": ".venv/bin/python scripts/rx_v12_dual.py sequential replay isolated routed dual"
+  },
+  "views": {
+    "id": 7,
+    "hypothesis": "Reduce routing noise with four observations",
+    "architecture": "Matched 4-view adaptation",
+    "decision": "Two complete runs, one failed the final gate",
+    "next": "Optimize margin under a fixed observation budget",
+    "command": ".venv/bin/python scripts/rx_v12_recheck.py"
+  },
+  "core": {
+    "id": 0,
+    "hypothesis": "Intervention data and routing may compose",
+    "architecture": "2x2x2 program executor",
+    "decision": "Repeated accuracy signal. Learned clock too expensive",
+    "next": "Use observable program boundaries and factor supervision",
+    "command": ".venv/bin/python scripts/rx_v12_core.py"
+  },
+  "base": {
+    "id": 1,
+    "hypothesis": "Input features can allocate a fixed decoding cap",
+    "architecture": "Frozen Qwen 4B greedy",
+    "decision": "Short contract strongest here. Calibration shares templates",
+    "next": "Test unseen families and equal wall clock",
+    "command": ".venv/bin/python scripts/rx_v12_infer.py mine-direct dev-direct cal-direct cal-short cal-long dev-short dev-long"
+  },
+  "inline": {
+    "id": 1,
+    "hypothesis": "Appending the contract can reduce prose",
+    "architecture": "Frozen Qwen",
+    "decision": "Exposed subset only",
+    "next": "Factor user placement separately",
+    "command": ".venv/bin/python scripts/rx_v12_follow.py base"
+  },
+  "qwen-pairs": {
+    "id": 6,
+    "hypothesis": "Check invariance and directional change in text",
+    "architecture": "Frozen Qwen",
+    "decision": "Small pilot, no causal generalization claim",
+    "next": "Disjoint intervention families",
+    "command": ".venv/bin/python scripts/rx_v12_follow.py base"
+  },
+  "v11-full": {
+    "id": 2,
+    "hypothesis": "Measure the previous A40 on the new tasks",
+    "architecture": "Qwen plus v11 all-1111 step 40",
+    "decision": "Previously rejected. Diagnostic only",
+    "next": "Target observed code prefixes",
+    "command": ".venv/bin/python scripts/rx_v12_follow.py attach v11"
+  },
+  "replay-full": {
+    "id": 2,
+    "hypothesis": "Check partial pilot improvements on all 240",
+    "architecture": "Qwen plus v12 replay step 24",
+    "decision": "Below 5 pp",
+    "next": "Disjoint tasks and better answers",
+    "command": ".venv/bin/python scripts/rx_v12_follow.py attach replay"
+  },
+  "plain": {
+    "id": 2,
+    "hypothesis": "Uniform family sampling",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "No approval. Gains narrow or absent on 80, no independent test",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py plain"
+  },
+  "replay": {
+    "id": 2,
+    "hypothesis": "Equal success and failure family slots",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "No approval. Gains narrow or absent on 80, no independent test",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py replay",
+    "replicates": ".venv/bin/python scripts/rx_v12_follow.py 1251 1253 1259"
+  },
+  "kl": {
+    "id": 2,
+    "hypothesis": "Protect the code endpoint with forward KL",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "No approval. Gains narrow or absent on 80, no independent test",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py kl"
+  },
+  "shield": {
+    "id": 2,
+    "hypothesis": "Project the AdamW step and cap displacement",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "No approval. Gains narrow or absent on 80, no independent test",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py shield"
+  },
+  "tokens": {
+    "id": 2,
+    "hypothesis": "Weight by target count within each pair",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "No approval. Gains narrow or absent on 80, no independent test",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py tokens"
+  },
+  "clip": {
+    "id": 2,
+    "hypothesis": "Increase clip alone to 8",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "No approval. Gains narrow or absent on 80, no independent test",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py clip"
+  },
+  "low": {
+    "id": 2,
+    "hypothesis": "Reduce rate alone to 3e-6",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "No approval. Gains narrow or absent on 80, no independent test",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py low"
+  },
+  "random": {
+    "id": 3,
+    "hypothesis": "IID row baseline",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "No approval. Gains narrow or absent on 80, no independent test",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py random"
+  },
+  "evolve": {
+    "id": 3,
+    "hypothesis": "Sample verified failure families",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "No approval. Gains narrow or absent on 80, no independent test",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py evolve"
+  },
+  "dpo": {
+    "id": 3,
+    "hypothesis": "Preference loss on numeric errors",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "No approval. Gains narrow or absent on 80, no independent test",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py dpo"
+  },
+  "placed": {
+    "id": 1,
+    "hypothesis": "Move instructions to the last user line",
+    "architecture": "Frozen Qwen",
+    "decision": "Post hoc diagnostics only",
+    "next": "Factor user placement separately",
+    "command": ".venv/bin/python scripts/rx_v12_cost.py"
+  },
+  "matched": {
+    "id": 6,
+    "hypothesis": "Match polarity across Iraqi and standard Arabic",
+    "architecture": "Frozen Qwen",
+    "decision": "Post hoc diagnostics only",
+    "next": "Factor user placement separately",
+    "command": ".venv/bin/python scripts/rx_v12_cost.py"
+  },
+  "budget": {
+    "id": 1,
+    "hypothesis": "Separate truncation from solving under 192 tokens",
+    "architecture": "Frozen Qwen",
+    "decision": "Post hoc diagnostics only",
+    "next": "Factor user placement separately",
+    "command": ".venv/bin/python scripts/rx_v12_cost.py"
+  },
+  "causal-shuffled": {
+    "id": 6,
+    "hypothesis": "Shuffle the second examples without changing training marginals",
+    "architecture": "Paired multi-class MLP",
+    "decision": "Secondary control, no promotion",
+    "next": "Match nuisance marginals and try harder shifts",
+    "command": ".venv/bin/python scripts/rx_v12_controls.py"
+  },
+  "fusion-aux": {
+    "id": 5,
+    "hypothesis": "Add equal auxiliary labels to a 469 parameter shared trunk",
+    "architecture": "Unified network or gated bank of 6 transformations",
+    "decision": "Secondary control, no promotion",
+    "next": "Hold out an operator and match auxiliary supervision",
+    "command": ".venv/bin/python scripts/rx_v12_controls.py"
+  },
+  "subspace": {
+    "id": 2,
+    "hypothesis": "Project the proposed step on the complement of four training gradients",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "Secondary proxy, not eligible for promotion",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py subspace"
+  },
+  "fisher": {
+    "id": 2,
+    "hypothesis": "Use normalized squared-gradient diagonal proximal shrinkage to initialization",
+    "architecture": "LoRA, last 4 layers, rank 8 scale 8",
+    "decision": "Secondary proxy, not eligible for promotion",
+    "next": "Improve nonlogic transfer before expanding",
+    "command": ".venv/bin/python scripts/rx_v12_train.py fisher"
+  }
+}

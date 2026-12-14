@@ -1,3 +1,23 @@
+# RX 1.9 · INSTALLATION
+
+Use a fresh checkout on Apple Silicon with Python 3.12 and a free port 8742. The install step downloads PyTorch. Both inference checkpoints are bundled. Subsequent independent use is offline.
+
+استخدم مجلداً جديداً على جهاز Apple Silicon مع Python 3.12. يحتاج التثبيت إلى الإنترنت لجلب المكتبات. الوزنان مرفقان ويمكن فصل الشبكة بعد التثبيت.
+
+    git clone --branch v1.9-final https://github.com/Vantyric/AI-REVOLUTION-X.git rx19
+    cd rx19
+    ./install-cognition.sh
+    .venv/bin/python cognition/server.py
+
+Open http://localhost:8742 and stop the foreground process with Ctrl+C. Alternatively on macOS double-click RX-GENESIS-COGNITION-WEB.command after installation. Stop that background instance with `launchctl remove local.revolution-x.cognition19.$UID`.
+
+افتح الرابط المحلي وأوقف الخادم الأمامي بالضغط على Ctrl+C. يمكن تشغيل المشغّل بالنقر المزدوج بدلاً من تشغيل الخادم اليدوي. لا تشغّل نسختين على المنفذ نفسه.
+
+
+---
+
+## Legacy archive
+
 # Installation and operation
 
 The measured research environment uses Python 3.12 on macOS arm64. Install the

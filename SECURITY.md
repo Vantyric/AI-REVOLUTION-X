@@ -1,3 +1,14 @@
+# RX 1.9 · SECURITY
+
+Keep the server on loopback. Do not proxy to LAN or paste sensitive data. Verify the release SHA-256 list before running code. Report issues privately via GitHub security reporting if enabled and never post secrets or private examples.
+
+أبقِ الخادم محلياً وتحقق من البصمات قبل التنفيذ. لا تشارك الأسرار أو بيانات الاختبار الخاصة في البلاغات.
+
+
+---
+
+## Legacy archive
+
 # Document retrieval
 
 Opt-in retrieval limits input formats, sizes and paths. The operator selects the corpus. Source text is handled as untrusted context with reserved delimiters escaped. Retrieval mode supplies no executable tools. Read the user guide for disclosure boundaries.

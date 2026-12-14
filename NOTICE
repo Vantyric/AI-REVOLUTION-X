@@ -2,3 +2,5 @@ AI REVOLUTION-X original project code and authored synthetic data are provided
 under MIT. See LICENSE. Foundation weights and additive Qwen adapters retain
 Apache-2.0 attribution. See THIRD_PARTY_NOTICES.md for licenses and source
 references for benchmark and training datasets.
+
+Cognition 1.9 original cognition.pt and operations.pt are released under MIT. Mixed-source research checkpoints are excluded.

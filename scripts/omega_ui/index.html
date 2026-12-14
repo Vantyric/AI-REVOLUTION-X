@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102530">
+<title>RX OMEGA · REVOLUTION-X</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<button id="shade" aria-label="إغلاق القائمة" hidden></button>
+<aside id="rail" aria-label="لوحة التحكم">
+  <div class="brand" dir="ltr"><img src="/mark.svg" alt=""><div>REVOLUTION<span>-X</span><small>RX OMEGA <i></i> V1.4</small></div><button class="bare mobile" id="closeMenu" aria-label="إغلاق القائمة" data-icon="x"></button></div>
+  <button id="fresh"><i data-icon="plus"></i>محادثة جديدة</button>
+  <div class="railbody">
+    <h2>وضع المحادثة</h2>
+    <nav id="modes" aria-label="الأوضاع">
+      <button data-mode="base" aria-pressed="false"><i data-icon="cube"></i><span><bdi>Base Mode</bdi><small>النموذج الأساسي</small></span><em></em></button>
+      <button data-mode="hybrid" aria-pressed="true"><i data-icon="layers"></i><span><bdi>Hybrid Research Mode</bdi><small>النموذج مع أدوات التحقق</small></span><em></em></button>
+      <button data-mode="independent" aria-pressed="false"><i data-icon="orbit"></i><span><bdi>Independent Research Mode</bdi><small>نموذج حركات تجريبي</small></span><em></em></button>
+    </nav>
+    <div class="rule"></div>
+    <h2>مختبر القدرات</h2>
+    <nav id="labs" aria-label="أدوات المختبر">
+      <button data-lab="paths"><i data-icon="paths"></i>التحقق بمسارين</button>
+      <button data-lab="parallel"><i data-icon="parallel"></i>عشر مهام متزامنة</button>
+      <button data-lab="read"><i data-icon="read"></i>القراءة السريعة</button>
+      <button data-lab="ring"><i data-icon="compass"></i>تجربة الحركات</button>
+      <button data-lab="learn"><i data-icon="learn"></i>التعلّم المحدود</button>
+    </nav>
+  </div>
+  <div class="railfoot">
+    <a href="/report.zip" download="REVOLUTION-X-v1.4-RX-OMEGA-HANDOVER-20261214.zip"><i data-icon="doc"></i>التقرير العلمي الكامل<i data-icon="download"></i></a>
+  </div>
+</aside>
+<main>
+  <header>
+    <button class="mobile bare" id="menu" data-icon="menu" aria-label="فتح القائمة"></button>
+    <button class="bare model" id="modelInfo" aria-label="تفاصيل النموذج">
+      <span class="chip" data-icon="chip"></span>
+      <span><bdi id="modelName">RX OMEGA</bdi><small id="parameters">جارٍ التحقق من النموذج…</small></span>
+      <i data-icon="down"></i>
+    </button>
+    <div class="right"><span id="status"><i></i><span>جارٍ الاتصال</span></span>
+      <button id="stats" class="bare" title="قياسات الأداء" aria-label="قياسات الأداء"><i data-icon="stats"></i><span>الأداء</span></button>
+    </div>
+  </header>
+  <section id="scroll">
+    <div id="welcome">
+      <div id="art" aria-hidden="true"></div>
+      <h1 id="greeting">شلون أگدر أساعدك؟</h1>
+      <p id="intro">تحدّث معي بالعربية، باللهجة العراقية أو بالإنجليزية.</p>
+      <div id="suggestions"></div>
+    </div>
+    <div id="thread" hidden></div>
+  </section>
+  <footer>
+    <div id="composer">
+      <form id="chatForm">
+        <textarea id="prompt" rows="1" dir="auto" maxlength="6000" placeholder="اكتب رسالتك هنا…" aria-label="رسالتك" required></textarea>
+        <div id="inputbar">
+          <button type="button" id="modeLink" class="bare" aria-label="تبديل وضع المحادثة"><i data-icon="layers"></i><span dir="ltr">Hybrid Research Mode</span><i data-icon="down"></i></button>
+          <span id="count"></span>
+          <button id="send" type="submit" aria-label="إرسال الرسالة" title="إرسال" disabled data-icon="send"></button>
+          <button hidden id="stop" type="button" title="إيقاف التوليد" aria-label="إيقاف التوليد" data-icon="stop"></button>
+        </div>
+      </form>
+      <div class="below"><span><i data-icon="lock"></i>المحادثة في ذاكرة التبويب فقط</span><span dir="ltr">Shift + Enter <bdi dir="rtl">لسطر جديد</bdi></span></div>
+    </div>
+  </footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="bar"><h2 id="dialogTitle"></h2><button class="bare cross" aria-label="إغلاق" data-icon="x"></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

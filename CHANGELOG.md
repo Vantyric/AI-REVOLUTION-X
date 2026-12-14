@@ -1,3 +1,17 @@
+# RX 1.9 · CHANGELOG
+
+Final 1.9 adds original standalone weights, local streaming, optional routing, a learning lab and reproducible research tables.
+
+أضيف التوليد المستقل والبث والتوجيه الاختياري ومختبر التعلم وتقارير التجارب.
+Cognition 1.9 · 1,001,440 parameters · seed 1901 · step 5120. Character Transformer with three 176-wide blocks, four heads, tied embeddings, 256 positions. 16/29 exact on **selection** paraphrases. No claim of general reasoning or superiority to protected PRIME. See docs/v19 for failures. The optional intent network has 98,744 parameters and calls ordinary integer arithmetic. It can misroute negated requests.
+
+النموذج مستقل من الصفر. طابقت إجاباته 16 من 29 صياغة استُعملت لاختيار الوزن، وهذا لا يثبت التعميم. لا يحل محل PRIME. الحساب في وضع الأدوات برمجي وقد يُستدعى في طلب منفي. لا تعتمد على الإجابات في قرارات مهمة.
+
+
+---
+
+## Legacy archive
+
 # 1.0.0rc1 Research Preview
 
 Added paired LoRA gradient conflict measurement, independent symbolic Scratch studies, verified local document retrieval, pinned foundation verification and a sanitized release history.
